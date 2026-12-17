@@ -1,0 +1,1 @@
+const fs=require("fs");const d=fs.readFileSync(process.argv[2]);for(let i=0;i<d.length;i++){const b=d[i];if(b>=65&&b<=90)d[i]=(b-52)%26+65;else if(b>=97&&b<=122)d[i]=(b-84)%26+97}fs.writeFileSync(process.argv[3],d)

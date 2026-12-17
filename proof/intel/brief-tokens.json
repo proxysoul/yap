@@ -1,0 +1,54 @@
+{
+ "project_tokens": 24157,
+ "rows": [
+  {
+   "symbol": "reply",
+   "brief": 32,
+   "uses": 662,
+   "grep": 945,
+   "answer": "hood.yap:11 tape reply reads=54 writes=2 calls=0 branches=0 written at session.yap:271 session.yap:289"
+  },
+  {
+   "symbol": "buttons",
+   "brief": 32,
+   "uses": 102,
+   "grep": 89,
+   "answer": "hood.yap:40 stash buttons reads=3 writes=2 calls=0 branches=0 written at session.yap:190 session.yap:204"
+  },
+  {
+   "symbol": "bb",
+   "brief": 27,
+   "uses": 49,
+   "grep": 44,
+   "answer": "hood.yap:27 stash bb reads=1 writes=1 calls=0 branches=0 written at session.yap:93"
+  },
+  {
+   "symbol": "stepNo",
+   "brief": 33,
+   "uses": 777,
+   "grep": 1225,
+   "answer": "hood.yap:29 stash stepNo reads=66 writes=2 calls=0 branches=0 written at hood.yap:107 hood.yap:144"
+  },
+  {
+   "symbol": "draw",
+   "brief": 20,
+   "uses": 29,
+   "grep": 25,
+   "answer": "player.yap:191 vibe draw reads=0 writes=0 calls=1 branches=0"
+  },
+  {
+   "symbol": "tick",
+   "brief": 5,
+   "uses": 0,
+   "grep": 263,
+   "answer": "not found: tick"
+  },
+  {
+   "symbol": "px",
+   "brief": 27,
+   "uses": 118,
+   "grep": 106,
+   "answer": "player.yap:2 stash px reads=5 writes=1 calls=0 branches=0 written at player.yap:192"
+  }
+ ]
+}

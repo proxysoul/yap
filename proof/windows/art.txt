@@ -1,0 +1,1 @@
+exe=C:/Users/user\yap\win\win-art.exe pid=24512 title='yap art' window_found_s=0.15 rect=1900,160,2556,599 frames=50 seconds=5.01 foreground=True alive_at_end=True closed_by_window=True keys=0

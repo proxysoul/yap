@@ -1,0 +1,46 @@
+[
+ {
+  "cmd": [
+   ".play/term"
+  ],
+  "seconds": 19,
+  "mp4": "proof/apps/term.mp4",
+  "warm": 1.5,
+  "keys": [
+   [
+    0.3,
+    "tty\n"
+   ],
+   [
+    1.3,
+    "echo hello from a yap window\n"
+   ],
+   [
+    3,
+    "ls -G /\n"
+   ],
+   [
+    4.6,
+    "printf \"\\033[31mred \\033[32mgreen \\033[1;34mbold blue \\033[7m reversed \\033[0m\\n\"\n"
+   ],
+   [
+    8,
+    "cal\n"
+   ],
+   [
+    9.3,
+    "for i in 1 2 3; do echo tick $i; sleep 0.4; done\n"
+   ],
+   [
+    14.5,
+    "uname -sm\n"
+   ]
+  ],
+  "shots": [
+   [
+    18,
+    "proof/apps/term.png"
+   ]
+  ]
+ }
+]

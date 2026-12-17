@@ -1,0 +1,4 @@
+alice,10
+bob,30
+carol,30
+dan,5

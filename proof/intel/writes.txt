@@ -1,0 +1,3 @@
+games/fps.yap:493 8B set hp 100
+games/fps.yap:703 16B sub hp 5
+games/fps.yap:706 8B set hp 0

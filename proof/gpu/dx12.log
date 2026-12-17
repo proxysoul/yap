@@ -1,0 +1,13 @@
+yap gpu: DirectX 12, offscreen 1920x1080, 4x MSAA, sun shadows
+  GPU NVIDIA GeForce RTX 5070 Ti, 15995 MB dedicated
+  ok device
+  ok queue, list, fence
+  ok root signature
+  ok 7 shaders from one HLSL file
+  ok 4 pipelines
+  ok targets 1920x1080 4x MSAA, shadow 4096
+  ok 7 textures, 2048 with 6 mips
+  ok 4 scanned meshes
+  ok uploads on the GPU
+  frame time 1500 us average over 120 frames, shadow pass + main pass, CPU wall clock incl. GPU wait
+  wrote dx12.bmp, 8294454 bytes

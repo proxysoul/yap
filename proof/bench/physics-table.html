@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;padding:28px 32px;background:#0b0d12;color:#e7e9ee;font:15px -apple-system,BlinkMacSystemFont,sans-serif;width:980px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;color:#8a92a6;text-transform:uppercase;letter-spacing:.06em}
+.sub{color:#8a92a6;font-size:13px}table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-top:1px solid #1f2430;text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+td:first-child,th:first-child{text-align:left;font-family:inherit}th{color:#8a92a6;font-size:12px}tr.yap td{color:#b6f36a;font-weight:600}
+.checks{margin-top:18px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#8a92a6;white-space:pre}</style>
+<h1>Physics benchmark: Yap against clang++</h1>
+<div class="sub">Apple M5 Pro · Apple clang version 21.0.0 (clang-2100.4.1.1) · median of 9 timed runs after a warm-up, order rotated each round · cycles, instructions and memory from /usr/bin/time -l · 2026-12-16 09:30</div>
+<h2>One core</h2><table><tr><th>Program</th><th>Median</th><th>Fastest .. slowest</th><th>Cycles</th><th>Instructions</th><th>Peak memory</th></tr><tr><td>C++ -O2, bitwise integer sqrt</td><td>203.635 ms</td><td>203.194 .. 205.213 ms</td><td>0.921 G</td><td>4.191 G</td><td>1.75 MB</td></tr><tr><td>C++ -O2, hardware sqrt</td><td>77.908 ms</td><td>77.552 .. 78.499 ms</td><td>0.343 G</td><td>1.253 G</td><td>1.73 MB</td></tr><tr><td>C++ -O2, hardware sqrt, squared limits</td><td>76.840 ms</td><td>76.473 .. 78.692 ms</td><td>0.339 G</td><td>1.199 G</td><td>1.73 MB</td></tr><tr><td>C++ -O3, hardware sqrt, squared limits</td><td>74.675 ms</td><td>74.019 .. 78.232 ms</td><td>0.328 G</td><td>1.137 G</td><td>1.75 MB</td></tr><tr class="yap"><td>Yap</td><td>68.875 ms</td><td>68.417 .. 69.702 ms</td><td>0.302 G</td><td>1.063 G</td><td>1.72 MB</td></tr></table><h2>All cores (team/meet, threads in C++)</h2><table><tr><th>Program</th><th>Median</th><th>Fastest .. slowest</th><th>Cycles</th><th>Instructions</th><th>Peak memory</th></tr><tr><td>C++ -O2, bitwise integer sqrt</td><td>49.546 ms</td><td>49.113 .. 49.768 ms</td><td>0.192 G</td><td>0.853 G</td><td>1.77 MB</td></tr><tr><td>C++ -O2, hardware sqrt</td><td>21.723 ms</td><td>21.103 .. 22.292 ms</td><td>0.075 G</td><td>0.266 G</td><td>1.75 MB</td></tr><tr><td>C++ -O2, hardware sqrt, squared limits</td><td>21.483 ms</td><td>21.199 .. 21.919 ms</td><td>0.074 G</td><td>0.255 G</td><td>1.75 MB</td></tr><tr><td>C++ -O3, hardware sqrt, squared limits</td><td>20.944 ms</td><td>20.608 .. 23.598 ms</td><td>0.072 G</td><td>0.243 G</td><td>1.77 MB</td></tr><tr class="yap"><td>Yap</td><td>17.892 ms</td><td>17.654 .. 20.764 ms</td><td>0.064 G</td><td>0.222 G</td><td>1.72 MB</td></tr></table><div class="checks">cpp trace OK, bytes 34000
+hardware trace OK, bytes 34008
+tuned trace OK, bytes 34008
+tuned3 trace OK, bytes 33688
+yap trace OK, bytes 16624
+every program prints the same 600-frame trace (sha256 checked) before it is timed
+all programs run the same algorithm, including the early exits for a resting braid and for settled links</div>

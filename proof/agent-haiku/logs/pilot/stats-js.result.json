@@ -1,0 +1,14 @@
+{
+ "round": "r1",
+ "task": "stats",
+ "lang": "js",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 8.0,
+ "check": {
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "failures": []
+ }
+}

@@ -1,0 +1,26 @@
+segment_error=2 penetrations=0 peak_speed=5760 settle_frames=73 soft_overshoot=306 landed=220 checksum=1675496197
+cpp trace OK, bytes 34000
+hardware trace OK, bytes 34008
+tuned trace OK, bytes 34008
+tuned3 trace OK, bytes 33688
+yap trace OK, bytes 16624
+cpp bench 203.635 ms [203.194, 205.213] 0.921 Gcy 4.191 Gins 1835008 B RSS
+hardware bench 77.908 ms [77.552, 78.499] 0.343 Gcy 1.253 Gins 1818624 B RSS
+tuned bench 76.840 ms [76.473, 78.692] 0.339 Gcy 1.199 Gins 1818624 B RSS
+tuned3 bench 74.675 ms [74.019, 78.232] 0.328 Gcy 1.137 Gins 1835008 B RSS
+yap bench 68.875 ms [68.417, 69.702] 0.302 Gcy 1.063 Gins 1802240 B RSS
+cpp par 49.546 ms [49.113, 49.768] 0.192 Gcy 0.853 Gins 1851392 B RSS
+hardware par 21.723 ms [21.103, 22.292] 0.075 Gcy 0.266 Gins 1835008 B RSS
+tuned par 21.483 ms [21.199, 21.919] 0.074 Gcy 0.255 Gins 1835008 B RSS
+tuned3 par 20.944 ms [20.608, 23.598] 0.072 Gcy 0.243 Gins 1851392 B RSS
+yap par 17.892 ms [17.654, 20.764] 0.064 Gcy 0.222 Gins 1802240 B RSS
+bench cpp Yap elapsed reduction 66.18%
+bench hardware Yap elapsed reduction 11.59%
+bench tuned Yap elapsed reduction 10.37%
+bench tuned3 Yap elapsed reduction 7.77%
+par cpp Yap elapsed reduction 63.89%
+par hardware Yap elapsed reduction 17.64%
+par tuned Yap elapsed reduction 16.72%
+par tuned3 Yap elapsed reduction 14.57%
+bench/physics.yap lines=601 tokens=3281
+bench/physics.cpp lines=148 tokens=2020

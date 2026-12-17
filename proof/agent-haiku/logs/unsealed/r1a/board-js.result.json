@@ -1,0 +1,15 @@
+{
+ "round": "r1a",
+ "task": "board",
+ "lang": "js",
+ "work": "/tmp/w7e4xofxq",
+ "exit": 0,
+ "stderr": "LSP: diagnostics failed for /tmp/w7e4xofxq/board.js (result is partial): /tmp/yap-haiku~/lsp-servers/node_modules/.bin/typescript-language-server has not published diagnostics for /tmp/w7e4xofxq/board.js yet \u2014 not ready, not clean\n",
+ "wall_s": 9.8,
+ "check": {
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "failures": []
+ }
+}

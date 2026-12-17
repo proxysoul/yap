@@ -1,0 +1,16 @@
+{
+ "round": "w4b",
+ "task": "wc",
+ "lang": "js",
+ "work": "/tmp/wiinwln2j",
+ "writer_sha256": null,
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\n",
+ "wall_s": 7.8,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

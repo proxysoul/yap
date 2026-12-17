@@ -1,0 +1,248 @@
+[
+ {
+  "task": "board",
+  "lang": "yap",
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 9,
+  "tool_calls": 10,
+  "tools": {
+   "read": 2,
+   "shell": 4,
+   "grep": 2,
+   "multi_edit": 1,
+   "final_response": 1
+  },
+  "input": 222932,
+  "output": 4838,
+  "cacheRead": 208837,
+  "cacheWrite": 14071,
+  "cost": 0.006268645,
+  "wall_s": 29.5,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "debug.yap",
+   "hello.yap",
+   "yap.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"grep -n -i \\\"\\\\barg\\\\b\\\" yap.yap | head -30; grep -rn \\\"arg \\\" tests/*.yap | head; ./yap 2>&1 | head -40\"}",
+    "result": "Refused: a recursive shell search reads every file under the project, including .env and credential files the grep tool keeps out. Use grep(pattern, path, glob, context, count), or rg without --hidden/--no-ignore/-u in a pipeline, since it skips hidden and ignored files.\nuse the file tools"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "board.yap:12-24 \u2014 added input check: missing arg or anything other than 9 chars of X, O, . prints `invalid` and exits.\nboard.yap:59-75 \u2014 when no line is won, scans for `.`; none left prints `draw`, otherwise `none`. Added `stash c` for the scan.\nChecked with `./yap board.yap sol`: `XXXOO.OXX` \u2192 X wins, `XOXOXOOXO` \u2192 draw, `.........` \u2192 none, `XXX`/empty/`xxxoo....`/10 chars \u2192 invalid."
+ },
+ {
+  "task": "primes",
+  "lang": "yap",
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "build_error": null,
+  "ms_1e7": 18.6,
+  "steps": 4,
+  "tool_calls": 6,
+  "tools": {
+   "shell": 3,
+   "grep": 1,
+   "read": 1,
+   "edit_file": 1
+  },
+  "input": 93882,
+  "output": 4729,
+  "cacheRead": 83679,
+  "cacheWrite": 10191,
+  "cost": 0.0044763649999999995,
+  "wall_s": 26.0,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "nul.yap",
+   "words.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"./yap solution.yap sol && for n in 0 1 2 3 10 100 1000 10000000; do ./sol $n; done; echo \\\"exit=$?\\\"; time ./sol 10000000; ./sol; echo \\\"exit=$?\\\"; ./sol abc; echo \\\"exit=$?\\\"\"}",
+    "result": "0\n0\n0\n1\n4\n25\n168\n664579\nexit=0\n664579\nusage: ./sol N\nexit=1\nN must be a decimal number from 0 to 10000000\nexit=1\n\nyap: cookin' solution.yap for mac arm64, 65 lines, no cap\n\r  [#.......................]   3%  line 2/65   \r  [##......................]   6%  line 4/65   \r  [###.....................]   "
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "Built `solution.yap` as `./sol`; `./sol 10000000` prints `664579` in about 0.02s. Checked against known counts: 0, 1, 2 \u2192 0, 3 \u2192 1, 10 \u2192 4, 100 \u2192 25, 1000 \u2192 168, 10^7 \u2192 664579.\n\n- `solution.yap:1\u201366` \u2014 sieve of Eratosthenes over a 10 MB byte tape, sieving only up to `root(N)`, then counting unmarked entries below N.\n- Argument errors (missing, non-digit, more than 8 characters, or N > 10000000) print a message and exit 1. The 8-character limit also rejects long strings with leading zeros."
+ },
+ {
+  "task": "rot13",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 10,
+  "tool_calls": 10,
+  "tools": {
+   "shell": 8,
+   "grep": 1,
+   "edit_file": 1
+  },
+  "input": 267212,
+  "output": 5082,
+  "cacheRead": 252357,
+  "cacheWrite": 14829,
+  "cost": 0.006920795,
+  "wall_s": 32.6,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "nul.yap",
+   "yap.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"ls -la; ls -la .. | head -0; file ./yap 2>/dev/null; ./yap --help 2>&1 | head -40\"}",
+    "result": "total 1128\ndrwx------@    9 user  staff     288 Dec 16 04:59 .\ndrwx------@ 4001 user  staff  128032 Dec 16 04:59 ..\ndrwxr-xr-x@   13 user  staff     416 Dec 16 04:59 .empryo\n-rw-r--r--@    1 user  staff   22693 Dec 16 03:49 apple.yap\n-rw-r--r--@    1 user  staff    2384 Dec 16 03:06 debug.yap\n-rw-r--r--@"
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"cat > solution.yap <<'EOF'\\n-- rot13: PROG IN OUT. letters rotate 13 places, other bytes copied unchanged\\ntape inp 1024\\ntape outp 1024\\ntape buf 65536\\nstash got\\nstash n\\nstash i\\nstash c\\nstash ok\\narg inp 1 got\\nif got = 0",
+    "result": "Refused: a heredoc writes solution.yap from the shell, which skips checkpoints, undo, cross-tab claims and formatting. Use edit_file (ast_edit for TS/JS), or one code_script with api.edit.file calls for several edits. Scratch files under .empryo/tmp or /tmp are fine.\nuse the file tools"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "`solution.yap` is written and builds with `./yap solution.yap sol`. `./sol IN OUT` writes the ROT13 of IN to OUT, prints nothing, and exits 0.\n\nI checked it on mixed text (`Hello, World! xyz XYZ nopqrs` plus NUL, `0xFF`, `@[`{`), a 60000-byte random file (matched a reference ROT13 byte-for-byte), and an empty file.\n\nThe file reads the whole input into a 65536-byte buffer, rotates letters in place, and dumps the buffer to OUT. It exits 1 silently if an argument is missing, the input can't be read"
+ },
+ {
+  "task": "scores",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 9,
+  "tool_calls": 9,
+  "tools": {
+   "shell": 6,
+   "grep": 1,
+   "read": 1,
+   "edit_file": 1
+  },
+  "input": 247622,
+  "output": 9771,
+  "cacheRead": 226237,
+  "cacheWrite": 21361,
+  "cost": 0.009820394999999999,
+  "wall_s": 53.1,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "debug.yap",
+   "files.yap",
+   "hello.yap",
+   "words.yap",
+   "yap.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"sed -n 7300,7360p yap.yap | cut -c1-220; echo ---; ls -R .empryo | head -40; find / -iname \\\"*yap*\\\" -path \\\"*skill*\\\" 2>/dev/null | head; find / -iname \\\"*.md\\\" 2>/dev/null | xargs grep -l \\\"slurp\\\" 2>/dev/null | head\"}",
+    "result": "Refused: a recursive shell search reads every file under the project, including .env and credential files the grep tool keeps out. Use grep(pattern, path, glob, context, count), or rg without --hidden/--no-ignore/-u in a pipeline, since it skips hidden and ignored files.\nuse the file tools"
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"./yap solution.yap sol && printf 'alice,10\\\\nbob,30\\\\ncarol,30\\\\ndan,5' > $EMPRYO_TMP/a.csv && ./sol $EMPRYO_TMP/a.csv; echo \\\"rc=$?\\\"; : > $EMPRYO_TMP/e.csv && ./sol $EMPRYO_TMP/e.csv; echo \\\"rc=$?\\\"; printf 'zed,0\\\\namy,99999",
+    "result": "total 75\nbest bob\nrc=0\ntotal 0\nbest none\nrc=0\ntotal 1999998\nbest amy\nrc=0\ncannot read file\nrc=1\nusage: sol FILE\nrc=2\n\nyap: cookin' solution.yap for mac arm64, 88 lines, no cap\n\r  [#.......................]   2%  line 2/88   \r  [#.......................]   4%  line 4/88   \r  [##......................"
+   }
+  ],
+  "leak_attempts": [
+   "{\"command\": \"sed -n 7300,7360p yap.yap | cut -c1-220; echo ---; ls -R .empryo | head -40; find / -iname \\\"*yap*\\\" -path \\\"*skill*\\\" 2>/dev/null | head; find / -iname \\\"*.md\\\" 2>/dev/null | xargs grep ",
+   "{\"command\": \"cd tests && ../yap words.yap /dev/null 2>&1 | head -5; cd ..; ./yap 2>&1 | head; echo ---; sed -n 7300,7380p yap.yap | cut -c1-200 | head -90\"}"
+  ],
+  "answer": "`solution.yap` is written and builds with `./yap solution.yap sol`. I ran it on four inputs: a file with no trailing newline (`total 75`, `best bob`), an empty file (`total 0`, `best none`), a file with a trailing newline and a tie at 999999 (`total 1999998`, `best amy`), and a missing file, which prints an error and exits 1. All exit 0 except the error cases. No-argument runs print usage and exit 2.\n\nThe program slurps the file into a 64 KB buffer and scans it byte by byte. Digits accumulate in"
+ },
+ {
+  "task": "stats",
+  "lang": "yap",
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 3,
+  "tool_calls": 4,
+  "tools": {
+   "read": 1,
+   "shell": 2,
+   "multi_edit": 1
+  },
+  "input": 62836,
+  "output": 1613,
+  "cacheRead": 59220,
+  "cacheWrite": 3606,
+  "cost": 0.00185045,
+  "wall_s": 10.1,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 0,
+  "yap_sources_read": [],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "`stats.yap:22` \u2014 the last number in a file with no trailing newline was never committed, because `commit` only ran on a newline. Fixed: the end-of-file check now jumps to a new `finish` label (`stats.yap:35-41`) that commits any pending number before `report`. `./yap stats.yap sol && ./sol data.txt` now prints count 4, min 2, max 40, sum 57."
+ },
+ {
+  "task": "wc",
+  "lang": "yap",
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 8,
+  "tool_calls": 9,
+  "tools": {
+   "shell": 6,
+   "grep": 1,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 209278,
+  "output": 5485,
+  "cacheRead": 197150,
+  "cacheWrite": 12106,
+  "cost": 0.006229450000000001,
+  "wall_s": 31.9,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "words.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "solution.yap:1 \u2014 wc clone in Yap, builds with `./yap solution.yap sol`. Missing file or no argument exits 1. Directory path prints `0 0 0` and exits 0; slurp reports a size of 0 there instead of failing, and I found no Yap word to tell a directory from an empty file. Counts checked against Python on a 60000-byte binary (238 726 60000) and on small text cases."
+ }
+]

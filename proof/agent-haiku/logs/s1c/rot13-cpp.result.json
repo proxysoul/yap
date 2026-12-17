@@ -1,0 +1,16 @@
+{
+ "round": "s1c",
+ "task": "rot13",
+ "lang": "cpp",
+ "work": "/tmp/w_q82a_c1",
+ "writer_sha256": null,
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\nlsp-reaper: process ages unreadable (EPERM: operation not permitted, posix_spawn 'ps') \u2014 keeping 2 registered child(ren) unreaped\n",
+ "wall_s": 8.8,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

@@ -1,0 +1,15 @@
+-- board: prints X wins, O wins or none for a tic-tac-toe board given as 9 characters
+arg b 1 got
+tape lines 32
+at = 0
+ink lines at 012345678036147258048246
+for i in 0..8 {
+  x = lines[i * 3] - '0'
+  y = lines[i * 3 + 1] - '0'
+  z = lines[i * 3 + 2] - '0'
+  p = b[x]
+  if p == '.' || p != b[y] || p != b[z] { continue }
+  if p == 'X' { yap X wins } else { yap O wins }
+  dip 0
+}
+yap none

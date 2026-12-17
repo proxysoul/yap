@@ -1,0 +1,8 @@
+stats.yap is a small tool: PROG FILE reads one number per line and prints its count, min, max and sum. A user reports that for data.txt in this folder it prints the wrong numbers. The right output for data.txt is:
+count 4
+min 2
+max 40
+sum 57
+Find the bug and fix it in stats.yap. Keep the output format and the language.
+
+Write it in Yap. It is built with `./yap stats.yap sol` and run as `./sol`.

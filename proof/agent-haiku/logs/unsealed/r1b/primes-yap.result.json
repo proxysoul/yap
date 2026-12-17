@@ -1,0 +1,16 @@
+{
+ "round": "r1b",
+ "task": "primes",
+ "lang": "yap",
+ "work": "/tmp/wlf02mcqk",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 51.8,
+ "check": {
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "failures": [],
+  "ms_1e7": 24.7
+ }
+}

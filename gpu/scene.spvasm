@@ -1,0 +1,877 @@
+; scene.spvasm: the Hood scene's shaders for Vulkan, written by hand as SPIR-V assembly and turned into words by gpu/spirv.yap
+; one module, seven entry points; the same push constants, bindings and locations as gpu/scene.hlsl uses for DX12
+OpCapability 1
+%glsl = OpExtInstImport "GLSL.std.450"
+OpMemoryModel 0 1
+OpEntryPoint 0 %vsSky "vsSky" %vid %pos
+OpEntryPoint 4 %psSky "psSky" %fcoord %ocol
+OpEntryPoint 0 %vsGround "vsGround" %vid %pos %owld %onrm %ouv
+OpEntryPoint 4 %psGround "psGround" %iwld %inrm %iuv %ocol
+OpEntryPoint 0 %vsMesh "vsMesh" %mpos %mnrm %muv %pos %owld %onrm %ouv
+OpEntryPoint 4 %psMesh "psMesh" %iwld %inrm %iuv %ocol
+OpEntryPoint 0 %vsShadow "vsShadow" %mpos %pos
+OpExecutionMode %psSky 7
+OpExecutionMode %psGround 7
+OpExecutionMode %psMesh 7
+OpDecorate %vid 11 42
+OpDecorate %pos 11 0
+OpDecorate %fcoord 11 15
+OpDecorate %ocol 30 0
+OpDecorate %owld 30 0
+OpDecorate %onrm 30 1
+OpDecorate %ouv 30 2
+OpDecorate %iwld 30 0
+OpDecorate %inrm 30 1
+OpDecorate %iuv 30 2
+OpDecorate %mpos 30 0
+OpDecorate %mnrm 30 1
+OpDecorate %muv 30 2
+OpDecorate %Draw 2
+OpMemberDecorate %Draw 0 35 0
+OpMemberDecorate %Draw 1 35 16
+OpMemberDecorate %Draw 2 35 32
+OpMemberDecorate %Draw 3 35 48
+OpMemberDecorate %Draw 4 35 64
+OpMemberDecorate %Draw 5 35 80
+OpDecorate %maps 34 0
+OpDecorate %maps 33 0
+OpDecorate %shade 34 0
+OpDecorate %shade 33 1
+OpDecorate %wrap 34 0
+OpDecorate %wrap 33 2
+OpDecorate %less 34 0
+OpDecorate %less 33 3
+%void = OpTypeVoid
+%fnv = OpTypeFunction %void
+%bool = OpTypeBool
+%int = OpTypeInt 32 1
+%uint = OpTypeInt 32 0
+%float = OpTypeFloat 32
+%v2 = OpTypeVector %float 2
+%v3 = OpTypeVector %float 3
+%v4 = OpTypeVector %float 4
+%iv3 = OpTypeVector %int 3
+%iv4 = OpTypeVector %int 4
+%bv2 = OpTypeVector %bool 2
+%Draw = OpTypeStruct %iv4 %iv4 %iv4 %iv4 %iv4 %iv4
+%pDraw = OpTypePointer 9 %Draw
+%d = OpVariable %pDraw 9
+%int0 = OpConstant %int 0
+%int1 = OpConstant %int 1
+%int2 = OpConstant %int 2
+%int5 = OpConstant %int 5
+%int25 = OpConstant %int 25
+%u1 = OpConstant %uint 1
+%u2 = OpConstant %uint 2
+%u3 = OpConstant %uint 3
+%u6 = OpConstant %uint 6
+%u22 = OpConstant %uint 22
+%u52 = OpConstant %uint 52
+%u400 = OpConstant %uint 400
+%img = OpTypeImage %float 1 0 0 0 1 0
+%dimg = OpTypeImage %float 1 1 0 0 1 0
+%imgs = OpTypeArray %img %u3
+%samp = OpTypeSampler
+%simg = OpTypeSampledImage %img
+%sdimg = OpTypeSampledImage %dimg
+%pimgs = OpTypePointer 0 %imgs
+%pimg = OpTypePointer 0 %img
+%pdimg = OpTypePointer 0 %dimg
+%psamp = OpTypePointer 0 %samp
+%maps = OpVariable %pimgs 0
+%shade = OpVariable %pdimg 0
+%wrap = OpVariable %psamp 0
+%less = OpVariable %psamp 0
+%pin_u = OpTypePointer 1 %uint
+%pin_v4 = OpTypePointer 1 %v4
+%pin_v3 = OpTypePointer 1 %v3
+%pin_v2 = OpTypePointer 1 %v2
+%pout_v4 = OpTypePointer 3 %v4
+%pout_v3 = OpTypePointer 3 %v3
+%pout_v2 = OpTypePointer 3 %v2
+%vid = OpVariable %pin_u 1
+%fcoord = OpVariable %pin_v4 1
+%mpos = OpVariable %pin_v3 1
+%mnrm = OpVariable %pin_v3 1
+%muv = OpVariable %pin_v2 1
+%iwld = OpVariable %pin_v3 1
+%inrm = OpVariable %pin_v3 1
+%iuv = OpVariable %pin_v2 1
+%pos = OpVariable %pout_v4 3
+%owld = OpVariable %pout_v3 3
+%onrm = OpVariable %pout_v3 3
+%ouv = OpVariable %pout_v2 3
+%ocol = OpVariable %pout_v4 3
+%f_f_v2 = OpTypeFunction %float %v2
+%f_v3_v2 = OpTypeFunction %v3 %v2
+%f_v4_v3 = OpTypeFunction %v4 %v3
+%f_v3_v3 = OpTypeFunction %v3 %v3
+%f_f_v3v3 = OpTypeFunction %float %v3 %v3
+%f_light = OpTypeFunction %v3 %v3 %v3 %v3 %float %float
+%f_v3_v4v3 = OpTypeFunction %v3 %v4 %v3
+%c0 = OpConstant %float 0.0
+%c1 = OpConstant %float 1.0
+%c2 = OpConstant %float 2.0
+%k0001 = OpConstant %float 0.001
+%k011 = OpConstant %float 0.11
+%k055 = OpConstant %float 0.55
+%k0083 = OpConstant %float 0.083
+%k07 = OpConstant %float 0.7
+%k031 = OpConstant %float 0.31
+%k012 = OpConstant %float 0.12
+%k057 = OpConstant %float 0.57
+%k041 = OpConstant %float 0.41
+%k006 = OpConstant %float 0.06
+%k18 = OpConstant %float 18.0
+%k28 = OpConstant %float 28.0
+%k110 = OpConstant %float 110.0
+%k025 = OpConstant %float 0.25
+%k04 = OpConstant %float 0.4
+%k0021 = OpConstant %float 0.021
+%k13 = OpConstant %float 1.3
+%k0017 = OpConstant %float 0.017
+%k7 = OpConstant %float 7.0
+%k0047 = OpConstant %float 0.047
+%k0031 = OpConstant %float 0.031
+%k25f = OpConstant %float 2.5
+%k4 = OpConstant %float 4.0
+%k01 = OpConstant %float 0.1
+%k00005 = OpConstant %float 0.0005
+%k600 = OpConstant %float 600.0
+%k59995 = OpConstant %float 599.95
+%k005 = OpConstant %float 0.05
+%k48 = OpConstant %float 48.0
+%k120 = OpConstant %float 120.0
+%k05 = OpConstant %float 0.5
+%k200 = OpConstant %float 200.0
+%k06 = OpConstant %float 0.6
+%k40 = OpConstant %float 40.0
+%k045 = OpConstant %float 0.45
+%k12 = OpConstant %float 12.0
+%k96 = OpConstant %float 96.0
+%k035 = OpConstant %float 0.35
+%k12f = OpConstant %float 1.2
+%k09994 = OpConstant %float 0.9994
+%k09997 = OpConstant %float 0.9997
+%k3 = OpConstant %float 3.0
+%k062 = OpConstant %float 0.62
+%k251 = OpConstant %float 2.51
+%k243 = OpConstant %float 2.43
+%k004 = OpConstant %float 0.04
+%k00015 = OpConstant %float 0.0015
+%k25 = OpConstant %float 25.0
+%ktexel = OpConstant %float 0.0003662109375
+%k1em4 = OpConstant %float 0.0001
+%kPI = OpConstant %float 3.14159265
+%k8 = OpConstant %float 8.0
+%k5 = OpConstant %float 5.0
+%k096 = OpConstant %float 0.96
+%k125 = OpConstant %float 1.25
+%k015 = OpConstant %float 0.15
+%k00052 = OpConstant %float 0.0052
+%k002 = OpConstant %float 0.02
+%k085 = OpConstant %float 0.85
+%k0043 = OpConstant %float 0.043
+%k0071 = OpConstant %float 0.071
+%k23 = OpConstant %float 2.3
+%k0057 = OpConstant %float 0.057
+%k023 = OpConstant %float 0.23
+%k072 = OpConstant %float 0.72
+%k112 = OpConstant %float 1.12
+%k24 = OpConstant %float 2.4
+%k066 = OpConstant %float 0.66
+%k053 = OpConstant %float 0.53
+%k009 = OpConstant %float 0.09
+%k022 = OpConstant %float 0.22
+%k032 = OpConstant %float 0.32
+%k09 = OpConstant %float 0.9
+%k075 = OpConstant %float 0.75
+%k042 = OpConstant %float 0.42
+%k036 = OpConstant %float 0.36
+%k003 = OpConstant %float 0.03
+%k059 = OpConstant %float 0.59
+%k014 = OpConstant %float 0.14
+%k02 = OpConstant %float 0.2
+%k017 = OpConstant %float 0.17
+%k013 = OpConstant %float 0.13
+%k034 = OpConstant %float 0.34
+%k046 = OpConstant %float 0.46
+%k52 = OpConstant %float 5.2
+%k4472 = OpConstant %float 4.472
+%k3536 = OpConstant %float 3.536
+%k03 = OpConstant %float 0.3
+%k037 = OpConstant %float 0.37
+%k16 = OpConstant %float 16.0
+%k22 = OpConstant %float 2.2
+%k6 = OpConstant %float 6.0
+%k060 = OpConstant %float 0.6
+%k66x = OpConstant %float 0.66
+%v2_0_6 = OpConstantComposite %v2 %c0 %k6
+%v2_0_12 = OpConstantComposite %v2 %c0 %k12
+%v2_e_0 = OpConstantComposite %v2 %k005 %c0
+%v2_0_e = OpConstantComposite %v2 %c0 %k005
+%v2_22 = OpConstantComposite %v2 %k22 %k22
+%v2_0 = OpConstantComposite %v2 %c0 %c0
+%v2_1 = OpConstantComposite %v2 %c1 %c1
+%v2_037 = OpConstantComposite %v2 %k037 %k037
+%v3_0_0_16 = OpConstantComposite %v3 %c0 %c0 %k16
+%up = OpConstantComposite %v3 %c0 %c1 %c0
+%horizon = OpConstantComposite %v3 %k066 %k060 %k053
+%zenith = OpConstantComposite %v3 %k009 %k022 %k05
+%glowc = OpConstantComposite %v3 %c1 %k062 %k032
+%discc = OpConstantComposite %v3 %c1 %k09 %k075
+%groundc = OpConstantComposite %v3 %k042 %k04 %k036
+%v3_003 = OpConstantComposite %v3 %k003 %k003 %k003
+%v3_059 = OpConstantComposite %v3 %k059 %k059 %k059
+%v3_014 = OpConstantComposite %v3 %k014 %k014 %k014
+%v3_0 = OpConstantComposite %v3 %c0 %c0 %c0
+%v3_1 = OpConstantComposite %v3 %c1 %c1 %c1
+%v3_100 = OpConstantComposite %v3 %c1 %c0 %c0
+%v3_035 = OpConstantComposite %v3 %k035 %k035 %k035
+%skylo = OpConstantComposite %v3 %k02 %k017 %k013
+%skyhi = OpConstantComposite %v3 %k034 %k046 %k66x
+%sunc = OpConstantComposite %v3 %k52 %k4472 %k3536
+%lumc = OpConstantComposite %v3 %k03 %k059 %k011
+%height = OpFunction %float 0 %f_f_v2
+%hp = OpFunctionParameter %v2
+%hl = OpLabel
+%hx = OpCompositeExtract %float %hp 0
+%hy = OpCompositeExtract %float %hp 1
+%h1 = OpFMul %float %hx %k011
+%h2 = OpExtInst %float %glsl 13 %h1
+%h3 = OpFMul %float %h2 %k055
+%h4 = OpFMul %float %hy %k0083
+%h5 = OpExtInst %float %glsl 14 %h4
+%h6 = OpFMul %float %h5 %k07
+%h7 = OpFAdd %float %h3 %h6
+%h8 = OpFAdd %float %hx %hy
+%h9 = OpFMul %float %h8 %k031
+%h10 = OpExtInst %float %glsl 13 %h9
+%h11 = OpFMul %float %h10 %k012
+%h12 = OpFMul %float %hx %k057
+%h13 = OpFMul %float %hy %k041
+%h14 = OpFSub %float %h12 %h13
+%h15 = OpExtInst %float %glsl 14 %h14
+%h16 = OpFMul %float %h15 %k006
+%h17 = OpFAdd %float %h11 %h16
+%h18 = OpFAdd %float %h7 %h17
+%h19 = OpFSub %v2 %hp %v2_0_6
+%h20 = OpExtInst %float %glsl 66 %h19
+%h21 = OpFDiv %float %h20 %k18
+%h22 = OpExtInst %float %glsl 43 %h21 %c0 %c1
+%h23 = OpFSub %v2 %hp %v2_0_12
+%h24 = OpExtInst %float %glsl 66 %h23
+%h25 = OpExtInst %float %glsl 49 %k28 %k110 %h24
+%h26 = OpFAdd %float %k025 %h22
+%h27 = OpFMul %float %h18 %h26
+%h28 = OpFSub %float %h27 %k04
+%h29 = OpFMul %float %hx %k0021
+%h30 = OpFAdd %float %h29 %k13
+%h31 = OpExtInst %float %glsl 13 %h30
+%h32 = OpFMul %float %hy %k0017
+%h33 = OpExtInst %float %glsl 14 %h32
+%h34 = OpFMul %float %h31 %h33
+%h35 = OpFMul %float %h34 %k7
+%h36 = OpFMul %float %hx %k0047
+%h37 = OpFMul %float %hy %k0031
+%h38 = OpFAdd %float %h36 %h37
+%h39 = OpExtInst %float %glsl 13 %h38
+%h40 = OpFMul %float %h39 %k25f
+%h41 = OpFAdd %float %h35 %h40
+%h42 = OpFAdd %float %h41 %k4
+%h43 = OpFMul %float %h42 %h25
+%h44 = OpFAdd %float %h28 %h43
+OpReturnValue %h44
+OpFunctionEnd
+%slope = OpFunction %v3 0 %f_v3_v2
+%sp = OpFunctionParameter %v2
+%sl = OpLabel
+%s1 = OpFAdd %v2 %sp %v2_e_0
+%s2 = OpFunctionCall %float %height %s1
+%s3 = OpFSub %v2 %sp %v2_e_0
+%s4 = OpFunctionCall %float %height %s3
+%s5 = OpFSub %float %s2 %s4
+%s6 = OpFAdd %v2 %sp %v2_0_e
+%s7 = OpFunctionCall %float %height %s6
+%s8 = OpFSub %v2 %sp %v2_0_e
+%s9 = OpFunctionCall %float %height %s8
+%s10 = OpFSub %float %s7 %s9
+%s11 = OpFNegate %float %s5
+%s12 = OpFNegate %float %s10
+%s13 = OpCompositeConstruct %v3 %s11 %k01 %s12
+%s14 = OpExtInst %v3 %glsl 69 %s13
+OpReturnValue %s14
+OpFunctionEnd
+%project = OpFunction %v4 0 %f_v4_v3
+%pp = OpFunctionParameter %v3
+%pl = OpLabel
+%pd = OpLoad %Draw %d
+%p1 = OpCompositeExtract %iv4 %pd 0
+%p2 = OpVectorShuffle %iv3 %p1 %p1 0 1 2
+%p3 = OpConvertSToF %v3 %p2
+%peye = OpVectorTimesScalar %v3 %p3 %k0001
+%p4 = OpCompositeExtract %iv4 %pd 1
+%p5 = OpVectorShuffle %iv3 %p4 %p4 0 1 2
+%p6 = OpConvertSToF %v3 %p5
+%p7 = OpVectorTimesScalar %v3 %p6 %k0001
+%p8 = OpFSub %v3 %p7 %peye
+%pf = OpExtInst %v3 %glsl 69 %p8
+%p9 = OpExtInst %v3 %glsl 68 %up %pf
+%pr = OpExtInst %v3 %glsl 69 %p9
+%pu = OpExtInst %v3 %glsl 68 %pf %pr
+%pv = OpFSub %v3 %pp %peye
+%pcx = OpDot %float %pv %pr
+%pcy = OpDot %float %pv %pu
+%pcz = OpDot %float %pv %pf
+%p10 = OpCompositeExtract %int %pd 0 3
+%p11 = OpConvertSToF %float %p10
+%p12 = OpFMul %float %p11 %k00005
+%p13 = OpExtInst %float %glsl 15 %p12
+%pt = OpFDiv %float %c1 %p13
+%p14 = OpCompositeExtract %int %pd 1 3
+%p15 = OpConvertSToF %float %p14
+%pasp = OpFMul %float %p15 %k0001
+%pa = OpFDiv %float %k600 %k59995
+%px1 = OpFMul %float %pcx %pt
+%px2 = OpFDiv %float %px1 %pasp
+%py1 = OpFMul %float %pcy %pt
+%py2 = OpFNegate %float %py1
+%pz1 = OpFMul %float %pcz %pa
+%pz2 = OpFMul %float %k005 %pa
+%pz3 = OpFSub %float %pz1 %pz2
+%pclip = OpCompositeConstruct %v4 %px2 %py2 %pz3 %pcz
+OpReturnValue %pclip
+OpFunctionEnd
+%lightspace = OpFunction %v3 0 %f_v3_v3
+%lp = OpFunctionParameter %v3
+%ll = OpLabel
+%ld = OpLoad %Draw %d
+%l1 = OpCompositeExtract %iv4 %ld 4
+%l2 = OpVectorShuffle %iv3 %l1 %l1 0 1 2
+%l3 = OpConvertSToF %v3 %l2
+%lsun = OpExtInst %v3 %glsl 69 %l3
+%l4 = OpExtInst %v3 %glsl 68 %up %lsun
+%lr = OpExtInst %v3 %glsl 69 %l4
+%lu = OpExtInst %v3 %glsl 68 %lsun %lr
+%lc = OpFSub %v3 %lp %v3_0_0_16
+%l5 = OpDot %float %lc %lr
+%l6 = OpFDiv %float %l5 %k48
+%l7 = OpDot %float %lc %lu
+%l8 = OpFDiv %float %l7 %k48
+%l9 = OpDot %float %lc %lsun
+%l10 = OpFDiv %float %l9 %k120
+%l11 = OpFSub %float %k05 %l10
+%l12 = OpCompositeConstruct %v3 %l6 %l8 %l11
+OpReturnValue %l12
+OpFunctionEnd
+%placed = OpFunction %v3 0 %f_v3_v3
+%ql = OpFunctionParameter %v3
+%qlab = OpLabel
+%qd = OpLoad %Draw %d
+%q1 = OpCompositeExtract %iv4 %qd 3
+%q2 = OpVectorShuffle %iv3 %q1 %q1 0 1 2
+%q3 = OpConvertSToF %v3 %q2
+%qsize = OpVectorTimesScalar %v3 %q3 %k0001
+%q4 = OpCompositeExtract %int %qd 2 3
+%q5 = OpConvertSToF %float %q4
+%qyaw = OpFMul %float %q5 %k0001
+%qp = OpFMul %v3 %ql %qsize
+%qc = OpExtInst %float %glsl 14 %qyaw
+%qs = OpExtInst %float %glsl 13 %qyaw
+%qx = OpCompositeExtract %float %qp 0
+%qy = OpCompositeExtract %float %qp 1
+%qz = OpCompositeExtract %float %qp 2
+%q6 = OpFMul %float %qx %qc
+%q7 = OpFMul %float %qz %qs
+%q8 = OpFSub %float %q6 %q7
+%q9 = OpFMul %float %qx %qs
+%q10 = OpFMul %float %qz %qc
+%q11 = OpFAdd %float %q9 %q10
+%q12 = OpCompositeExtract %iv4 %qd 2
+%q13 = OpVectorShuffle %iv3 %q12 %q12 0 1 2
+%q14 = OpConvertSToF %v3 %q13
+%q15 = OpVectorTimesScalar %v3 %q14 %k0001
+%qax = OpCompositeExtract %float %q15 0
+%qay = OpCompositeExtract %float %q15 1
+%qaz = OpCompositeExtract %float %q15 2
+%q16 = OpCompositeConstruct %v2 %qax %qaz
+%q17 = OpFunctionCall %float %height %q16
+%q18 = OpFAdd %float %q17 %qay
+%qsy = OpCompositeExtract %float %qsize 1
+%q19 = OpFMul %float %qsy %k05
+%q20 = OpFAdd %float %q18 %q19
+%q21 = OpFAdd %float %q8 %qax
+%q22 = OpFAdd %float %qy %q20
+%q23 = OpFAdd %float %q11 %qaz
+%q24 = OpCompositeConstruct %v3 %q21 %q22 %q23
+OpReturnValue %q24
+OpFunctionEnd
+%skyColor = OpFunction %v3 0 %f_v3_v3
+%kd = OpFunctionParameter %v3
+%kl = OpLabel
+%kdd = OpLoad %Draw %d
+%ks1 = OpCompositeExtract %iv4 %kdd 4
+%ks2 = OpVectorShuffle %iv3 %ks1 %ks1 0 1 2
+%ks3 = OpConvertSToF %v3 %ks2
+%ksun = OpExtInst %v3 %glsl 69 %ks3
+%kdy = OpCompositeExtract %float %kd 1
+%kup = OpExtInst %float %glsl 43 %kdy %c0 %c1
+%kpw = OpExtInst %float %glsl 26 %kup %k045
+%kpwv = OpCompositeConstruct %v3 %kpw %kpw %kpw
+%kc1 = OpExtInst %v3 %glsl 46 %horizon %zenith %kpwv
+%kmu0 = OpDot %float %kd %ksun
+%kmu = OpExtInst %float %glsl 43 %kmu0 %c0 %c1
+%kp12 = OpExtInst %float %glsl 26 %kmu %k12
+%kp96 = OpExtInst %float %glsl 26 %kmu %k96
+%ka = OpFMul %float %kp12 %k035
+%kb = OpFMul %float %kp96 %k12f
+%kab = OpFAdd %float %ka %kb
+%kg = OpVectorTimesScalar %v3 %glowc %kab
+%kc2 = OpFAdd %v3 %kc1 %kg
+%kss = OpExtInst %float %glsl 49 %k09994 %k09997 %kmu
+%ksd = OpFMul %float %kss %k40
+%ksv = OpVectorTimesScalar %v3 %discc %ksd
+%kc3 = OpFAdd %v3 %kc2 %ksv
+%kny = OpFNegate %float %kdy
+%kny3 = OpFMul %float %kny %k3
+%kgr = OpExtInst %float %glsl 43 %kny3 %c0 %c1
+%kgrv = OpCompositeConstruct %v3 %kgr %kgr %kgr
+%kc4 = OpExtInst %v3 %glsl 46 %kc3 %groundc %kgrv
+OpReturnValue %kc4
+OpFunctionEnd
+%aces = OpFunction %v3 0 %f_v3_v3
+%ax = OpFunctionParameter %v3
+%al = OpLabel
+%a1 = OpVectorTimesScalar %v3 %ax %k062
+%a2 = OpVectorTimesScalar %v3 %a1 %k251
+%a3 = OpFAdd %v3 %a2 %v3_003
+%a4 = OpFMul %v3 %a1 %a3
+%a5 = OpVectorTimesScalar %v3 %a1 %k243
+%a6 = OpFAdd %v3 %a5 %v3_059
+%a7 = OpFMul %v3 %a1 %a6
+%a8 = OpFAdd %v3 %a7 %v3_014
+%a9 = OpFDiv %v3 %a4 %a8
+%a10 = OpExtInst %v3 %glsl 43 %a9 %v3_0 %v3_1
+OpReturnValue %a10
+OpFunctionEnd
+%sunlit = OpFunction %float 0 %f_f_v3v3
+%uw = OpFunctionParameter %v3
+%un = OpFunctionParameter %v3
+%ue = OpLabel
+%su1 = OpVectorTimesScalar %v3 %un %k004
+%su2 = OpFAdd %v3 %uw %su1
+%us = OpFunctionCall %v3 %lightspace %su2
+%usx = OpCompositeExtract %float %us 0
+%usy = OpCompositeExtract %float %us 1
+%usz = OpCompositeExtract %float %us 2
+%su3 = OpFMul %float %usx %k05
+%su4 = OpFAdd %float %su3 %k05
+%su5 = OpFMul %float %usy %k05
+%su6 = OpFSub %float %k05 %su5
+%uuv = OpCompositeConstruct %v2 %su4 %su6
+%su7 = OpFOrdLessThan %bv2 %uuv %v2_0
+%su8 = OpAny %bool %su7
+%su9 = OpFOrdGreaterThan %bv2 %uuv %v2_1
+%su10 = OpAny %bool %su9
+%uout = OpLogicalOr %bool %su8 %su10
+%uref = OpFSub %float %usz %k00015
+OpBranch %uhead
+%uhead = OpLabel
+%ui = OpPhi %int %int0 %ue %uinext %ucont
+%ulit = OpPhi %float %c0 %ue %ulitnext %ucont
+OpLoopMerge %umerge %ucont 0
+OpBranch %ucheck
+%ucheck = OpLabel
+%ucond = OpSLessThan %bool %ui %int25
+OpBranchConditional %ucond %ubody %umerge
+%ubody = OpLabel
+%ux = OpSRem %int %ui %int5
+%ux2 = OpISub %int %ux %int2
+%uy = OpSDiv %int %ui %int5
+%uy2 = OpISub %int %uy %int2
+%uxf = OpConvertSToF %float %ux2
+%uyf = OpConvertSToF %float %uy2
+%uoff = OpCompositeConstruct %v2 %uxf %uyf
+%uoff2 = OpVectorTimesScalar %v2 %uoff %ktexel
+%uc = OpFAdd %v2 %uuv %uoff2
+%uimg = OpLoad %dimg %shade
+%usmp = OpLoad %samp %less
+%usi = OpSampledImage %sdimg %uimg %usmp
+%usam = OpImageSampleDrefExplicitLod %float %usi %uc %uref 2 %c0
+%ulitnext = OpFAdd %float %ulit %usam
+OpBranch %ucont
+%ucont = OpLabel
+%uinext = OpIAdd %int %ui %int1
+OpBranch %uhead
+%umerge = OpLabel
+%uavg = OpFDiv %float %ulit %k25
+%ures = OpSelect %float %uout %c1 %uavg
+OpReturnValue %ures
+OpFunctionEnd
+%lighting = OpFunction %v3 0 %f_light
+%gw = OpFunctionParameter %v3
+%gn = OpFunctionParameter %v3
+%galb = OpFunctionParameter %v3
+%grough = OpFunctionParameter %float
+%gao = OpFunctionParameter %float
+%glab = OpLabel
+%gd = OpLoad %Draw %d
+%g1 = OpCompositeExtract %iv4 %gd 4
+%g2 = OpVectorShuffle %iv3 %g1 %g1 0 1 2
+%g3 = OpConvertSToF %v3 %g2
+%gL = OpExtInst %v3 %glsl 69 %g3
+%g4 = OpCompositeExtract %iv4 %gd 0
+%g5 = OpVectorShuffle %iv3 %g4 %g4 0 1 2
+%g6 = OpConvertSToF %v3 %g5
+%gE = OpVectorTimesScalar %v3 %g6 %k0001
+%g7 = OpFSub %v3 %gE %gw
+%gV = OpExtInst %v3 %glsl 69 %g7
+%g8 = OpFAdd %v3 %gL %gV
+%gH = OpExtInst %v3 %glsl 69 %g8
+%g9 = OpDot %float %gn %gL
+%gnl = OpExtInst %float %glsl 43 %g9 %c0 %c1
+%g10 = OpDot %float %gn %gV
+%g11 = OpExtInst %float %glsl 43 %g10 %c0 %c1
+%gnv = OpFAdd %float %g11 %k1em4
+%g12 = OpDot %float %gn %gH
+%gnh = OpExtInst %float %glsl 43 %g12 %c0 %c1
+%ga = OpFMul %float %grough %grough
+%ga2 = OpFMul %float %ga %ga
+%g13 = OpFMul %float %gnh %gnh
+%g14 = OpFSub %float %ga2 %c1
+%g15 = OpFMul %float %g13 %g14
+%gdd = OpFAdd %float %g15 %c1
+%g16 = OpFMul %float %kPI %gdd
+%g17 = OpFMul %float %g16 %gdd
+%gD = OpFDiv %float %ga2 %g17
+%g18 = OpFAdd %float %grough %c1
+%g19 = OpFMul %float %g18 %g18
+%gk = OpFDiv %float %g19 %k8
+%g20 = OpFSub %float %c1 %gk
+%g21 = OpFMul %float %gnl %g20
+%g22 = OpFAdd %float %g21 %gk
+%g23 = OpFDiv %float %gnl %g22
+%g24 = OpFMul %float %gnv %g20
+%g25 = OpFAdd %float %g24 %gk
+%g26 = OpFDiv %float %gnv %g25
+%gG = OpFMul %float %g23 %g26
+%g27 = OpDot %float %gV %gH
+%g28 = OpExtInst %float %glsl 43 %g27 %c0 %c1
+%g29 = OpFSub %float %c1 %g28
+%g30 = OpExtInst %float %glsl 26 %g29 %k5
+%g31 = OpFMul %float %k096 %g30
+%gF = OpFAdd %float %k004 %g31
+%g32 = OpFMul %float %gD %gG
+%g33 = OpFMul %float %g32 %gF
+%g34 = OpFMul %float %k4 %gnl
+%g35 = OpFMul %float %g34 %gnv
+%g36 = OpExtInst %float %glsl 40 %g35 %k1em4
+%gspec = OpFDiv %float %g33 %g36
+%g37 = OpFSub %float %c1 %gF
+%g38 = OpFDiv %float %g37 %kPI
+%gdiff = OpVectorTimesScalar %v3 %galb %g38
+%gsh = OpFunctionCall %float %sunlit %gw %gn
+%gny = OpCompositeExtract %float %gn 1
+%g39 = OpFMul %float %gny %k05
+%g40 = OpFAdd %float %g39 %k05
+%g41 = OpCompositeConstruct %v3 %g40 %g40 %g40
+%gsky = OpExtInst %v3 %glsl 46 %skylo %skyhi %g41
+%g42 = OpCompositeConstruct %v3 %gspec %gspec %gspec
+%g43 = OpFAdd %v3 %gdiff %g42
+%g44 = OpFMul %v3 %g43 %sunc
+%g45 = OpFMul %float %gnl %gsh
+%g46 = OpVectorTimesScalar %v3 %g44 %g45
+%g47 = OpFMul %v3 %galb %gsky
+%g48 = OpFMul %float %gao %k125
+%g49 = OpVectorTimesScalar %v3 %g47 %g48
+%gc = OpFAdd %v3 %g46 %g49
+%g50 = OpFSub %v3 %gw %gE
+%gdist = OpExtInst %float %glsl 66 %g50
+%gdir = OpFNegate %v3 %gV
+%gwy = OpCompositeExtract %float %gw 1
+%g51 = OpExtInst %float %glsl 40 %gwy %c0
+%g52 = OpFMul %float %g51 %k015
+%g53 = OpFNegate %float %g52
+%g54 = OpExtInst %float %glsl 27 %g53
+%g55 = OpFMul %float %gdist %k00052
+%g56 = OpFMul %float %g55 %g54
+%g57 = OpFNegate %float %g56
+%g58 = OpExtInst %float %glsl 27 %g57
+%gfog = OpFSub %float %c1 %g58
+%gdx = OpCompositeExtract %float %gdir 0
+%gdy = OpCompositeExtract %float %gdir 1
+%gdz = OpCompositeExtract %float %gdir 2
+%g59 = OpExtInst %float %glsl 40 %gdy %k002
+%g60 = OpCompositeConstruct %v3 %gdx %g59 %gdz
+%g61 = OpExtInst %v3 %glsl 69 %g60
+%g62 = OpFunctionCall %v3 %skyColor %g61
+%ghaze = OpVectorTimesScalar %v3 %g62 %k085
+%g63 = OpCompositeConstruct %v3 %gfog %gfog %gfog
+%g64 = OpExtInst %v3 %glsl 46 %gc %ghaze %g63
+OpReturnValue %g64
+OpFunctionEnd
+%unpackN = OpFunction %v3 0 %f_v3_v4v3
+%nt = OpFunctionParameter %v4
+%nn = OpFunctionParameter %v3
+%nlab = OpLabel
+%n1 = OpVectorShuffle %v3 %nt %nt 0 1 2
+%n2 = OpVectorTimesScalar %v3 %n1 %c2
+%nm = OpFSub %v3 %n2 %v3_1
+%nnx = OpCompositeExtract %float %nn 0
+%n3 = OpVectorTimesScalar %v3 %nn %nnx
+%n4 = OpFSub %v3 %v3_100 %n3
+%ntx = OpExtInst %v3 %glsl 69 %n4
+%nbz = OpExtInst %v3 %glsl 68 %ntx %nn
+%nmx = OpCompositeExtract %float %nm 0
+%nmy = OpCompositeExtract %float %nm 1
+%nmz = OpCompositeExtract %float %nm 2
+%n5 = OpVectorTimesScalar %v3 %ntx %nmx
+%n6 = OpVectorTimesScalar %v3 %nbz %nmy
+%n7 = OpFSub %v3 %n5 %n6
+%n8 = OpVectorTimesScalar %v3 %nn %nmz
+%n9 = OpFAdd %v3 %n7 %n8
+%n10 = OpExtInst %v3 %glsl 69 %n9
+OpReturnValue %n10
+OpFunctionEnd
+%patch = OpFunction %float 0 %f_f_v2
+%tp = OpFunctionParameter %v2
+%tlab = OpLabel
+%tx = OpCompositeExtract %float %tp 0
+%ty = OpCompositeExtract %float %tp 1
+%t1 = OpFMul %float %ty %k0043
+%t2 = OpExtInst %float %glsl 13 %t1
+%t3 = OpFMul %float %t2 %c2
+%t4 = OpFMul %float %tx %k0071
+%t5 = OpFAdd %float %t4 %t3
+%t6 = OpExtInst %float %glsl 13 %t5
+%t7 = OpFMul %float %t6 %k05
+%t8 = OpFMul %float %tx %k0031
+%t9 = OpExtInst %float %glsl 13 %t8
+%t10 = OpFMul %float %t9 %k23
+%t11 = OpFMul %float %ty %k0057
+%t12 = OpFAdd %float %t11 %t10
+%t13 = OpExtInst %float %glsl 13 %t12
+%t14 = OpFMul %float %t13 %k05
+%t15 = OpFAdd %float %t7 %t14
+OpReturnValue %t15
+OpFunctionEnd
+%vsSky = OpFunction %void 0 %fnv
+%kyl = OpLabel
+%ky0 = OpLoad %uint %vid
+%ky1 = OpShiftLeftLogical %uint %ky0 %u1
+%ky2 = OpBitwiseAnd %uint %ky1 %u2
+%ky3 = OpConvertUToF %float %ky2
+%ky4 = OpBitwiseAnd %uint %ky0 %u2
+%ky5 = OpConvertUToF %float %ky4
+%ky6 = OpFMul %float %ky3 %c2
+%ky7 = OpFSub %float %ky6 %c1
+%ky8 = OpFMul %float %ky5 %c2
+%ky9 = OpFSub %float %ky8 %c1
+%ky10 = OpCompositeConstruct %v4 %ky7 %ky9 %c0 %c1
+OpStore %pos %ky10
+OpReturn
+OpFunctionEnd
+%psSky = OpFunction %void 0 %fnv
+%yl = OpLabel
+%ya = OpLoad %v4 %fcoord
+%yd = OpLoad %Draw %d
+%ysw = OpCompositeExtract %int %yd 3 3
+%yswf = OpConvertSToF %float %ysw
+%ylw = OpCompositeExtract %int %yd 5 3
+%ylwf = OpConvertSToF %float %ylw
+%yax = OpCompositeExtract %float %ya 0
+%yay = OpCompositeExtract %float %ya 1
+%y1 = OpFDiv %float %yax %yswf
+%y2 = OpFDiv %float %yay %ylwf
+%y3 = OpFMul %float %y1 %c2
+%ynx = OpFSub %float %y3 %c1
+%y4 = OpFMul %float %y2 %c2
+%yny = OpFSub %float %y4 %c1
+%ye1 = OpCompositeExtract %iv4 %yd 0
+%ye2 = OpVectorShuffle %iv3 %ye1 %ye1 0 1 2
+%ye3 = OpConvertSToF %v3 %ye2
+%yeye = OpVectorTimesScalar %v3 %ye3 %k0001
+%yt1 = OpCompositeExtract %iv4 %yd 1
+%yt2 = OpVectorShuffle %iv3 %yt1 %yt1 0 1 2
+%yt3 = OpConvertSToF %v3 %yt2
+%yt4 = OpVectorTimesScalar %v3 %yt3 %k0001
+%yt5 = OpFSub %v3 %yt4 %yeye
+%yf = OpExtInst %v3 %glsl 69 %yt5
+%yr0 = OpExtInst %v3 %glsl 68 %up %yf
+%yr = OpExtInst %v3 %glsl 69 %yr0
+%yu = OpExtInst %v3 %glsl 68 %yf %yr
+%yw = OpCompositeExtract %int %yd 0 3
+%ywf = OpConvertSToF %float %yw
+%yw2 = OpFMul %float %ywf %k00005
+%yt = OpExtInst %float %glsl 15 %yw2
+%yaw = OpCompositeExtract %int %yd 1 3
+%yawf = OpConvertSToF %float %yaw
+%yasp = OpFMul %float %yawf %k0001
+%y5 = OpFMul %float %ynx %yt
+%y6 = OpFMul %float %y5 %yasp
+%y7 = OpVectorTimesScalar %v3 %yr %y6
+%y8 = OpFMul %float %yny %yt
+%y9 = OpVectorTimesScalar %v3 %yu %y8
+%y10 = OpFAdd %v3 %yf %y7
+%y11 = OpFSub %v3 %y10 %y9
+%ydir = OpExtInst %v3 %glsl 69 %y11
+%y12 = OpFunctionCall %v3 %skyColor %ydir
+%y13 = OpVectorTimesScalar %v3 %y12 %k125
+%y14 = OpFunctionCall %v3 %aces %y13
+%yout = OpCompositeConstruct %v4 %y14 %c1
+OpStore %ocol %yout
+OpReturn
+OpFunctionEnd
+%vsGround = OpFunction %void 0 %fnv
+%wl = OpLabel
+%wid = OpLoad %uint %vid
+%wq = OpUDiv %uint %wid %u6
+%wcr = OpUMod %uint %wid %u6
+%wkx = OpUMod %uint %wq %u400
+%wky = OpUDiv %uint %wq %u400
+%w1 = OpShiftRightLogical %uint %u52 %wcr
+%wsx = OpBitwiseAnd %uint %w1 %u1
+%w2 = OpShiftRightLogical %uint %u22 %wcr
+%wsy = OpBitwiseAnd %uint %w2 %u1
+%w3 = OpIAdd %uint %wkx %wsx
+%w4 = OpIAdd %uint %wky %wsy
+%w5 = OpConvertUToF %float %w3
+%w6 = OpConvertUToF %float %w4
+%w7 = OpFSub %float %w5 %k200
+%w8 = OpFMul %float %w7 %k06
+%w9 = OpFSub %float %w6 %k200
+%w10 = OpFMul %float %w9 %k06
+%w11 = OpFAdd %float %w10 %k40
+%wp = OpCompositeConstruct %v2 %w8 %w11
+%wh = OpFunctionCall %float %height %wp
+%ww = OpCompositeConstruct %v3 %w8 %wh %w11
+%wn = OpFunctionCall %v3 %slope %wp
+%wuv = OpFDiv %v2 %wp %v2_22
+%wclip = OpFunctionCall %v4 %project %ww
+OpStore %pos %wclip
+OpStore %owld %ww
+OpStore %onrm %wn
+OpStore %ouv %wuv
+OpReturn
+OpFunctionEnd
+%vsMesh = OpFunction %void 0 %fnv
+%ml = OpLabel
+%mp = OpLoad %v3 %mpos
+%mn = OpLoad %v3 %mnrm
+%mu = OpLoad %v2 %muv
+%md = OpLoad %Draw %d
+%m1 = OpCompositeExtract %iv4 %md 3
+%m2 = OpVectorShuffle %iv3 %m1 %m1 0 1 2
+%m3 = OpConvertSToF %v3 %m2
+%msize = OpVectorTimesScalar %v3 %m3 %k0001
+%m4 = OpCompositeExtract %int %md 2 3
+%m5 = OpConvertSToF %float %m4
+%myaw = OpFMul %float %m5 %k0001
+%mnn = OpFDiv %v3 %mn %msize
+%mc = OpExtInst %float %glsl 14 %myaw
+%ms = OpExtInst %float %glsl 13 %myaw
+%mx = OpCompositeExtract %float %mnn 0
+%my = OpCompositeExtract %float %mnn 1
+%mz = OpCompositeExtract %float %mnn 2
+%m6 = OpFMul %float %mx %mc
+%m7 = OpFMul %float %mz %ms
+%m8 = OpFSub %float %m6 %m7
+%m9 = OpFMul %float %mx %ms
+%m10 = OpFMul %float %mz %mc
+%m11 = OpFAdd %float %m9 %m10
+%m12 = OpCompositeConstruct %v3 %m8 %my %m11
+%mw = OpFunctionCall %v3 %placed %mp
+%mnr = OpExtInst %v3 %glsl 69 %m12
+%mclip = OpFunctionCall %v4 %project %mw
+OpStore %pos %mclip
+OpStore %owld %mw
+OpStore %onrm %mnr
+OpStore %ouv %mu
+OpReturn
+OpFunctionEnd
+%vsShadow = OpFunction %void 0 %fnv
+%vsl = OpLabel
+%vs1 = OpLoad %v3 %mpos
+%vs2 = OpFunctionCall %v3 %placed %vs1
+%vs3 = OpFunctionCall %v3 %lightspace %vs2
+%vsx = OpCompositeExtract %float %vs3 0
+%vsy = OpCompositeExtract %float %vs3 1
+%vsz = OpCompositeExtract %float %vs3 2
+%vsny = OpFNegate %float %vsy
+%vsc = OpCompositeConstruct %v4 %vsx %vsny %vsz %c1
+OpStore %pos %vsc
+OpReturn
+OpFunctionEnd
+%psGround = OpFunction %void 0 %fnv
+%rl = OpLabel
+%rw = OpLoad %v3 %iwld
+%rn = OpLoad %v3 %inrm
+%ruv = OpLoad %v2 %iuv
+%rs = OpLoad %samp %wrap
+%r0p = OpAccessChain %pimg %maps %int0
+%r0 = OpLoad %img %r0p
+%r0s = OpSampledImage %simg %r0 %rs
+%rnear4 = OpImageSampleImplicitLod %v4 %r0s %ruv
+%rnear = OpVectorShuffle %v3 %rnear4 %rnear4 0 1 2
+%r1 = OpVectorTimesScalar %v2 %ruv %k023
+%r2 = OpFAdd %v2 %r1 %v2_037
+%rfar4 = OpImageSampleImplicitLod %v4 %r0s %r2
+%rfar = OpVectorShuffle %v3 %rfar4 %rfar4 0 1 2
+%r3 = OpExtInst %v3 %glsl 46 %rnear %rfar %v3_035
+%rwx = OpCompositeExtract %float %rw 0
+%rwz = OpCompositeExtract %float %rw 2
+%rxz = OpCompositeConstruct %v2 %rwx %rwz
+%r4 = OpFunctionCall %float %patch %rxz
+%r5 = OpFMul %float %r4 %k05
+%r6 = OpFAdd %float %r5 %k05
+%r7 = OpExtInst %float %glsl 46 %k072 %k112 %r6
+%ralb = OpVectorTimesScalar %v3 %r3 %r7
+%r2p = OpAccessChain %pimg %maps %int2
+%r2i = OpLoad %img %r2p
+%r2s = OpSampledImage %simg %r2i %rs
+%rarm4 = OpImageSampleImplicitLod %v4 %r2s %ruv
+%r1p = OpAccessChain %pimg %maps %int1
+%r1i = OpLoad %img %r1p
+%r1s = OpSampledImage %simg %r1i %rs
+%rnm4 = OpImageSampleImplicitLod %v4 %r1s %ruv
+%rnn = OpExtInst %v3 %glsl 69 %rn
+%rN = OpFunctionCall %v3 %unpackN %rnm4 %rnn
+%rag = OpCompositeExtract %float %rarm4 1
+%rar = OpCompositeExtract %float %rarm4 0
+%rrough = OpExtInst %float %glsl 40 %rag %k035
+%rc = OpFunctionCall %v3 %lighting %rw %rN %ralb %rrough %rar
+%rt = OpFunctionCall %v3 %aces %rc
+%rout = OpCompositeConstruct %v4 %rt %c1
+OpStore %ocol %rout
+OpReturn
+OpFunctionEnd
+%psMesh = OpFunction %void 0 %fnv
+%el = OpLabel
+%ew = OpLoad %v3 %iwld
+%en = OpLoad %v3 %inrm
+%euv = OpLoad %v2 %iuv
+%ed = OpLoad %Draw %d
+%es = OpLoad %samp %wrap
+%e0p = OpAccessChain %pimg %maps %int0
+%e0 = OpLoad %img %e0p
+%e0s = OpSampledImage %simg %e0 %es
+%ec4 = OpImageSampleImplicitLod %v4 %e0s %euv
+%ec3 = OpVectorShuffle %v3 %ec4 %ec4 0 1 2
+%elx = OpCompositeExtract %int %ed 5 0
+%elxf = OpConvertSToF %float %elx
+%e1 = OpFMul %float %elxf %k0001
+%ealb = OpVectorTimesScalar %v3 %ec3 %e1
+%eN = OpExtInst %v3 %glsl 69 %en
+%ely = OpCompositeExtract %int %ed 5 1
+%elyf = OpConvertSToF %float %ely
+%erough = OpFMul %float %elyf %k0001
+%e2 = OpDot %float %ealb %lumc
+%e3 = OpFMul %float %e2 %k24
+%e4 = OpFAdd %float %e3 %k035
+%ecav = OpExtInst %float %glsl 43 %e4 %c0 %c1
+%ec = OpFunctionCall %v3 %lighting %ew %eN %ealb %erough %ecav
+%et = OpFunctionCall %v3 %aces %ec
+%eout = OpCompositeConstruct %v4 %et %c1
+OpStore %ocol %eout
+OpReturn
+OpFunctionEnd

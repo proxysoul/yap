@@ -1,0 +1,4 @@
+games/fps.yap:71 def 0B stash score
+games/fps.yap:494 write restart 8B set score 0
+games/fps.yap:554 write fire_check 16B add score 1
+games/fps.yap:1199 read no_flash 264B num str sl score

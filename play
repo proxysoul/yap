@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case ${1:-hood} in
+fps) mkdir -p .play; ./yap games/fps.yap .play/fps; exec .play/fps ;;
+court|hood) ;;
+*) echo 'play hood | play fps'; exit 1 ;;
+esac
+mkdir -p .play
+build=$(mktemp -d .play/build.XXXXXX)
+trap 'rm -f "$build"/*; rmdir "$build"' EXIT
+./yap games/hood/court.yap "$build/court"
+./yap games/hood/hood.yap "$build/hood"
+./yap games/hood/canopy.yap "$build/canopy"
+"$build/canopy" > "$build/canopy.wav"
+./yap games/hood/foley.yap "$build/sounds"
+"$build/sounds" > "$build/sounds.pcm"
+./yap games/hood/grove.yap "$build/plant"
+"$build/plant" > "$build/grove"
+for file in grove canopy.wav sounds.pcm court hood; do mv "$build/$file" ".play/$file"; done
+skin=base
+if [ -f .play/atlas.scn ]; then skin=local; fi
+if [ -f .play/refined.scn ]; then skin=fit; fi
+if [ -f .play/suit.scn ] && [ -f .play/take.bin ]; then skin=suit; fi
+.play/hood "$skin" "${2:-}"

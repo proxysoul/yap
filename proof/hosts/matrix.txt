@@ -1,0 +1,10 @@
+macos-arm64        19 passed 0 failed
+linux-arm64        15 passed 0 failed
+linux-x64-rosetta  15 passed 0 failed
+linux-x64-wsl      15 passed 0 failed
+windows-x64        15 passed 0 failed
+dd32629ef1002027d3fa0ea9f560bbe0a1a6df32a795b5e85095c806067b71ed  yap
+05fef9166fcd9b588a31d98b0882188b754bda74a17f024535aa387361eb810e  yap-linux
+43c6bac84f799fa6ffbb64e2d8d681872b127d613459c2aff8179429e614d7dd  yap-linux-arm64
+4efb05db4fa96e3a05c526c884fb850405e01911a94d17c5874cc10915a3a35b  yap.exe
+ALL CLEAN

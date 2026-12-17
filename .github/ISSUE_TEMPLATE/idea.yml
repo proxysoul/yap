@@ -1,0 +1,20 @@
+name: Idea
+description: A new word, a new target, a program or a better proof.
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want Yap to do
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: How it would look in a .yap file
+      render: text
+  - type: textarea
+    id: boundary
+    attributes:
+      label: What it needs from the operating system
+      description: Yap may call OS libraries and GPU drivers, never a compiler, assembler, linker or runtime.

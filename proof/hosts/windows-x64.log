@@ -1,0 +1,18 @@
+Microsoft Windows NT 10.0.26300.0
+pass  yap builds itself with an empty PATH
+pass  the rebuilt yap is byte-identical to the shipped one: 4efb05db4fa96e3a
+pass  the rebuilt yap rebuilds itself identically
+pass  this yap writes the macOS, Linux x86-64, Linux arm64 and Windows writers byte for byte as shipped
+pass  hello: sealed build, same bytes twice, 3584 bytes
+pass  tests/words: sealed build, same bytes twice, 5120 bytes
+pass  tests/files: sealed build, same bytes twice, 6656 bytes
+pass  tests/squad: sealed build, same bytes twice, 9216 bytes
+pass  hello prints its two lines and exits with 7
+pass  an out-of-bounds write is caught: exit 70, yap: out of bounds
+pass  files reads its 852-byte source, then its write past a row is caught: exit 70
+pass  squads, four numbers per vector instruction, match the same work done one number at a time: 8 tests, 0 bad
+yap: bet. 12800 bytes of x86-64 PE. it ate -> C:/Users/user\AppData\Local\Temp\yap-5bfa82e9-cd3a-496a-8a86-d0d8355633a7/sugar.exe    
+pass  x = a + b * 2, if/while/for/loop blocks, break, continue, print and names made on first use give tests/sugar.out
+pass  a constant index past the end is refused when building, before the program ever runs
+pass  a file name without its end marker is refused: exit 70
+all checks passed on Windows AMD64

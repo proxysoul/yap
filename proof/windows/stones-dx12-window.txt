@@ -1,0 +1,1 @@
+exe=C:/Users/user\yapgpu\stones-win.exe pid=37556 title='yap stones on DirectX 12' window_found_s=0.15 rect=1900,160,2876,739 frames=360 seconds=24.01 foreground=True alive_at_end=True closed_by_window=True keys=0

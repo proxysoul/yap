@@ -1,0 +1,7 @@
+keys awsedftgyhujkol
+note = key in keys
+lit = note for 15 ticks
+count = count of note
+recent = last 8 of note
+on note: play tone, draw
+quit on q

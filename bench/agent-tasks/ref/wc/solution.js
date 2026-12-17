@@ -1,0 +1,1 @@
+const fs=require("fs");let d;try{d=fs.readFileSync(process.argv[2])}catch{process.exit(1)}let l=0,w=0,inw=false;for(const b of d){if(b===10)l++;const s=b===32||b===9||b===10;if(!s&&!inw)w++;inw=!s}process.stdout.write(`${l} ${w} ${d.length}\n`)

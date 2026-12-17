@@ -1,0 +1,3 @@
+Build a data parser in solution.yap. Usage: PROG FILE. Each line of FILE is `name,score`: name is 1 to 20 ASCII letters, score is a decimal number from 0 to 999999. FILE has at most 500 lines and may or may not end with a newline. Print `total T` and a newline, where T is the sum of all scores, then `best NAME` and a newline, where NAME has the highest score (the first such line on a tie). For an empty file print `total 0` then `best none`. Exit with code 0.
+
+Write it in Yap. It is built with `./yap solution.yap sol` and run as `./sol`.

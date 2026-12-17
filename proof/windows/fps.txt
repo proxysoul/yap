@@ -1,0 +1,1 @@
+exe=C:/Users/user\yap\win\win-fps.exe pid=21744 title='yap fps' window_found_s=0.14 rect=1900,160,2396,499 frames=270 seconds=18 foreground=True alive_at_end=True closed_by_window=True keys=270

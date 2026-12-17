@@ -1,0 +1,16 @@
+{
+ "round": "r3a",
+ "task": "rot13",
+ "lang": "yap",
+ "work": "/tmp/wfa7pjq3y",
+ "writer_sha256": "5232c9c62a1bcd069fdb7a294d94fee5a5c95b2529710126abd9b6d84bbe9971",
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\nlsp-reaper: process ages unreadable (EPERM: operation not permitted, posix_spawn 'ps') \u2014 keeping 2 registered child(ren) unreaped\n",
+ "wall_s": 34.0,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

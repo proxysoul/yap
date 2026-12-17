@@ -1,0 +1,13 @@
+$ openssl s_client -connect 127.0.0.1:7791 -brief
+Can't use SSL_get_servername
+depth=0 CN=yap-chat
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.2
+Ciphersuite: ECDHE-ECDSA-AES256-GCM-SHA384
+Peer certificate: CN=yap-chat
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification error: self-signed certificate
+Peer Temp Key: ECDH, prime256v1, 256 bits
+DONE

@@ -1,0 +1,21 @@
+[
+ {
+  "cmd": [
+   ".play/orbit",
+   "auto"
+  ],
+  "seconds": 18,
+  "mp4": "proof/apps/orbit.mp4",
+  "warm": 1.5,
+  "shots": [
+   [
+    6,
+    "proof/apps/orbit-1.png"
+   ],
+   [
+    14,
+    "proof/apps/orbit-2.png"
+   ]
+  ]
+ }
+]

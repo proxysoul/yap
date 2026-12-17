@@ -1,0 +1,41 @@
+name: Bug
+description: The writer, a program or a proof does something it should not.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you saw and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Smallest .yap that shows it
+      render: text
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target
+      multiple: true
+      options: [mac, linux, linux-arm64, windows]
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Machine running the writer
+      options: [macOS arm64, Linux x86-64, Linux arm64, Windows x86-64]
+    validations:
+      required: true
+  - type: input
+    id: sha
+    attributes:
+      label: Writer SHA-256
+      description: Output of `shasum -a 256 yap` (or the writer you used).
+  - type: textarea
+    id: prove
+    attributes:
+      label: prove.sh or prove.ps1 output
+      render: text

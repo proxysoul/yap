@@ -1,0 +1,15 @@
+{
+ "round": "r1b",
+ "task": "wc",
+ "lang": "cpp",
+ "work": "/tmp/w9x4hkhz5",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 7.6,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

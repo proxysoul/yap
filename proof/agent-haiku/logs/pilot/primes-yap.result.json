@@ -1,0 +1,15 @@
+{
+ "round": "r1",
+ "task": "primes",
+ "lang": "yap",
+ "exit": 0,
+ "stderr": "[04:30:06.936] WARN (#1): git ls-files failed: Command failed: git ls-files --cached --others --exclude-standard -z\nfatal: not a git repository (or any of the parent directories): .git\n; no path suggestions\n",
+ "wall_s": 45.9,
+ "check": {
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "failures": [],
+  "ms_1e7": 62.5
+ }
+}

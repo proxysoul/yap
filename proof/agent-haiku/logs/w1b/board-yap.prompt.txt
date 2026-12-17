@@ -1,0 +1,71 @@
+board.yap prints the result of a tic-tac-toe board given as its first argument: 9 characters, row by row, each X, O or . for empty. It prints `X wins`, `O wins` or `none`. Add two features: print `draw` when nobody has won and no . is left; print `invalid` when the argument is missing or is not exactly 9 characters of X, O and . only. Keep the existing outputs and the language. Edit board.yap.
+
+Write it in Yap. It is built with `./yap board.yap sol` and run as `./sol`.
+
+Yap reference, the output of `./yap words` and `./yap example`:
+
+stash n                     one number slot, starts at 0 | e.g. stash score
+row r size                  size numbers r[0..size-1], every access bounds-checked | e.g. row board 64
+tape t size                 size bytes for text, files, pixels and raw structs | e.g. tape buf 4096
+use file.yap                append another .yap file once; put dip before the parts it adds | e.g. use windows.yap
+set a v                     a = v; v is a number (42, 0xFF), a char ('q) or a name | e.g. set x 0
+add a v                     a += v; same shape: sub mul div mod and or xor shl shr ror; mul d a b c is d = a*b + c | e.g. add score 10
+add t a b                   t = a + b; every maths word also takes this 3-part form | e.g. mul area w h
+sar a n                     signed shift right; also: abs a, sdiv a b (signed divide), swap a (byte order) | e.g. sar dx 2
+root a x                    a = floor of the square root of x | e.g. root d sq
+pick a x b op c             a = x when b op c holds, without a jump | e.g. pick thi y y > thi
+grab a block i              a = block[i]: one cell of a row or one byte of a tape | e.g. grab c text i
+drop block i v              block[i] = v | e.g. drop board 3 1
+push block at v             block[at] = v, then at += 1 | e.g. push out at 10
+pack tape at v              write v as 4 little-endian bytes at tape[at], then at += 4 | e.g. pack hdr at 40
+unpack a tape at            a = the 4 little-endian bytes at tape[at] | e.g. unpack w data 8
+copy tape at from start n   copy n bytes from block from at start into tape at at, then at += n | e.g. copy out at name 0 8
+vibe name                   mark a place: a jump target or the start of a part | e.g. vibe loop
+slide name                  jump to vibe name | e.g. slide loop
+if a op b name              jump to name when a op b holds; op is = != < >= > <= | e.g. if n < 10 loop
+do name                     run the part at vibe name until done, then come back (64 deep) | e.g. do draw
+done                        return from a part | e.g. done
+yap text                    print a line of text | e.g. yap ayo
+ink tape at text            write text into a tape at at, then advance at; escapes \n \s \0 \e | e.g. ink out at hp\s
+num tape at v               write v as decimal text into a tape | e.g. num out at score
+yell tape n                like spill, but to stderr | e.g. yell out at
+spill tape n                print the first n bytes of a tape | e.g. spill out at
+peep tape n got             read up to n waiting key bytes without blocking | e.g. peep keys 8 got
+raw                         raw keyboard: no echo, no line buffering | e.g. raw
+nap ms                      sleep | e.g. nap 16
+seed                        seed the random numbers; roll a n gives a number below n | e.g. roll dice 6
+arg tape i got              copy program argument i into a tape with a NUL; got = length or 0 | e.g. arg name 1 got
+slurp tape name got         read the file named in tape name; got = size or 0xFFFFFFFF | e.g. slurp data fname got
+dump tape n name ok         write n bytes to the file named in tape name; ok = 1 or 0 | e.g. dump img n fname ok
+team n id                   split into n workers on separate cores, id 0..n-1; meet joins them (Mac) | e.g. team 8 id
+amp                         open the speakers: 22050 Hz 16-bit mono; bump tape n plays n bytes | e.g. bump pcm 4410
+window w h title            open a window (Mac, Windows); paint tape shows w*h*4 pixel bytes | e.g. window 640 480 snake
+feel ev a b                 next window event: ev 1 key, 2 mouse down, 3 mouse up, 4 key up, 6 mouse drag, 9 closed; a b are the key or x y | e.g. feel ev a b
+dip code                    exit with a code 0..255 | e.g. dip 0
+plug lib path             load a library (dlopen on Mac, LoadLibrary on Windows), its handle goes in tape lib (8 bytes) | e.g. plug lc /usr/lib/libSystem.B.dylib
+hook fn lib Name            find function Name in lib (dlsym on Mac), store it in tape fn | e.g. hook fn lc strlen
+ring fn ret args            call fn: tape name = its address, *t.8 = 8 bytes stored there, %v = float bits, ~v = whole number as a double, ^t.0 = double stored there, ... = variadic args follow (Mac); ret is a slot, ~slot (double turned whole) or t.off | e.g. ring fn n buf 64 fmt ... 7
+poke obj slot ret args      Windows: call COM method number slot on the object held in tape obj | e.g. poke device 8 r desc iid queue
+aim tape.off value          store a 64-bit value: an address, *tape or a number | e.g. aim desc.8 params
+args                        ring/poke/aim parts: 42 or a name = number, tape = address, tape.16 = address+16, *tape = 8-byte value inside, %bits = float | e.g. ring f r *dev buf.16 %0x3F800000
+meter t                     count runs per line for ./yap file.yap --hot t | e.g. meter hits
+scene                       Mac 3D words: scene node position rotation scale orient hidden clone batch lens begin present clock sound play sense | e.g. scene world
+-- text                     a comment line | e.g. -- the main loop
+
+-- count.yap: build with ./yap count.yap count && ./count
+stash n
+stash at
+tape out 64
+vibe loop
+add n 1
+do say
+if n < 3 loop
+yap that's it, no cap
+dip 0
+vibe say
+set at 0
+ink out at round 
+num out at n
+ink out at \n
+spill out at
+done

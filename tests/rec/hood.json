@@ -1,0 +1,27 @@
+[
+ {
+  "cmd": [
+   ".play/hood",
+   "base",
+   "r"
+  ],
+  "seconds": 14,
+  "mp4": ".play/kite-route.mp4",
+  "warm": 2,
+  "keys": [],
+  "shots": [
+   [
+    1.5,
+    ".play/kite-1.png"
+   ],
+   [
+    6,
+    ".play/kite-2.png"
+   ],
+   [
+    10,
+    ".play/kite-3.png"
+   ]
+  ]
+ }
+]

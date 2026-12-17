@@ -1,0 +1,15 @@
+{
+ "round": "r1a",
+ "task": "rot13",
+ "lang": "cpp",
+ "work": "/tmp/w4y5pavef",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 9.4,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

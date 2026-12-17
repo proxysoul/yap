@@ -1,0 +1,1 @@
+exe=C:/Users/user\yap\win\win-piano.exe pid=39840 title='yap piano' window_found_s=0.15 rect=1900,160,2876,619 frames=165 seconds=11.01 foreground=True alive_at_end=True closed_by_window=True keys=30

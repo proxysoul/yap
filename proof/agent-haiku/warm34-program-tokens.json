@@ -1,0 +1,888 @@
+{
+ "rounds": [
+  "w3a",
+  "w3b",
+  "w3c",
+  "w4a",
+  "w4b",
+  "w4c"
+ ],
+ "summary": {
+  "shipped_o200k_base": {
+   "yap": 1466.1666666666665,
+   "cpp": 1427.0,
+   "js": 921.3333333333334
+  },
+  "shipped_cl100k_base": {
+   "yap": 1468.4999999999998,
+   "cpp": 1424.1666666666667,
+   "js": 908.5
+  }
+ },
+ "rows": [
+  {
+   "round": "w3a",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 283,
+   "shipped_cl100k_base": 283
+  },
+  {
+   "round": "w3a",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 276,
+   "shipped_cl100k_base": 275
+  },
+  {
+   "round": "w3a",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 206,
+   "shipped_cl100k_base": 204
+  },
+  {
+   "round": "w3a",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 414,
+   "shipped_cl100k_base": 414
+  },
+  {
+   "round": "w3a",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 314,
+   "shipped_cl100k_base": 314
+  },
+  {
+   "round": "w3a",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 184,
+   "shipped_cl100k_base": 181
+  },
+  {
+   "round": "w3a",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 365,
+   "shipped_cl100k_base": 365
+  },
+  {
+   "round": "w3a",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 500,
+   "shipped_cl100k_base": 498
+  },
+  {
+   "round": "w3a",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 208,
+   "shipped_cl100k_base": 208
+  },
+  {
+   "round": "w3a",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 254,
+   "shipped_cl100k_base": 254
+  },
+  {
+   "round": "w3a",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 216,
+   "shipped_cl100k_base": 215
+  },
+  {
+   "round": "w3a",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 176,
+   "shipped_cl100k_base": 170
+  },
+  {
+   "round": "w3a",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 14,
+   "shipped_cl100k_base": 14
+  },
+  {
+   "round": "w3a",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w3a",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w3a",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 151,
+   "shipped_cl100k_base": 153
+  },
+  {
+   "round": "w3a",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 158,
+   "shipped_cl100k_base": 158
+  },
+  {
+   "round": "w3a",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  },
+  {
+   "round": "w3b",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 257,
+   "shipped_cl100k_base": 257
+  },
+  {
+   "round": "w3b",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 293,
+   "shipped_cl100k_base": 292
+  },
+  {
+   "round": "w3b",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 139,
+   "shipped_cl100k_base": 137
+  },
+  {
+   "round": "w3b",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 448,
+   "shipped_cl100k_base": 446
+  },
+  {
+   "round": "w3b",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 389,
+   "shipped_cl100k_base": 389
+  },
+  {
+   "round": "w3b",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 432,
+   "shipped_cl100k_base": 426
+  },
+  {
+   "round": "w3b",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 377,
+   "shipped_cl100k_base": 377
+  },
+  {
+   "round": "w3b",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 358,
+   "shipped_cl100k_base": 355
+  },
+  {
+   "round": "w3b",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 215,
+   "shipped_cl100k_base": 214
+  },
+  {
+   "round": "w3b",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": false,
+   "shipped_o200k_base": 260,
+   "shipped_cl100k_base": 259
+  },
+  {
+   "round": "w3b",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 275,
+   "shipped_cl100k_base": 275
+  },
+  {
+   "round": "w3b",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 151,
+   "shipped_cl100k_base": 147
+  },
+  {
+   "round": "w3b",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 20,
+   "shipped_cl100k_base": 20
+  },
+  {
+   "round": "w3b",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w3b",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w3b",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 142,
+   "shipped_cl100k_base": 144
+  },
+  {
+   "round": "w3b",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 154,
+   "shipped_cl100k_base": 154
+  },
+  {
+   "round": "w3b",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  },
+  {
+   "round": "w3c",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 241,
+   "shipped_cl100k_base": 241
+  },
+  {
+   "round": "w3c",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 210,
+   "shipped_cl100k_base": 209
+  },
+  {
+   "round": "w3c",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 246,
+   "shipped_cl100k_base": 244
+  },
+  {
+   "round": "w3c",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 444,
+   "shipped_cl100k_base": 444
+  },
+  {
+   "round": "w3c",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 364,
+   "shipped_cl100k_base": 364
+  },
+  {
+   "round": "w3c",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 169,
+   "shipped_cl100k_base": 165
+  },
+  {
+   "round": "w3c",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 304,
+   "shipped_cl100k_base": 304
+  },
+  {
+   "round": "w3c",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 336,
+   "shipped_cl100k_base": 335
+  },
+  {
+   "round": "w3c",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 272,
+   "shipped_cl100k_base": 271
+  },
+  {
+   "round": "w3c",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 295,
+   "shipped_cl100k_base": 294
+  },
+  {
+   "round": "w3c",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 243,
+   "shipped_cl100k_base": 243
+  },
+  {
+   "round": "w3c",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 146,
+   "shipped_cl100k_base": 141
+  },
+  {
+   "round": "w3c",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 14,
+   "shipped_cl100k_base": 14
+  },
+  {
+   "round": "w3c",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w3c",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w3c",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 138,
+   "shipped_cl100k_base": 142
+  },
+  {
+   "round": "w3c",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 133,
+   "shipped_cl100k_base": 133
+  },
+  {
+   "round": "w3c",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  },
+  {
+   "round": "w4a",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 261,
+   "shipped_cl100k_base": 261
+  },
+  {
+   "round": "w4a",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 354,
+   "shipped_cl100k_base": 354
+  },
+  {
+   "round": "w4a",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 254,
+   "shipped_cl100k_base": 252
+  },
+  {
+   "round": "w4a",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 447,
+   "shipped_cl100k_base": 446
+  },
+  {
+   "round": "w4a",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 310,
+   "shipped_cl100k_base": 310
+  },
+  {
+   "round": "w4a",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 167,
+   "shipped_cl100k_base": 164
+  },
+  {
+   "round": "w4a",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 355,
+   "shipped_cl100k_base": 355
+  },
+  {
+   "round": "w4a",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 327,
+   "shipped_cl100k_base": 325
+  },
+  {
+   "round": "w4a",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 177,
+   "shipped_cl100k_base": 175
+  },
+  {
+   "round": "w4a",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 234,
+   "shipped_cl100k_base": 234
+  },
+  {
+   "round": "w4a",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 250,
+   "shipped_cl100k_base": 250
+  },
+  {
+   "round": "w4a",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 155,
+   "shipped_cl100k_base": 151
+  },
+  {
+   "round": "w4a",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 14,
+   "shipped_cl100k_base": 14
+  },
+  {
+   "round": "w4a",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w4a",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w4a",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 148,
+   "shipped_cl100k_base": 152
+  },
+  {
+   "round": "w4a",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 154,
+   "shipped_cl100k_base": 154
+  },
+  {
+   "round": "w4a",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 58,
+   "shipped_cl100k_base": 58
+  },
+  {
+   "round": "w4b",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 263,
+   "shipped_cl100k_base": 263
+  },
+  {
+   "round": "w4b",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 338,
+   "shipped_cl100k_base": 337
+  },
+  {
+   "round": "w4b",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 230,
+   "shipped_cl100k_base": 228
+  },
+  {
+   "round": "w4b",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 416,
+   "shipped_cl100k_base": 418
+  },
+  {
+   "round": "w4b",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 354,
+   "shipped_cl100k_base": 354
+  },
+  {
+   "round": "w4b",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 464,
+   "shipped_cl100k_base": 455
+  },
+  {
+   "round": "w4b",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 341,
+   "shipped_cl100k_base": 341
+  },
+  {
+   "round": "w4b",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 412,
+   "shipped_cl100k_base": 411
+  },
+  {
+   "round": "w4b",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 201,
+   "shipped_cl100k_base": 199
+  },
+  {
+   "round": "w4b",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 257,
+   "shipped_cl100k_base": 256
+  },
+  {
+   "round": "w4b",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 245,
+   "shipped_cl100k_base": 245
+  },
+  {
+   "round": "w4b",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 141,
+   "shipped_cl100k_base": 137
+  },
+  {
+   "round": "w4b",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 14,
+   "shipped_cl100k_base": 14
+  },
+  {
+   "round": "w4b",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w4b",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w4b",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 141,
+   "shipped_cl100k_base": 143
+  },
+  {
+   "round": "w4b",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 154,
+   "shipped_cl100k_base": 154
+  },
+  {
+   "round": "w4b",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  },
+  {
+   "round": "w4c",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 278,
+   "shipped_cl100k_base": 278
+  },
+  {
+   "round": "w4c",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 271,
+   "shipped_cl100k_base": 269
+  },
+  {
+   "round": "w4c",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 166,
+   "shipped_cl100k_base": 164
+  },
+  {
+   "round": "w4c",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 438,
+   "shipped_cl100k_base": 439
+  },
+  {
+   "round": "w4c",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 308,
+   "shipped_cl100k_base": 308
+  },
+  {
+   "round": "w4c",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 186,
+   "shipped_cl100k_base": 183
+  },
+  {
+   "round": "w4c",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 328,
+   "shipped_cl100k_base": 328
+  },
+  {
+   "round": "w4c",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 379,
+   "shipped_cl100k_base": 378
+  },
+  {
+   "round": "w4c",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 293,
+   "shipped_cl100k_base": 291
+  },
+  {
+   "round": "w4c",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 284,
+   "shipped_cl100k_base": 283
+  },
+  {
+   "round": "w4c",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 279,
+   "shipped_cl100k_base": 279
+  },
+  {
+   "round": "w4c",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 139,
+   "shipped_cl100k_base": 133
+  },
+  {
+   "round": "w4c",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 14,
+   "shipped_cl100k_base": 14
+  },
+  {
+   "round": "w4c",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "w4c",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "w4c",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 143,
+   "shipped_cl100k_base": 147
+  },
+  {
+   "round": "w4c",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 154,
+   "shipped_cl100k_base": 154
+  },
+  {
+   "round": "w4c",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  }
+ ]
+}

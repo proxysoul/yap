@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:15px -apple-system,Helvetica,sans-serif;padding:28px 34px;width:1100px}
+h1{font-size:24px;margin:0 0 4px} .sub{color:#8b949e;margin-bottom:20px}
+.row{display:flex;gap:28px;align-items:flex-end}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px 20px}
+.chart{display:flex;gap:22px;align-items:flex-end;height:260px;padding-top:20px}
+.group{display:flex;flex-direction:column;align-items:center} .bars{display:flex;gap:4px;align-items:flex-end;height:230px}
+.bar{width:24px;border-radius:4px 4px 0 0;position:relative} .bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:#c9d1d9}
+.label{margin-top:6px;color:#8b949e} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 14px;vertical-align:-1px}
+.big{font-size:40px;font-weight:700} .t td{padding:4px 12px;text-align:right} .t th{text-align:left;color:#8b949e;font-weight:500;padding:4px 12px}
+.codes{display:flex;gap:14px;margin-top:22px} .code{flex:1;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:10px 14px;overflow:hidden}
+.code h3{margin:0 0 6px;font-size:14px;color:#8b949e} pre{margin:0;font:11px Menlo,monospace;white-space:pre-wrap;color:#c9d1d9}
+</style>
+<h1>Program text and edits, in tokens</h1>
+<div class="sub">Haiku 5.5 writes or changes the same six programs in Yap, C++ and JS, 3 rounds each (54 runs, all pass). Mean o200k tokens per run of the program it shipped: the whole file for the four new programs, the changed lines for the two edits.</div>
+<div class="row"><div class="card"><div class="legend"><i style="background:#f5a524"></i>Yap<i style="background:#5b8def"></i>C++<i style="background:#8f9bb3"></i>JS</div><div class="chart"><div class="group"><div class="bars"><div class="bar" style="height:71px;background:#f5a524"><span>129</span></div><div class="bar" style="height:188px;background:#5b8def"><span>342</span></div><div class="bar" style="height:118px;background:#8f9bb3"><span>215</span></div></div><div class="label">wc</div></div><div class="group"><div class="bars"><div class="bar" style="height:171px;background:#f5a524"><span>311</span></div><div class="bar" style="height:181px;background:#5b8def"><span>329</span></div><div class="bar" style="height:127px;background:#8f9bb3"><span>230</span></div></div><div class="label">scores</div></div><div class="group"><div class="bars"><div class="bar" style="height:65px;background:#f5a524"><span>118</span></div><div class="bar" style="height:195px;background:#5b8def"><span>354</span></div><div class="bar" style="height:128px;background:#8f9bb3"><span>232</span></div></div><div class="label">primes</div></div><div class="group"><div class="bars"><div class="bar" style="height:70px;background:#f5a524"><span>127</span></div><div class="bar" style="height:141px;background:#5b8def"><span>257</span></div><div class="bar" style="height:78px;background:#8f9bb3"><span>143</span></div></div><div class="label">rot13</div></div><div class="group"><div class="bars"><div class="bar" style="height:5px;background:#f5a524"><span>9</span></div><div class="bar" style="height:5px;background:#5b8def"><span>9</span></div><div class="bar" style="height:4px;background:#8f9bb3"><span>8</span></div></div><div class="label">stats</div></div><div class="group"><div class="bars"><div class="bar" style="height:59px;background:#f5a524"><span>107</span></div><div class="bar" style="height:80px;background:#5b8def"><span>145</span></div><div class="bar" style="height:33px;background:#8f9bb3"><span>60</span></div></div><div class="label">board</div></div></div></div>
+<div class="card"><table class="t"><tr><th></th><th>Yap</th><th>C++</th><th>JS</th></tr>
+<tr><th>before (word per line)</th><td>1466</td><td>1427</td><td>921</td></tr>
+<tr><th>now</th><td><b>800</b></td><td>1436</td><td>889</td></tr></table>
+<div style="margin-top:14px"><span class="big">0.56x</span> C++ &nbsp; <span class="big">0.90x</span> JS</div>
+<div class="sub" style="margin-top:6px">before: 1.03x C++, 1.59x JS</div></div></div>
+<div class="codes"><div class="code"><h3>Yap</h3><pre>-- solution.yap: print lines, words and bytes of FILE
+tape data 65536
+set lines 0
+set words 0
+set inword 0
+slurp data 1 n
+for i in 0..n {
+  c = data[i]
+  if c == 10 { lines++ }
+  if c == 32 || c == 9 || c == 10 {
+    inword = 0
+  } else if inword == 0 {
+    words++
+    inword = 1
+  }
+}
+print lines, words, n
+</pre></div><div class="code"><h3>JS</h3><pre>const fs = require(&#x27;fs&#x27;);
+
+const file = process.argv[2];
+if (file === undefined) {
+  process.stderr.write(&#x27;usage: node solution.js FILE\n&#x27;);
+  process.exit(1);
+}
+
+let buf;
+try {
+  buf = fs.readFileSync(file);
+} catch (err) {
+  process.stderr.write(`cannot read ${file}: ${err.code || err.message}\n`);
+  process.exit(1);
+}
+
+let lines = 0;
+let words = 0;
+let inWord = false;
+for (const b of buf) {
+  if (b === 0x0a) lines++;
+  if (b === 0x20 || b === 0x09 || b === 0x0a) {
+    inWord = false;
+  } else if (!inWord) {
+    inWord = true;
+    words++;
+  }
+}
+
+process.stdout.write(`${lines} ${words} ${buf.length}\n`);
+</pre></div><div class="code"><h3>C++</h3><pre>#include &lt;cstdio&gt;
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        std::fprintf(stderr, &quot;usage: %s FILE\n&quot;, argv[0]);
+        return 1;
+    }
+
+    FILE* f = std::fopen(argv[1], &quot;rb&quot;);
+    if (!f) {
+        return 1;
+    }
+
+    unsigned long long lines = 0, words = 0, bytes = 0;
+    bool inWord = false;
+    unsigned char buf[65536];
+    size_t n;
+
+    while ((n = std::fread(buf, 1, sizeof buf, f)) &gt; 0) {
+        for (size_t i = 0; i &lt; n; ++i) {
+            unsigned char c = buf[i];
+            ++bytes;
+            if (c == &#x27;\n&#x27;) ++lines;
+            bool sep = (c == &#x27; &#x27; || c == &#x27;\t&#x27; || c == &#x27;\n&#x27;);
+            if (sep) {
+                inWord = false;
+            } else if (!inWord) {
+                inWord = true;
+                ++words;
+            }
+        }
+    }
+
+    bool failed = std::ferror(f) != 0;
+    std::fclose(f);
+    if (failed) {
+        return 1;
+    }
+
+    std::printf(&quot;%llu %llu %llu\n&quot;, lines, words, bytes);
+    return 0;
+}
+</pre></div></div>
+<div class="sub" style="margin-top:14px">The same task (wc) as Haiku wrote it in round s2a. Numbers: proof/agent-haiku/sugar2-program-tokens.md; made by python3 bench/agent-tasks/tokens_chart.py.</div>

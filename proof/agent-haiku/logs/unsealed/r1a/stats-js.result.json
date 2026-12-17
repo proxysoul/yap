@@ -1,0 +1,15 @@
+{
+ "round": "r1a",
+ "task": "stats",
+ "lang": "js",
+ "work": "/tmp/w7o12n1iw",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 5.9,
+ "check": {
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "failures": []
+ }
+}

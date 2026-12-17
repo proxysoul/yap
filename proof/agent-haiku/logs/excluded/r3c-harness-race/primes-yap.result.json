@@ -1,0 +1,17 @@
+{
+ "round": "r3c",
+ "task": "primes",
+ "lang": "yap",
+ "work": "/tmp/w0i8znu3k",
+ "writer_sha256": "5232c9c62a1bcd069fdb7a294d94fee5a5c95b2529710126abd9b6d84bbe9971",
+ "exit": 65,
+ "stderr": "sandbox-exec: no version specified\n\n",
+ "wall_s": 0.0,
+ "check": {
+  "pass": false,
+  "build_error": "missing solution.yap",
+  "passed": 0,
+  "total": 0,
+  "failures": []
+ }
+}

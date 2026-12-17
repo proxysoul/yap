@@ -1,0 +1,198 @@
+{
+  "machine": "Apple M5 Pro, macOS 27.0.1",
+  "source": {
+    "yap": {
+      "tokens": 928,
+      "bytes": 2367,
+      "lines": 168
+    },
+    "cpp": {
+      "tokens": 1188,
+      "bytes": 3560,
+      "lines": 121
+    }
+  },
+  "binary": {
+    "yap": {
+      "file": 16629,
+      "text": 3032
+    },
+    "cpp": {
+      "file": 35592,
+      "text": 5604
+    }
+  },
+  "buildMs": {
+    "yap": {
+      "median": 9.366791986394674,
+      "min": 5.899458978092298,
+      "max": 421.02062501362525,
+      "runs": 10
+    },
+    "cpp": {
+      "median": 743.2183329947293,
+      "min": 588.1056250073016,
+      "max": 1151.0058339918032,
+      "runs": 5
+    }
+  },
+  "equivalence": [
+    {
+      "case": "bot plays 400 frames",
+      "identical": true,
+      "frames": [
+        400,
+        400
+      ],
+      "bytes": 465119,
+      "finalScore": 28,
+      "ending": "\u001b[?25hlater"
+    },
+    {
+      "case": "runs into the wall",
+      "identical": true,
+      "frames": [
+        12,
+        12
+      ],
+      "bytes": 12393,
+      "finalScore": 0,
+      "ending": "\u001b[?25hgame over, score 0"
+    },
+    {
+      "case": "quits after 5 frames",
+      "identical": true,
+      "frames": [
+        5,
+        5
+      ],
+      "bytes": 5177,
+      "finalScore": 0,
+      "ending": "\u001b[?25hlater"
+    }
+  ],
+  "firstFrameMs": {
+    "yap": {
+      "median": 3.725625021615997,
+      "min": 3.4164579992648214,
+      "max": 6.452208996051922,
+      "runs": 15
+    },
+    "cpp": {
+      "median": 6.67695899028331,
+      "min": 4.379082995001227,
+      "max": 16.825208003865555,
+      "runs": 15
+    }
+  },
+  "oneFrame": {
+    "yap": {
+      "rss": {
+        "median": 1818624,
+        "min": 1818624,
+        "max": 1818624,
+        "runs": 5
+      },
+      "footprint": {
+        "median": 1376616,
+        "min": 1376616,
+        "max": 1376616,
+        "runs": 5
+      },
+      "instructions": {
+        "median": 10824356,
+        "min": 10755424,
+        "max": 13503797,
+        "runs": 5
+      },
+      "cpu": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "runs": 5
+      }
+    },
+    "cpp": {
+      "rss": {
+        "median": 1851392,
+        "min": 1851392,
+        "max": 1867776,
+        "runs": 5
+      },
+      "footprint": {
+        "median": 1376616,
+        "min": 1360208,
+        "max": 1376616,
+        "runs": 5
+      },
+      "instructions": {
+        "median": 13345606,
+        "min": 12407938,
+        "max": 14829148,
+        "runs": 5
+      },
+      "cpu": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "runs": 5
+      }
+    }
+  },
+  "twoHundredFrames": {
+    "yap": {
+      "rss": {
+        "median": 1818624,
+        "min": 1818624,
+        "max": 1818624,
+        "runs": 3
+      },
+      "footprint": {
+        "median": 1376616,
+        "min": 1376616,
+        "max": 1376616,
+        "runs": 3
+      },
+      "instructions": {
+        "median": 31118270,
+        "min": 30067209,
+        "max": 31119333,
+        "runs": 3
+      },
+      "cpu": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "runs": 3
+      },
+      "instructionsPerFrame": 101979.46733668342
+    },
+    "cpp": {
+      "rss": {
+        "median": 1933312,
+        "min": 1851392,
+        "max": 1982464,
+        "runs": 3
+      },
+      "footprint": {
+        "median": 1524072,
+        "min": 1507688,
+        "max": 1540456,
+        "runs": 3
+      },
+      "instructions": {
+        "median": 34553361,
+        "min": 34501856,
+        "max": 34707926,
+        "runs": 3
+      },
+      "cpu": {
+        "median": 0.01,
+        "min": 0.0,
+        "max": 0.01,
+        "runs": 3
+      },
+      "instructionsPerFrame": 106571.63316582915
+    }
+  }
+}

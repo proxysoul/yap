@@ -1,0 +1,75 @@
+Build a command-line tool in solution.yap. Usage: PROG FILE. It prints the number of lines, words and bytes in FILE as three decimal numbers separated by single spaces, then a newline, for example `3 12 80`. Lines is the number of newline bytes. Words are maximal runs of bytes that are not space, tab or newline. FILE is at most 60000 bytes. Exit with code 0; if FILE is missing or cannot be read, exit with code 1.
+
+Write it in Yap. It is built with `./yap solution.yap sol` and run as `./sol`.
+
+Yap reference, the complete output of `./yap words` and `./yap example`:
+
+x = a + b * 2               a name is made the first time it gets a value; + - * / % & | ^ << >> ~ and ( ); numbers are unsigned 32-bit and wrap | e.g. total = total + n * 2
+x += v                      also -= *= /= %= &= |= ^= <<= >>=, and x++ x-- | e.g. count++
+t[i] = v                    one byte of a tape or one number of a row; a new name used with [ ] is a 16 MB byte tape, so declare row r n for numbers | e.g. buf[i] = c - 32
+if a < b { ... }            == != < <= > >=, && || !, then } else { or } else if c {. the block can sit on one line | e.g. if c == 10 { lines++ }
+while a < b { ... }         repeat while it holds; break leaves, continue starts the next round; loop { } repeats until break | e.g. while i < n { i++ }
+for i in a..b { ... }       i goes from a up to b-1; also for i = 0; i < n; i += 2 { } | e.g. for i in 0..n { sum += d[i] }
+print a, "text", t[s:e]     numbers in decimal, text, or bytes s..e-1 of a tape, joined by spaces, then a newline | e.g. print "total", total
+stash n                     one number slot, starts at 0 | e.g. stash score
+row r size                  size numbers r[0..size-1], every access bounds-checked | e.g. row board 64
+squad s                    four numbers worked on at once in one vector register: set add sub mul and or xor shl shr sar abs take a squad first, grab s r i and drop r i s move r[i..i+3], pick m s s > m keeps the biggest | e.g. squad v
+tape t size                 size bytes for text, files, pixels and raw structs | e.g. tape buf 4096
+use file.yap                append another .yap file once; put dip before the parts it adds | e.g. use windows.yap
+set a v                     a = v; v is a number (42, 0xFF), a char ('q) or a name | e.g. set x 0
+add a v                     a += v; same shape: sub mul div mod and or xor shl shr ror; mul d a b c is d = a*b + c | e.g. add score 10
+add t a b                   t = a + b; every maths word also takes this 3-part form | e.g. mul area w h
+sar a n                     signed shift right; also: abs a, sdiv a b (signed divide), swap a (byte order) | e.g. sar dx 2
+root a x                    a = floor of the square root of x | e.g. root d sq
+pick a x b op c             a = x when b op c holds, without a jump | e.g. pick thi y y > thi
+grab a block i              a = block[i]: one cell of a row or one byte of a tape | e.g. grab c text i
+drop block i v              block[i] = v | e.g. drop board 3 1
+push block at v             block[at] = v, then at += 1 | e.g. push out at 10
+pack tape at v              write v as 4 little-endian bytes at tape[at], then at += 4 | e.g. pack hdr at 40
+unpack a tape at            a = the 4 little-endian bytes at tape[at] | e.g. unpack w data 8
+copy tape at from start n   copy n bytes from block from at start into tape at at, then at += n | e.g. copy out at name 0 8
+vibe name                   mark a place: a jump target or the start of a part | e.g. vibe loop
+slide name                  jump to vibe name | e.g. slide loop
+if a op b name              jump to name when a op b holds; op is = != < >= > <= | e.g. if n < 10 loop
+do name                     run the part at vibe name until done, then come back (64 deep) | e.g. do draw
+done                        return from a part | e.g. done
+yap text                    print a line of text | e.g. yap ayo
+ink tape at text            write text into a tape at at, then advance at; escapes \n \s \0 \e | e.g. ink out at hp\s
+num tape at v               write v as decimal text into a tape | e.g. num out at score
+yell tape n                like spill, but to stderr | e.g. yell out at
+spill tape n                print the first n bytes of a tape | e.g. spill out at
+peep tape n got             read up to n waiting key bytes without blocking | e.g. peep keys 8 got
+raw                         raw keyboard: no echo, no line buffering | e.g. raw
+nap ms                      sleep | e.g. nap 16
+seed                        seed the random numbers; roll a n gives a number below n | e.g. roll dice 6
+arg tape i got              copy program argument i into a tape with a NUL; got = length or 0 | e.g. arg name 1 got
+slurp tape name got         read the file named in tape name; got = size or 0xFFFFFFFF | e.g. slurp data fname got
+dump tape n name ok         write n bytes to the file named in tape name; ok = 1 or 0 | e.g. dump img n fname ok
+team n id                   split into n workers on separate cores, id 0..n-1; meet joins them (Mac) | e.g. team 8 id
+amp                         open the speakers: 22050 Hz 16-bit mono; bump tape n plays n bytes | e.g. bump pcm 4410
+window w h title            open a window (Mac, Windows); paint tape shows w*h*4 pixel bytes | e.g. window 640 480 snake
+feel ev a b                 next window event: ev 1 key, 2 mouse down, 3 mouse up, 4 key up, 6 mouse drag, 9 closed; a b are the key or x y | e.g. feel ev a b
+dip code                    exit with a code 0..255 | e.g. dip 0
+plug lib path             load a library (dlopen on Mac, LoadLibrary on Windows), its handle goes in tape lib (8 bytes) | e.g. plug lc /usr/lib/libSystem.B.dylib
+hook fn lib Name            find function Name in lib (dlsym on Mac), store it in tape fn | e.g. hook fn lc strlen
+ring fn ret args            call fn: tape name = its address, *t.8 = 8 bytes stored there, %v = float bits, ~v = whole number as a double, ^t.0 = double stored there, ... = variadic args follow (Mac); ret is a slot, ~slot (double turned whole) or t.off | e.g. ring fn n buf 64 fmt ... 7
+poke obj slot ret args      Windows: call COM method number slot on the object held in tape obj | e.g. poke device 8 r desc iid queue
+aim tape.off value          store a 64-bit value: an address, *tape or a number | e.g. aim desc.8 params
+args                        ring/poke/aim parts: 42 or a name = number, tape = address, tape.16 = address+16, *tape = 8-byte value inside, %bits = float | e.g. ring f r *dev buf.16 %0x3F800000
+meter t                     count runs per line for ./yap file.yap --hot t | e.g. meter hits
+scene                       Mac 3D words: scene node position rotation scale orient hidden clone batch lens begin present clock sound play sense | e.g. scene world
+-- text                     a comment line | e.g. -- the main loop
+
+-- upper.yap: build ./yap upper.yap upper, run ./upper in.txt out.txt
+-- copies a file in capitals, prints its lines and bytes, exits 1 if it cannot read it
+arg name 1 got
+slurp data name n
+if n == 0xFFFFFFFF { dip 1 }
+for i in 0..n {
+  c = data[i]
+  if c == 10 { lines++ }
+  if c >= 'a' && c <= 'z' { data[i] = c - 32 }
+}
+arg out 2 got
+if got > 0 { dump data n out ok }
+print lines, "lines", n, "bytes"

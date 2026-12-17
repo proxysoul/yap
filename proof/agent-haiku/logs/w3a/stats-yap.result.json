@@ -1,0 +1,16 @@
+{
+ "round": "w3a",
+ "task": "stats",
+ "lang": "yap",
+ "work": "/tmp/w_gc1qg_f",
+ "writer_sha256": "0400036d93c1452648ce01e4297dcd46765dfc847e762472133ac04a669ffc0e",
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\n",
+ "wall_s": 10.6,
+ "check": {
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "failures": []
+ }
+}

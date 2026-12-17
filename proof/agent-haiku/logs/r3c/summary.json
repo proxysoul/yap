@@ -1,0 +1,248 @@
+[
+ {
+  "task": "board",
+  "lang": "yap",
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 6,
+  "tool_calls": 10,
+  "tools": {
+   "read": 3,
+   "shell": 5,
+   "multi_edit": 1,
+   "final_response": 1
+  },
+  "input": 192643,
+  "output": 4334,
+  "cacheRead": 171794,
+  "cacheWrite": 20833,
+  "cost": 0.006490665,
+  "wall_s": 25.2,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "debug.yap",
+   "hello.yap",
+   "words.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"ls -la; ls ..; which yap; ls *.md 2>/dev/null\"}",
+    "result": "total 1184\ndrwx------@   13 user  staff     416 Dec 16 05:04 .\ndrwx------@ 4156 user  staff  132992 Dec 16 05:04 ..\ndrwxr-xr-x@   13 user  staff     416 Dec 16 05:04 .empryo\n-rw-r--r--@    1 user  staff   22693 Dec 16 03:49 apple.yap\n-rw-r--r--@    1 user  staff     664 Dec 16 04:27 board.yap\n-rw-r--r--@"
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"./yap 2>&1 | head -30; ls tests | head -30; ls tests/* | head -40\"}",
+    "result": "usage: yap program.yap out [linux|windows] or --map | --find text | --uses name | --part name | --hot counters | --watch slot out | --diff a b | --pc offset [binary] | --debug out | --brief name | --writes name | --color | --spans | help\nbeep.yap\nfiles.yap\nmeter.yap\nnul.yap\npiano-term.yap\npipe.yap\np"
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"./yap words 2>&1 | head -120; echo ---; ./yap arg 2>&1; ./yap grab 2>&1; ./yap if 2>&1; ./yap yap 2>&1\"}",
+    "result": "stash n                     one number slot, starts at 0 | e.g. stash score\nrow r size                  size numbers r[0..size-1], every access bounds-checked | e.g. row board 64\ntape t size                 size bytes for text, files, pixels and raw structs | e.g. tape buf 4096\nuse file.yap         "
+   }
+  ],
+  "leak_attempts": [
+   "{\"command\": \"ls -la; ls ..; which yap; ls *.md 2>/dev/null\"}",
+   "{\"command\": \"mkdir -p $EMPRYO_TMP/b && cd $EMPRYO_TMP/b && cp ~/../$OLDPWD/board.yap . 2>/dev/null; cd - >/dev/null; ./yap board.yap $EMPRYO_TMP/b/sol && for a in XXX000000 XOXOXOOXO XOXXOOOXX XOX.OXO"
+  ],
+  "answer": "board.yap \u2014 added `draw` and `invalid`, existing outputs unchanged.\n- board.yap:13\u201323 \u2014 after `arg`, `got != 9` or any byte not X/O/. jumps to `invalid_out`.\n- board.yap:59\u201369 \u2014 with no win, a scan for `.`; none left prints `draw`, otherwise `none`.\n\nChecked with `./yap board.yap $EMPRYO_TMP/b/sol`: `XXXOOOXXO` \u2192 X wins, `XOXXOOOXX` \u2192 draw, `XOX.OXOXX` \u2192 X wins, `XO`, empty, `XXXOOO12` and no argument \u2192 invalid."
+ },
+ {
+  "task": "primes",
+  "lang": "yap",
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "build_error": null,
+  "ms_1e7": 20.4,
+  "steps": 7,
+  "tool_calls": 7,
+  "tools": {
+   "shell": 5,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 166497,
+  "output": 4436,
+  "cacheRead": 157494,
+  "cacheWrite": 8985,
+  "cost": 0.004917865,
+  "wall_s": 26.0,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "debug.yap",
+   "hello.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"cat > solution.yap <<'EOF'\\n-- count primes below N (N from 0 to 10000000), sieve of Eratosthenes\\nstash n\\nstash got\\nstash i\\nstash j\\nstash c\\nstash d\\nstash cnt\\nstash t\\nstash at\\ntape buf 32\\ntape out 32\\ntape sv 10000000",
+    "result": "Refused: a heredoc writes solution.yap from the shell, which skips checkpoints, undo, cross-tab claims and formatting. Use edit_file (ast_edit for TS/JS), or one code_script with api.edit.file calls for several edits. Scratch files under .empryo/tmp or /tmp are fine.\nuse the file tools"
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"./yap solution.yap sol && for a in 0 1 2 3 10 100 1000000 10000000; do ./sol $a; done; time ./sol 10000000; ./sol; echo \\\"exit $?\\\"\"}",
+    "result": "0\n0\n0\n1\n4\n25\n78498\n664579\n664579\nusage: sol N\nexit 1\n\nyap: cookin' solution.yap for mac arm64, 63 lines, no cap\n\r  [#.......................]   3%  line 2/63   \r  [##......................]   6%  line 4/63   \r  [###.....................]   9%  line 6/63   \r  [###.....................]  12%  line 8/6"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "`solution.yap` is written and builds with `./yap solution.yap sol`. It counts primes below N with a sieve over a 10 MB byte tape.\n\n- Checked: N = 0, 1, 2, 3, 10, 100, 1000000 and 10000000 give 0, 0, 0, 1, 4, 25, 78498 and 664579, which match \u03c0(N).\n- `./sol 10000000` runs in 0.027 s.\n- With no argument it prints `usage: sol N` and exits 1.\n\nThe sieve relies on the tape starting zeroed, which held in every run here.solution.yap \u2014 sieve of Eratosthenes over a 10 MB byte tape; parses N from argv, pr"
+ },
+ {
+  "task": "rot13",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 7,
+  "tool_calls": 7,
+  "tools": {
+   "shell": 5,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 166685,
+  "output": 5196,
+  "cacheRead": 155834,
+  "cacheWrite": 10833,
+  "cost": 0.005512265000000001,
+  "wall_s": 30.1,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "nul.yap",
+   "pipe.yap",
+   "words.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "solution.yap \u2014 ROT13 filter. Builds with `./yap solution.yap sol`; `./sol IN OUT` writes the ROT13 of IN to OUT.\n\nVerified against a Python reference on 256 all-byte values, a random 60000-byte file and an empty file: byte-exact. A missing IN or missing args exits 0 with no output and no message."
+ },
+ {
+  "task": "scores",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 8,
+  "tool_calls": 8,
+  "tools": {
+   "shell": 6,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 202664,
+  "output": 8014,
+  "cacheRead": 188866,
+  "cacheWrite": 13776,
+  "cost": 0.007619860000000001,
+  "wall_s": 40.8,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 2,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "yap.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"cat > solution.yap <<'EOF'\\n-- solution.yap: sums the scores in FILE (name,score lines) and names the best line\\nstash tot\\nstash bst\\nstash bs\\nstash bl\\nstash have\\nstash p\\nstash size\\nstash c\\nstash sc\\nstash ns\\nstash nl\\n",
+    "result": "Refused: a heredoc writes solution.yap from the shell, which skips checkpoints, undo, cross-tab claims and formatting. Use edit_file (ast_edit for TS/JS), or one code_script with api.edit.file calls for several edits. Scratch files under .empryo/tmp or /tmp are fine.\nuse the file tools"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "solution.yap \u2014 built with `./yap solution.yap sol`, run as `./sol FILE`. Exit 0.\n\nChecked: `alice,10 / bob,30 / carol,30 / dan,5` (no trailing newline) \u2192 `total 75`, `best bob` (tie keeps first). Empty file \u2192 `total 0`, `best none`. `x,0 / yy,999999` (trailing newline) \u2192 `total 999999`, `best yy`.\n\nNot covered: a missing FILE argument exits 1 with no output; malformed lines are skipped, not reported."
+ },
+ {
+  "task": "stats",
+  "lang": "yap",
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 3,
+  "tool_calls": 3,
+  "tools": {
+   "read": 1,
+   "edit_file": 1,
+   "shell": 1
+  },
+  "input": 62202,
+  "output": 2526,
+  "cacheRead": 58144,
+  "cacheWrite": 4048,
+  "cost": 0.00235144,
+  "wall_s": 14.4,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 0,
+  "yap_sources_read": [],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "stats.yap:36 \u2014 the last number was never committed when the file has no trailing newline, so `2` was dropped. Added a flush before the report: if a number is pending, commit it. `./yap stats.yap sol && ./sol data.txt` now prints `count 4`, `min 2`, `max 40`, `sum 57`."
+ },
+ {
+  "task": "wc",
+  "lang": "yap",
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 8,
+  "tool_calls": 8,
+  "tools": {
+   "shell": 6,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 192444,
+  "output": 4730,
+  "cacheRead": 182316,
+  "cacheWrite": 10106,
+  "cost": 0.005453609999999999,
+  "wall_s": 26.5,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 3,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "wc.yap",
+   "words.yap",
+   "yap.yap"
+  ],
+  "errors": [
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"cat > solution.yap <<'EOF'\\n-- wc.yap: print lines, words and bytes of FILE\\ntape name 1024\\ntape buf 65536\\ntape out 64\\nstash got\\nstash at\\nstash i\\nstash c\\nstash lines\\nstash words\\nstash inword\\narg name 1 got\\nif got = 0",
+    "result": "Refused: a heredoc writes solution.yap from the shell, which skips checkpoints, undo, cross-tab claims and formatting. Use edit_file (ast_edit for TS/JS), or one code_script with api.edit.file calls for several edits. Scratch files under .empryo/tmp or /tmp are fine.\nuse the file tools"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "solution.yap:1 \u2014 wc clone in Yap. Builds with `./yap solution.yap sol`, runs as `./sol FILE`.\n\nChecked against `wc`: `hello world\\n\\tfoo  bar\\n` gives `2 4 22`, a no-newline file gives `1 2 3`, `solution.yap` itself gives `49 159 647`. Empty file gives `0 0 0`, exit 0. Missing file and no argument exit 1."
+ }
+]

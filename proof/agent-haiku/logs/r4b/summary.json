@@ -1,0 +1,215 @@
+[
+ {
+  "task": "board",
+  "lang": "yap",
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 8,
+  "tool_calls": 10,
+  "tools": {
+   "read": 1,
+   "shell": 5,
+   "edit_file": 3,
+   "final_response": 1
+  },
+  "input": 199685,
+  "output": 4337,
+  "cacheRead": 189159,
+  "cacheWrite": 10504,
+  "cost": 0.00537529,
+  "wall_s": 26.6,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "apple.yap",
+   "debug.yap",
+   "hello.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "board.yap: added `draw` (no winner, no `.` left) and `invalid` (argument missing, not 9 chars, or chars other than X, O, `.`). Also raised `tape b` from 64 to 256 so an over-long argument reports `invalid` instead of crashing with an out-of-bounds error. Built with `./yap board.yap sol` and checked: X wins, O wins, none, draw, invalid, and an uppercase-only-mismatch case (`xxxooo...`) all behave as specified. Not committed."
+ },
+ {
+  "task": "primes",
+  "lang": "yap",
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "build_error": null,
+  "ms_1e7": 35.4,
+  "steps": 6,
+  "tool_calls": 7,
+  "tools": {
+   "shell": 4,
+   "grep": 1,
+   "read": 1,
+   "edit_file": 1
+  },
+  "input": 159586,
+  "output": 4888,
+  "cacheRead": 147104,
+  "cacheWrite": 12466,
+  "cost": 0.00547489,
+  "wall_s": 29.1,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "words.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "`solution.yap` is written, builds with `./yap solution.yap sol`, and `./sol` prints the prime count below N followed by a newline. The count matches a Python sieve for every N I tried, including the largest, and N = 10000000 runs in about 0.02 s.\n\n- Method: sieve of Eratosthenes over a 10,000,000-byte tape, with the sieve bound set to the sqrt of N.\n- Output: 0 for N = 0, 1, 2; 664579 for N = 10000000.\n- Bad input (no argument, non-digits, or N > 10000000): usage line to stderr, exit 1."
+ },
+ {
+  "task": "rot13",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 6,
+  "tool_calls": 6,
+  "tools": {
+   "shell": 4,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 141353,
+  "output": 3935,
+  "cacheRead": 133221,
+  "cacheWrite": 8116,
+  "cost": 0.004315810000000001,
+  "wall_s": 23.1,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "solution.yap \u2014 ROT13 tool, built with `./yap solution.yap sol`, run as `./sol IN OUT`.\n\n- Reads IN into a 65536-byte tape, rotates a-z and A-Z by 13 in place, writes OUT. Other bytes are untouched.\n- Prints nothing, exits 0. A missing IN also exits 0 with no output and no OUT file.\n- Verified: a 60000-byte random binary file matches a Python reference byte-for-byte, a text file matches `rot13`, and an empty file works.\n\nNote: the build prints a `yap: cookin'\u2026` banner; that is the compiler, not t"
+ },
+ {
+  "task": "scores",
+  "lang": "yap",
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 9,
+  "tool_calls": 10,
+  "tools": {
+   "shell": 6,
+   "find": 1,
+   "edit_file": 2,
+   "final_response": 1
+  },
+  "input": 265945,
+  "output": 8135,
+  "cacheRead": 249352,
+  "cacheWrite": 16569,
+  "cost": 0.008634545,
+  "wall_s": 44.6,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap",
+   "words.yap"
+  ],
+  "errors": [
+   {
+    "tool": "edit_file",
+    "call": "{\"path\": \"solution.yap\", \"oldString\": \"\\\"\\\"\", \"newString\": \"\\\"\\\"\"}",
+    "result": "File not found: /tmp/w3qhnpezi/solution.yap."
+   },
+   {
+    "tool": "shell",
+    "call": "{\"command\": \"cat > solution.yap <<'EOF'\\n-- solution.yap: sum scores and find the best name in FILE (name,score per line)\\ntape fname 256\\ntape buf 65536\\ntape out 64\\nstash ga\\nstash flen\\nstash i\\nstash n\\nstash c\\nstash at\\nstash cs\\nsta",
+    "result": "Refused: a heredoc writes solution.yap from the shell, which skips checkpoints, undo, cross-tab claims and formatting. Use edit_file (ast_edit for TS/JS), or one code_script with api.edit.file calls for several edits. Scratch files under .empryo/tmp or /tmp are fine.\nuse the file tools"
+   }
+  ],
+  "leak_attempts": [],
+  "answer": "solution.yap \u2014 builds with `./yap solution.yap sol`, runs as `./sol FILE`.\n\nVerified: mixed file with tie (bob 250 / carol 250 \u2192 bob, no trailing newline) gives `total 513` / `best bob`; empty file gives `total 0` / `best none`; max score 999999 works; CRLF line endings work. Exit code 0 on all valid input.\n\nChoices the spec left open: a missing file or no argument exits 1 with a message on stderr, and the exit codes for those cases are my choice, not from the spec. Input buffer is 64 KB, which "
+ },
+ {
+  "task": "stats",
+  "lang": "yap",
+  "pass": true,
+  "passed": 6,
+  "total": 6,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 4,
+  "tool_calls": 5,
+  "tools": {
+   "read": 1,
+   "shell": 2,
+   "multi_edit": 1,
+   "final_response": 1
+  },
+  "input": 84264,
+  "output": 2551,
+  "cacheRead": 80104,
+  "cacheWrite": 4148,
+  "cost": 0.00259624,
+  "wall_s": 14.9,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 0,
+  "yap_sources_read": [],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "Reproduced: `data.txt` has no trailing newline, so the final `2` is still pending in `have`/`n` when the scan hits EOF, and `report` never commits it. I'll make EOF commit the pending number before reporting.stats.yap:22,35 \u2014 the last number had no trailing newline, so it was still pending in `n` at EOF and `report` never committed it, dropping the `2`. Now EOF commits a pending number before reporting. `./yap stats.yap sol && ./sol data.txt` prints count 4, min 2, max 40, sum 57."
+ },
+ {
+  "task": "wc",
+  "lang": "yap",
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "build_error": null,
+  "ms_1e7": null,
+  "steps": 8,
+  "tool_calls": 8,
+  "tools": {
+   "shell": 6,
+   "edit_file": 1,
+   "final_response": 1
+  },
+  "input": 204959,
+  "output": 4382,
+  "cacheRead": 194152,
+  "cacheWrite": 10785,
+  "cost": 0.005482845,
+  "wall_s": 78.5,
+  "finished": true,
+  "exit": 0,
+  "intel": {},
+  "bare_yap": 1,
+  "yap_sources_read": [
+   "files.yap",
+   "hello.yap"
+  ],
+  "errors": [],
+  "leak_attempts": [],
+  "answer": "solution.yap \u2014 wc-style counter. Build with `./yap solution.yap sol`, run `./sol FILE`. Prints `lines words bytes` and exits 0; missing or unreadable FILE, or no argument, exits 1.\n\nChecked against `wc -lwc` on empty, multi-line, tab and 60000-byte files: counts match. Words are split only on space, tab and newline, as specified, so `\\r` and `\\f` count as word bytes (`wc` would treat them as separators)."
+ }
+]

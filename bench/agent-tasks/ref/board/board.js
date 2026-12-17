@@ -1,0 +1,1 @@
+const b=process.argv[2];const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];if(!b||!/^[XO.]{9}$/.test(b)){console.log("invalid");process.exit(0)}for(const[x,y,z]of L){if(b[x]!=="."&&b[x]===b[y]&&b[x]===b[z]){console.log(b[x]+" wins");process.exit(0)}}console.log(b.includes(".")?"none":"draw")

@@ -1,0 +1,16 @@
+{
+ "round": "w3c",
+ "task": "scores",
+ "lang": "cpp",
+ "work": "/tmp/wpa07fott",
+ "writer_sha256": null,
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\n",
+ "wall_s": 8.0,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

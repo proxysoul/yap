@@ -1,0 +1,3 @@
+alice,10
+bob,30
+carl,30

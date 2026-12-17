@@ -1,0 +1,453 @@
+{
+ "rounds": [
+  "s2a",
+  "s2b",
+  "s2c"
+ ],
+ "summary": {
+  "shipped_o200k_base": {
+   "yap": 800.3333333333334,
+   "cpp": 1436.3333333333333,
+   "js": 888.6666666666666
+  },
+  "shipped_cl100k_base": {
+   "yap": 803.6666666666666,
+   "cpp": 1433.6666666666667,
+   "js": 877.6666666666666
+  }
+ },
+ "rows": [
+  {
+   "round": "s2a",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 122,
+   "shipped_cl100k_base": 122
+  },
+  {
+   "round": "s2a",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 297,
+   "shipped_cl100k_base": 296
+  },
+  {
+   "round": "s2a",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 195,
+   "shipped_cl100k_base": 193
+  },
+  {
+   "round": "s2a",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 335,
+   "shipped_cl100k_base": 337
+  },
+  {
+   "round": "s2a",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 366,
+   "shipped_cl100k_base": 366
+  },
+  {
+   "round": "s2a",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 338,
+   "shipped_cl100k_base": 330
+  },
+  {
+   "round": "s2a",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 142,
+   "shipped_cl100k_base": 142
+  },
+  {
+   "round": "s2a",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 319,
+   "shipped_cl100k_base": 319
+  },
+  {
+   "round": "s2a",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 246,
+   "shipped_cl100k_base": 247
+  },
+  {
+   "round": "s2a",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 134,
+   "shipped_cl100k_base": 135
+  },
+  {
+   "round": "s2a",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 263,
+   "shipped_cl100k_base": 260
+  },
+  {
+   "round": "s2a",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 152,
+   "shipped_cl100k_base": 148
+  },
+  {
+   "round": "s2a",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2a",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2a",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "s2a",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 110,
+   "shipped_cl100k_base": 110
+  },
+  {
+   "round": "s2a",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 149,
+   "shipped_cl100k_base": 149
+  },
+  {
+   "round": "s2a",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 61,
+   "shipped_cl100k_base": 61
+  },
+  {
+   "round": "s2b",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 130,
+   "shipped_cl100k_base": 131
+  },
+  {
+   "round": "s2b",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 359,
+   "shipped_cl100k_base": 360
+  },
+  {
+   "round": "s2b",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 197,
+   "shipped_cl100k_base": 195
+  },
+  {
+   "round": "s2b",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 306,
+   "shipped_cl100k_base": 308
+  },
+  {
+   "round": "s2b",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 309,
+   "shipped_cl100k_base": 308
+  },
+  {
+   "round": "s2b",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 183,
+   "shipped_cl100k_base": 180
+  },
+  {
+   "round": "s2b",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 97,
+   "shipped_cl100k_base": 96
+  },
+  {
+   "round": "s2b",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 422,
+   "shipped_cl100k_base": 422
+  },
+  {
+   "round": "s2b",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 217,
+   "shipped_cl100k_base": 217
+  },
+  {
+   "round": "s2b",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 144,
+   "shipped_cl100k_base": 145
+  },
+  {
+   "round": "s2b",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 271,
+   "shipped_cl100k_base": 271
+  },
+  {
+   "round": "s2b",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 139,
+   "shipped_cl100k_base": 133
+  },
+  {
+   "round": "s2b",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2b",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2b",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "s2b",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 105,
+   "shipped_cl100k_base": 105
+  },
+  {
+   "round": "s2b",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 153,
+   "shipped_cl100k_base": 153
+  },
+  {
+   "round": "s2b",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 64,
+   "shipped_cl100k_base": 64
+  },
+  {
+   "round": "s2c",
+   "task": "wc",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 134,
+   "shipped_cl100k_base": 135
+  },
+  {
+   "round": "s2c",
+   "task": "wc",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 370,
+   "shipped_cl100k_base": 369
+  },
+  {
+   "round": "s2c",
+   "task": "wc",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 254,
+   "shipped_cl100k_base": 252
+  },
+  {
+   "round": "s2c",
+   "task": "scores",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 291,
+   "shipped_cl100k_base": 293
+  },
+  {
+   "round": "s2c",
+   "task": "scores",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 313,
+   "shipped_cl100k_base": 312
+  },
+  {
+   "round": "s2c",
+   "task": "scores",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 170,
+   "shipped_cl100k_base": 167
+  },
+  {
+   "round": "s2c",
+   "task": "primes",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 115,
+   "shipped_cl100k_base": 115
+  },
+  {
+   "round": "s2c",
+   "task": "primes",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 320,
+   "shipped_cl100k_base": 318
+  },
+  {
+   "round": "s2c",
+   "task": "primes",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 234,
+   "shipped_cl100k_base": 234
+  },
+  {
+   "round": "s2c",
+   "task": "rot13",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 104,
+   "shipped_cl100k_base": 105
+  },
+  {
+   "round": "s2c",
+   "task": "rot13",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 237,
+   "shipped_cl100k_base": 237
+  },
+  {
+   "round": "s2c",
+   "task": "rot13",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 137,
+   "shipped_cl100k_base": 133
+  },
+  {
+   "round": "s2c",
+   "task": "stats",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2c",
+   "task": "stats",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 9,
+   "shipped_cl100k_base": 9
+  },
+  {
+   "round": "s2c",
+   "task": "stats",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 8,
+   "shipped_cl100k_base": 8
+  },
+  {
+   "round": "s2c",
+   "task": "board",
+   "lang": "yap",
+   "pass": true,
+   "shipped_o200k_base": 105,
+   "shipped_cl100k_base": 105
+  },
+  {
+   "round": "s2c",
+   "task": "board",
+   "lang": "cpp",
+   "pass": true,
+   "shipped_o200k_base": 134,
+   "shipped_cl100k_base": 134
+  },
+  {
+   "round": "s2c",
+   "task": "board",
+   "lang": "js",
+   "pass": true,
+   "shipped_o200k_base": 55,
+   "shipped_cl100k_base": 55
+  }
+ ]
+}

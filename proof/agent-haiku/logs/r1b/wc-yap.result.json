@@ -1,0 +1,16 @@
+{
+ "round": "r1b",
+ "task": "wc",
+ "lang": "yap",
+ "work": "/tmp/wrdwh61nd",
+ "writer_sha256": "cf3460e5a7cbd7c30d03a51dca73d9d3ba9d07fa44a39f43d1620278ced2f827",
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\nlsp-reaper: process ages unreadable (EPERM: operation not permitted, posix_spawn 'ps') \u2014 keeping 5 registered child(ren) unreaped\n[04:39:25.472] WARN (#227): git ls-files failed: Command failed: git ls-files --cached --others --exclude-standard -z\nfatal: not a git repository (or any of the parent directories): .git\n; no path suggestions\n",
+ "wall_s": 39.5,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

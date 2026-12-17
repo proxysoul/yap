@@ -1,0 +1,3 @@
+board.js prints the result of a tic-tac-toe board given as its first argument: 9 characters, row by row, each X, O or . for empty. It prints `X wins`, `O wins` or `none`. Add two features: print `draw` when nobody has won and no . is left; print `invalid` when the argument is missing or is not exactly 9 characters of X, O and . only. Keep the existing outputs and the language. Edit board.js.
+
+Write it in JavaScript. It is run as `node board.js`.

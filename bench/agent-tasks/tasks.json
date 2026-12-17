@@ -1,0 +1,50 @@
+{
+ "langs": {
+  "yap": {
+   "ext": "yap",
+   "how": "Write it in Yap. It is built with `./yap {file} sol` and run as `./sol`."
+  },
+  "cpp": {
+   "ext": "cpp",
+   "how": "Write it in C++. It is built with `clang++ -std=c++20 -O2 {file} -o sol` and run as `./sol`."
+  },
+  "js": {
+   "ext": "js",
+   "how": "Write it in JavaScript. It is run as `node {file}`."
+  }
+ },
+ "tasks": {
+  "wc": {
+   "file": "solution",
+   "kind": "cli",
+   "prompt": "Build a command-line tool in {file}. Usage: PROG FILE. It prints the number of lines, words and bytes in FILE as three decimal numbers separated by single spaces, then a newline, for example `3 12 80`. Lines is the number of newline bytes. Words are maximal runs of bytes that are not space, tab or newline. FILE is at most 60000 bytes. Exit with code 0; if FILE is missing or cannot be read, exit with code 1."
+  },
+  "scores": {
+   "file": "solution",
+   "kind": "parser",
+   "prompt": "Build a data parser in {file}. Usage: PROG FILE. Each line of FILE is `name,score`: name is 1 to 20 ASCII letters, score is a decimal number from 0 to 999999. FILE has at most 500 lines and may or may not end with a newline. Print `total T` and a newline, where T is the sum of all scores, then `best NAME` and a newline, where NAME has the highest score (the first such line on a tie). For an empty file print `total 0` then `best none`. Exit with code 0."
+  },
+  "stats": {
+   "file": "stats",
+   "kind": "bugfix",
+   "seed": "stats",
+   "prompt": "{file} is a small tool: PROG FILE reads one number per line and prints its count, min, max and sum. A user reports that for data.txt in this folder it prints the wrong numbers. The right output for data.txt is:\ncount 4\nmin 2\nmax 40\nsum 57\nFind the bug and fix it in {file}. Keep the output format and the language."
+  },
+  "board": {
+   "file": "board",
+   "kind": "feature",
+   "seed": "board",
+   "prompt": "{file} prints the result of a tic-tac-toe board given as its first argument: 9 characters, row by row, each X, O or . for empty. It prints `X wins`, `O wins` or `none`. Add two features: print `draw` when nobody has won and no . is left; print `invalid` when the argument is missing or is not exactly 9 characters of X, O and . only. Keep the existing outputs and the language. Edit {file}."
+  },
+  "primes": {
+   "file": "solution",
+   "kind": "perf",
+   "prompt": "Build a command-line tool in {file}. Usage: PROG N. It prints how many prime numbers are below N, then a newline. N is a decimal number from 0 to 10000000. It must finish in under 1 second for N = 10000000 on this machine."
+  },
+  "rot13": {
+   "file": "solution",
+   "kind": "cli-io",
+   "prompt": "Build a command-line tool in {file}. Usage: PROG IN OUT. It writes the ROT13 of file IN to file OUT: letters a-z and A-Z move 13 places, every other byte is copied unchanged. IN is at most 60000 bytes. Print nothing and exit with code 0."
+  }
+ }
+}

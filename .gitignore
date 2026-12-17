@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.bmp
+/.play/
+/.empryo/
+/.agents/
+/.claude/
+/skills-lock.json
+/target/
+/hello
+/snake
+/piano
+/art
+/fps

@@ -1,0 +1,16 @@
+{
+ "round": "w3b",
+ "task": "board",
+ "lang": "js",
+ "work": "/tmp/w7el02ylo",
+ "writer_sha256": null,
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\nlsp-reaper: process ages unreadable (EPERM: operation not permitted, posix_spawn 'ps') \u2014 keeping 2 registered child(ren) unreaped\nresource-guard: process-tree memory sampling failed: Error: EPERM: operation not permitted, posix_spawn 'ps'\nLSP: diagnostics failed for /tmp/w7el02ylo/board.js (result is partial): /tmp/yap-haiku~/lsp-servers/node_modules/.bin/typescript-language-server has not published diagnostics for /tmp/w7el02ylo/board.js yet \u2014 not ready, not clean\n",
+ "wall_s": 9.6,
+ "check": {
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "failures": []
+ }
+}

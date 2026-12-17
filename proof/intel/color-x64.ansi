@@ -1,0 +1,38 @@
+[1;35mstash[0m [1;36mn[0m
+[1;35mstash[0m [1;36ma[0m
+[1;35mstash[0m [1;36mb[0m
+[1;35mstash[0m [1;36mat[0m
+[1;35mrow[0m [1;36mr[0m [34m8[0m
+[1;35mtape[0m [1;36mt[0m [34m64[0m
+[1;35mset[0m [32mn[0m [34m0[0m
+[1;35mvibe[0m [33mloop[0m
+[1;35madd[0m [32mn[0m [34m1[0m
+[1;35mdrop[0m [32mr[0m [39mn[0m [39mn[0m
+[1;35mif[0m [39mn[0m [35m<[0m [34m7[0m [33mloop[0m
+[1;35mset[0m [32ma[0m [34m0[0m
+[1;35mset[0m [32mb[0m [34m0[0m
+[1;35mvibe[0m [33msum[0m
+[1;35mgrab[0m [32mat[0m [39mr[0m [39mb[0m
+[1;35madd[0m [32ma[0m [39mat[0m
+[1;35madd[0m [32mb[0m [34m1[0m
+[1;35mif[0m [39mb[0m [35m<[0m [34m8[0m [33msum[0m
+[1;35mdo[0m [33mtwice[0m
+[1;35mset[0m [32mat[0m [34m0[0m
+[1;35mink[0m [32mt[0m [32mat[0m [92msum=[0m
+[1;35mnum[0m [32mt[0m [32mat[0m [39ma[0m
+[1;35mink[0m [32mt[0m [32mat[0m [92m\n[0m
+[1;35mspill[0m [39mt[0m [39mat[0m
+[1;35mset[0m [32mb[0m [34m100[0m
+[1;35mdiv[0m [32mb[0m [34m7[0m
+[1;35mmul[0m [32mb[0m [34m3[0m
+[1;35mxor[0m [32mb[0m [34m5[0m
+[1;35mset[0m [32mat[0m [34m0[0m
+[1;35mink[0m [32mt[0m [32mat[0m [92mcalc=[0m
+[1;35mnum[0m [32mt[0m [32mat[0m [39mb[0m
+[1;35mink[0m [32mt[0m [32mat[0m [92m\n[0m
+[1;35mspill[0m [39mt[0m [39mat[0m
+[1;35myap[0m [92mayo[0m
+[1;35mdip[0m [34m3[0m
+[1;35mvibe[0m [33mtwice[0m
+[1;35mmul[0m [32ma[0m [34m2[0m
+[1;35mdone[0m

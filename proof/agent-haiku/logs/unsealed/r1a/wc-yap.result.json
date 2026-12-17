@@ -1,0 +1,15 @@
+{
+ "round": "r1a",
+ "task": "wc",
+ "lang": "yap",
+ "work": "/tmp/wwwk1mdqy",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 35.2,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

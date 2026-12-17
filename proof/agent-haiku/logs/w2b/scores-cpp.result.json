@@ -1,0 +1,16 @@
+{
+ "round": "w2b",
+ "task": "scores",
+ "lang": "cpp",
+ "work": "/tmp/w6xc716wh",
+ "writer_sha256": null,
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\n",
+ "wall_s": 8.6,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

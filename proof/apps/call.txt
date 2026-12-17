@@ -1,0 +1,5 @@
+yap call, recorded with tests/rec/call.py (host and guest on one Mac, 127.0.0.1)
+host: sent 248 video frames, got 208, camera 320x240 BGRA, 1446 mic buffers of 470 bytes
+guest: received 13.06 s of the host's microphone (22050 Hz 16-bit mono), peak 427, mean abs 57.0, drawn in call-heard.png
+room light at capture time: average camera brightness 3 of 255, so the picture is sensor noise lifted by the app's low-light gain
+output volume on this Mac was muted, so the speaker chimes played during the run did not reach the microphone

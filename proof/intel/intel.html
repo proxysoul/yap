@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;padding:26px 30px;background:#0b0d12;color:#e7e9ee;font:14px -apple-system,sans-serif;width:1240px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#8a92a6;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#11141b;border:1px solid #1f2430;border-radius:10px;padding:12px 14px;min-width:0}
+h2{font:600 13px ui-monospace,Menlo,monospace;margin:0;color:#b6f36a}.what{color:#8a92a6;font-size:12px;margin:3px 0 8px}
+pre{margin:0;font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#c9d1d9}</style>
+<h1>Code intelligence inside the writer</h1><div class="sub">Real output of the shipped yap on the games and hello.yap. No language server, editor plugin or second program: the same binary that writes the machine code answers these.</div>
+<div class="grid"><div class="card"><h2>./yap games/snake.yap --symbols</h2><div class="what">every value, block and part with its line</div><pre>games/snake.yap:1 0B tape screen 8192
+games/snake.yap:2 0B tape keys 16
+games/snake.yap:3 0B row body 512
+games/snake.yap:4 0B row grid 384
+games/snake.yap:5 0B stash x
+games/snake.yap:6 0B stash y
+games/snake.yap:7 0B stash dir
+games/snake.yap:8 0B stash next
+games/snake.yap:9 0B stash head
+games/snake.yap:10 0B stash tail
+games/snake.yap:11 0B stash len
+games/snake.yap:12 0B stash cell
+games/snake.yap:13 0B stash hc
+games/snake.yap:14 0B stash t
+... 27 more lines</pre></div><div class="card"><h2>./yap games/piano.yap --map</h2><div class="what">parts, blocks and calls with their byte cost</div><pre>games/piano.yap:3 0B tape px 1612800
+games/piano.yap:4 0B tape pcm 26460
+games/piano.yap:5 0B tape keymap 128
+games/piano.yap:6 0B tape fmap 128
+games/piano.yap:7 0B tape font 294
+games/piano.yap:8 0B tape str 128
+games/piano.yap:9 0B tape wl 9
+games/piano.yap:10 0B tape gl 8
+games/piano.yap:11 0B row wn 9
+games/piano.yap:12 0B row gb 8
+games/piano.yap:13 0B row incs 15
+games/piano.yap:14 0B row seq 64
+games/piano.yap:136 0B vibe fm_letters
+games/piano.yap:148 0B vibe fm_digits
+... 27 more lines</pre></div><div class="card"><h2>./yap games/fps.yap --uses score</h2><div class="what">where a name is declared, written and read</div><pre>games/fps.yap:71 def 0B stash score
+games/fps.yap:494 write restart 8B set score 0
+games/fps.yap:554 write fire_check 16B add score 1
+games/fps.yap:1199 read no_flash 264B num str sl score</pre></div><div class="card"><h2>./yap games/fps.yap --writes hp</h2><div class="what">every line that writes a name</div><pre>games/fps.yap:493 8B set hp 100
+games/fps.yap:703 16B sub hp 5
+games/fps.yap:706 8B set hp 0</pre></div><div class="card"><h2>./yap games/fps.yap --brief score</h2><div class="what">one line for an agent</div><pre>fps.yap:71 stash score reads=2 writes=2 calls=0 branches=0 written at fps.yap:494 fps.yap:554</pre></div><div class="card"><h2>./yap hello.yap --spans</h2><div class="what">line, start, size and kind of every token</div><pre>1 0 3 word
+1 4 12 string
+2 0 3 word
+2 4 42 string
+3 0 3 word
+3 4 1 number</pre></div><div class="card"><h2>./yap hello.yap --color</h2><div class="what">syntax colors from the writer itself</div><pre><span style="color:#d2a8ff">yap</span> <span style="color:#b6f36a">wassup world</span>
+<span style="color:#d2a8ff">yap</span> <span style="color:#b6f36a">no cap, these words became raw ARM64 bytes</span>
+<span style="color:#d2a8ff">dip</span> <span style="color:#79c0ff">7</span></pre></div></div>

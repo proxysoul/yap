@@ -1,0 +1,41 @@
+games/piano.yap:3 0B tape px 1612800
+games/piano.yap:4 0B tape pcm 26460
+games/piano.yap:5 0B tape keymap 128
+games/piano.yap:6 0B tape fmap 128
+games/piano.yap:7 0B tape font 294
+games/piano.yap:8 0B tape str 128
+games/piano.yap:9 0B tape wl 9
+games/piano.yap:10 0B tape gl 8
+games/piano.yap:11 0B row wn 9
+games/piano.yap:12 0B row gb 8
+games/piano.yap:13 0B row incs 15
+games/piano.yap:14 0B row seq 64
+games/piano.yap:136 0B vibe fm_letters
+games/piano.yap:148 0B vibe fm_digits
+games/piano.yap:165 24B do draw
+games/piano.yap:167 0B vibe tick
+games/piano.yap:176 24B do draw
+games/piano.yap:177 0B vibe idle
+games/piano.yap:180 0B vibe onkey
+games/piano.yap:189 0B vibe onclick
+games/piano.yap:194 0B vibe hit_black
+games/piano.yap:206 0B vibe hb_next
+games/piano.yap:209 0B vibe hit_white
+games/piano.yap:216 0B vibe played
+games/piano.yap:217 24B do press
+games/piano.yap:226 0B vibe kept
+games/piano.yap:228 24B do draw
+games/piano.yap:230 24B do wait
+games/piano.yap:232 0B vibe wrong
+games/piano.yap:235 24B do draw
+games/piano.yap:237 0B vibe start
+games/piano.yap:240 0B vibe round
+games/piano.yap:248 24B do draw
+games/piano.yap:250 24B do wait
+games/piano.yap:252 0B vibe show
+games/piano.yap:254 24B do press
+games/piano.yap:256 24B do wait
+games/piano.yap:259 24B do draw
+games/piano.yap:261 24B do wait
+games/piano.yap:267 24B do draw
+next=40

@@ -1,0 +1,15 @@
+vibe finish
+set at 0
+ink out at total\s
+num out at total
+ink out at \n
+if found = 0 nonebest
+ink out at best\s
+copy out at data bs bl
+ink out at \n
+slide print
+vibe nonebest
+ink out at best\snone\n
+vibe print
+spill out at
+dip 0

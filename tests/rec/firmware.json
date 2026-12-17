@@ -1,0 +1,54 @@
+[
+ {
+  "cmd": [
+   ".play/term"
+  ],
+  "seconds": 26,
+  "mp4": "proof/firmware/console.mp4",
+  "warm": 1.5,
+  "keys": [
+   [
+    0.3,
+    "clear\n"
+   ],
+   [
+    0.8,
+    "./yap fw/rv.yap .play/rvbin 2>/dev/null && wc -c < .play/rvbin\n"
+   ],
+   [
+    4.5,
+    ".play/rvbin fw/console.yap .play/console.elf\n"
+   ],
+   [
+    6.5,
+    "qemu-system-riscv32 -M virt -bios none -kernel .play/console.elf -nographic\n"
+   ],
+   [
+    11,
+    "yap on bare metal\n"
+   ],
+   [
+    15,
+    "no os no libc\n"
+   ],
+   [
+    19,
+    "q"
+   ],
+   [
+    21.5,
+    "echo qemu exit $?\n"
+   ]
+  ],
+  "shots": [
+   [
+    18,
+    "proof/firmware/console-running.png"
+   ],
+   [
+    24.5,
+    "proof/firmware/console-off.png"
+   ]
+  ]
+ }
+]

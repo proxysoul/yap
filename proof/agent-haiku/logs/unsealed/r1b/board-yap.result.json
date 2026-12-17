@@ -1,0 +1,15 @@
+{
+ "round": "r1b",
+ "task": "board",
+ "lang": "yap",
+ "work": "/tmp/wiov2ptzt",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 43.3,
+ "check": {
+  "pass": true,
+  "passed": 32,
+  "total": 32,
+  "failures": []
+ }
+}

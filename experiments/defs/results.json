@@ -1,0 +1,42 @@
+{
+  "source": {
+    "handLogic": {
+      "lines": 101,
+      "tokens": 617
+    },
+    "defs": {
+      "lines": 7,
+      "tokens": 48
+    },
+    "handTotal": {
+      "lines": 187,
+      "tokens": 1089
+    },
+    "defsTotal": {
+      "lines": 93,
+      "tokens": 520
+    },
+    "generated": {
+      "lines": 101,
+      "tokens": 623
+    }
+  },
+  "sameScreens": true,
+  "screenBytes": 3721,
+  "hand": {
+    "instructions": 316532365,
+    "footprint": 6734544,
+    "frames": 39
+  },
+  "defs": {
+    "instructions": 301763752,
+    "footprint": 6800080,
+    "frames": 39
+  },
+  "perFrame": {
+    "hand": 8116214.487179487,
+    "defs": 7737532.102564103
+  },
+  "unboundedRefused": true,
+  "refusal": "line 3: everything keeps every note forever; memory would grow without limit. Say how many to keep, for example: everything = last 64 of note"
+}

@@ -1,0 +1,14 @@
+{
+ "round": "r1",
+ "task": "wc",
+ "lang": "js",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 7.8,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "round": "w2c",
+ "task": "rot13",
+ "lang": "yap",
+ "work": "/tmp/wr5aczhv1",
+ "writer_sha256": "c7847cbf50dd9030ea6c194dcbf724c0b9935bb7b8d18775b83f346e8ee2cec8",
+ "exit": 0,
+ "stderr": "lsp-reaper: process scan failed: EPERM: operation not permitted, posix_spawn 'ps'\n[09:13:35.136] WARN (#154): git ls-files failed: Command failed: git ls-files --cached --others --exclude-standard -z\nfatal: not a git repository (or any of the parent directories): .git\n; no path suggestions\n",
+ "wall_s": 24.7,
+ "check": {
+  "pass": true,
+  "passed": 5,
+  "total": 5,
+  "failures": []
+ }
+}

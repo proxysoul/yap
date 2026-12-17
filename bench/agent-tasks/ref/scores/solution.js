@@ -1,0 +1,1 @@
+const t=require("fs").readFileSync(process.argv[2],"utf8");let tot=0,best="none",bs=-1;for(const line of t.split("\n")){if(!line)continue;const[n,s]=line.split(",");const v=+s;tot+=v;if(v>bs){bs=v;best=n}}process.stdout.write(`total ${tot}\nbest ${best}\n`)

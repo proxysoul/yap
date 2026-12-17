@@ -1,0 +1,15 @@
+{
+ "seed": 11,
+ "mutants": 400,
+ "writer_crashes": 0,
+ "writer_hangs": 0,
+ "rejected_with_message": 255,
+ "built": 145,
+ "built_with_unproven_access": 0,
+ "program_crashes": 0,
+ "program_bounds_traps": 36,
+ "program_timeouts": 3,
+ "checks_removed": 48,
+ "removed_checks_caught": 34,
+ "seconds": 98.1
+}

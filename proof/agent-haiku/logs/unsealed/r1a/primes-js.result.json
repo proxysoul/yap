@@ -1,0 +1,16 @@
+{
+ "round": "r1a",
+ "task": "primes",
+ "lang": "js",
+ "work": "/tmp/wq97x2cnf",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 8.4,
+ "check": {
+  "pass": true,
+  "passed": 9,
+  "total": 9,
+  "failures": [],
+  "ms_1e7": 50.5
+ }
+}

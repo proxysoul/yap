@@ -1,0 +1,15 @@
+{
+ "round": "r1b",
+ "task": "wc",
+ "lang": "js",
+ "work": "/tmp/wkw8li3nt",
+ "exit": 0,
+ "stderr": "",
+ "wall_s": 8.3,
+ "check": {
+  "pass": true,
+  "passed": 8,
+  "total": 8,
+  "failures": []
+ }
+}

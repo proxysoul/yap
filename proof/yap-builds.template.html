@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yap builds Yap straight to machine code</title>
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--line:#1f2430;--text:#e7e9ee;--dim:#8a92a6;--faint:#525a6c;--pink:#ff5fa2;--lime:#b6f36a;--sky:#6ec8ff;--amber:#ffc35c;--red:#ff6b6b;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+main{max-width:1380px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+h1 b{color:var(--pink)}
+h2{font-size:20px;margin:56px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--dim);max-width:900px}
+.mono{font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--dim)}
+.chip b{color:var(--text);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+button:hover{border-color:#39415a}
+button.on{background:var(--pink);border-color:var(--pink);color:#140810;font-weight:600}
+.tabs button.on{background:#1c2130;border-color:var(--sky);color:var(--sky)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);gap:12px}
+@media (max-width:980px){.stage{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.src{font-family:var(--mono);font-size:12.5px;max-height:560px;overflow:auto}
+.src div{display:flex;gap:10px;padding:1px 6px;border-radius:6px;color:var(--faint);transition:background .25s,color .25s}
+.src div i{font-style:normal;width:22px;text-align:right;color:#3a4152;flex:none}
+.src div.seen{color:var(--text)}
+.src div.now{background:#2a1424;color:#fff;box-shadow:inset 3px 0 0 var(--pink)}
+.src div.decl{color:var(--sky)}
+.caption{font-size:14px;min-height:44px;color:var(--text);margin:4px 0 10px}
+.caption small{display:block;color:var(--dim);font-size:12.5px}
+.writer .word{font-family:var(--mono);font-size:30px;color:var(--pink);margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--dim)}
+.hex{display:flex;flex-wrap:wrap;gap:3px;font-family:var(--mono);font-size:11px;max-height:150px;overflow:auto;margin-bottom:10px}
+.hex span{padding:2px 3px;border-radius:4px;background:#1a1f2b;color:var(--dim)}
+.hex span.new{animation:drop .5s both}
+@keyframes drop{from{transform:translateY(-10px) scale(1.3);opacity:0;background:var(--pink);color:#000}to{opacity:1}}
+.asm{font-family:var(--mono);font-size:12px;max-height:300px;overflow:auto}
+.asm div{display:grid;grid-template-columns:62px 210px 1fr;gap:10px;padding:1px 6px;border-radius:5px;color:var(--dim);white-space:nowrap}
+.asm div.now{background:#1c2130;color:var(--text)}
+.asm div b{font-weight:400;color:var(--lime)}
+.map{font-family:var(--mono);font-size:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;margin-top:10px}
+.map span{padding:3px 6px;border-radius:5px;background:#161a24;color:var(--faint)}
+.map span.seen{color:var(--text)}
+.map span.now{background:var(--pink);color:#140810}
+.file{display:flex;height:36px;border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid var(--line)}
+.file div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#0b0d12;font-weight:600;min-width:2px;overflow:hidden;white-space:nowrap}
+.term{background:#07080b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;min-height:60px;color:var(--lime)}
+.term .ex{color:var(--amber)}
+.lanes{display:grid;gap:14px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
+@media (max-width:720px){.lane{grid-template-columns:1fr}}
+.lane .who{font-weight:700}
+.lane .who small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{flex:1 1 130px;background:#161a24;border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden;min-width:120px}
+.step .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#2a1424,#3a1630);z-index:0}
+.step.yap .fill{background:linear-gradient(90deg,#1d2a12,#2a3d17)}
+.step>*{position:relative;z-index:1}
+.step b{display:block;font-size:13px}
+.step span{display:block;font-size:11.5px;color:var(--dim)}
+.step em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td.yes{color:var(--lime);font-weight:600}td.no{color:var(--red);font-weight:600}td.part{color:var(--amber);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.out{font-family:var(--mono);font-size:12px;white-space:pre-wrap;color:var(--dim);max-height:220px;overflow:auto;margin:6px 0 0}
+.cmd{font-family:var(--mono);font-size:12.5px;color:var(--sky)}
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px}
+.brow .track{height:18px;background:#161a24;border-radius:6px;overflow:hidden}
+.brow .track div{height:100%;border-radius:6px;background:#3a4256;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.brow.yap .track div{background:var(--lime)}
+.brow .val{font-family:var(--mono);text-align:right}
+.goal{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.tag{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;align-self:start;white-space:nowrap}
+.tag.done{background:#1d2a12;color:var(--lime)}.tag.working{background:#122233;color:var(--sky)}.tag.progress{background:#33280f;color:var(--amber)}.tag.not{background:#2b1414;color:var(--red)}.tag.deferred{background:#1c1f27;color:var(--dim)}
+.note{color:var(--dim);font-size:13px}
+.imp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.imp span{font-family:var(--mono);font-size:11.5px;background:#161a24;border-radius:6px;padding:2px 7px;color:var(--dim)}
+.imp span.hot{background:#2a1424;color:var(--pink)}
+img.shot{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
+footer{margin-top:60px;color:var(--faint);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+<h1>yap builds Yap straight to <b>machine code</b></h1>
+<div class="sub" id="lead"></div>
+<div class="chips" id="chips"></div>
+
+<h2>The build, in motion</h2>
+<div class="note">Real file <span class="mono" id="progname"></span>, real bytes read back from the built files with <span class="mono" id="disname"></span>, real line-to-byte map printed by <span class="mono">yap … lines</span>.</div>
+<div class="bar tabs" id="tabs"></div>
+<div class="bar">
+<button id="restart">Restart</button><button id="back">Step back</button><button id="play" class="on">Play</button><button id="next">Step</button>
+<select id="speed"><option value="1400">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option></select>
+<span class="note" id="counter"></span>
+</div>
+<div class="caption" id="caption"></div>
+<div class="stage">
+<div class="card"><h3>Yap source</h3><div class="src" id="src"></div></div>
+<div class="card writer"><h3>The writer</h3><div id="writer"></div></div>
+<div class="card"><h3>Machine code</h3><div class="hex" id="hex"></div><div class="asm" id="asm"></div><div class="map" id="map"></div></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="card"><h3>The finished file</h3><div id="filebox"></div></div>
+<div class="card"><h3>Run</h3><div id="runbox"></div></div>
+</div>
+
+<h2>Same program, two pipelines</h2>
+<div class="note">Both lanes are measured on this Mac, median of repeated runs. The bars fill at the same time scale.</div>
+<div class="bar"><button id="race">Run both</button><span class="note" id="raceNote"></span></div>
+<div class="lanes" id="lanes"></div>
+<div class="grid2" style="margin-top:12px" id="sideBySide"></div>
+
+<h2>Is yap a compiler? The honest answer</h2>
+<div class="sub">By the textbook definition, any program that turns source code into machine code is a compiler, so in that sense yap is one. It is a single-module, template-based, non-optimizing one. This table shows which parts of a classic compiler it has and which it leaves out, with the place in <span class="mono">yap.yap</span> for each.</div>
+<div class="card" style="margin-top:12px"><table id="anatomy"></table></div>
+<div class="grid3" style="margin-top:12px" id="costs"></div>
+
+<h2>Plugs into the operating system</h2>
+<div class="grid2" id="plugs"></div>
+
+<h2>Code intelligence from the writer itself</h2>
+<div class="note">No language server, no tree-sitter. The writer answers from the same pass that writes the bytes.</div>
+<div class="grid2" id="intel" style="margin-top:12px"></div>
+
+<h2>Speed and tokens, measured</h2>
+<div class="grid2" id="numbers"></div>
+
+<h2>Where each goal stands</h2>
+<div class="card" id="goals"></div>
+
+<footer id="foot"></footer>
+</main>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const hue = n => `hsl(${(n * 47) % 360} 80% 68%)`;
+const fmt = n => n.toLocaleString('en-US');
+const ms = m => m[0] < 10 ? m[0].toFixed(2) + ' ms' : m[0].toFixed(0) + ' ms';
+const T = D.targets;
+const keys = ['mac', 'linux', 'windows'];
+let target = 'mac', steps = [], at = 0, timer = null;
+
+$('progname').textContent = D.program;
+$('lead').innerHTML = `One source file, three native programs. Each Yap word becomes a fixed run of instruction bytes. The writer lays them into a Mach-O, ELF or PE file itself, with no assembler, no linker and no IR. Below, every byte, offset and number is read from real files built on ${esc(D.generated)}.`;
+$('chips').innerHTML = keys.map(k => `<span class="chip">${esc(T[k].label)} · <b>${fmt(T[k].size)} B</b> · built in <b>${ms(T[k].buildMs)}</b></span>`).join('') +
+  `<span class="chip">clang++ -O2, same program · <b>${fmt(D.clang.size)} B</b> · <b>${ms(D.clang.wholeO2)}</b></span>` +
+  `<span class="chip">writer rebuilds itself · <b>${fmt(D.selfHost.lines)} lines</b> in <b>${ms(D.selfHost.ms)}</b> · ${D.selfHost.identical ? 'byte-identical' : 'DIFFERENT'}</span>`;
+
+function firstWord(n) { return (D.source[n - 1] || '').trim().split(/\s+/)[0]; }
+
+function build(k) {
+  const t = T[k], s = [];
+  s.push({kind: 'read', cap: `Read ${D.program}: ${D.source.length} lines of words.`, sub: 'The writer reads the whole file into one block of memory.'});
+  const decl = D.source.map((l, i) => i + 1).filter(n => ['stash', 'row', 'tape'].includes(firstWord(n)));
+  s.push({kind: 'names', decl, cap: `Pass 1: ${decl.length} names get a fixed place in memory.`, sub: 'stash = one number, row = numbers, tape = bytes. No heap, sizes are known before the program runs.'});
+  s.push({kind: 'start', ins: t.instructions.filter(i => i.line === 0), cap: `Program start: ${t.prologue} bytes before line 1.`, sub: 'Sets the memory base register and the saved state every program needs.'});
+  for (const r of t.lines) s.push({kind: 'line', row: r, ins: t.instructions.filter(i => i.line === r.line), cap: `Line ${r.line}: ${D.source[r.line - 1].trim()}`, sub: `${r.size} bytes at +${r.start}. The word "${firstWord(r.line)}" always writes this shape; only offsets, numbers and jump distances change.`});
+  s.push({kind: 'end', ins: t.instructions.filter(i => i.line === -1), cap: 'Exit and bounds trap code.', sub: 'Shared code the lines jump to: a clean exit and the out-of-bounds message.'});
+  const jumps = t.instructions.filter(i => /^(b\.|b |bl |cbz|cbnz|tbz|tbnz|j|call)/.test(i.asm));
+  s.push({kind: 'patch', ins: jumps, cap: `Patch ${jumps.length} jumps, calls and branches.`, sub: 'Labels are known only after every line is written, so each jump distance is filled in at the end. This is the only back-patching.'});
+  s.push({kind: 'file', cap: `Write ${t.file}: ${fmt(t.size)} bytes.`, sub: k === 'mac' ? 'Mach-O header, load commands, code, text, then an ad-hoc SHA-256 signature computed by Yap.' : k === 'windows' ? 'PE header, import table for kernel32, user32, gdi32 and winmm, then code and text.' : 'ELF header and one program header. Static: no interpreter, no libraries.'});
+  s.push({kind: 'plugs', cap: k === 'mac' ? 'Plugs: none used by this program. macOS still loads libSystem.' : k === 'windows' ? 'Plugs: system calls go through kernel32 imports.' : 'Plugs: none. Linux system calls are made directly.', sub: ''});
+  s.push({kind: 'run', cap: `Run on ${t.run ? t.run.where : 'not run'}.`, sub: 'Output and exit code are captured from the real run.'});
+  return s;
+}
+
+function renderTabs() {
+  $('tabs').innerHTML = keys.map(k => `<button data-k="${k}" class="${k === target ? 'on' : ''}">${esc(T[k].label)}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { target = b.dataset.k; steps = build(target); at = 0; renderTabs(); render(); });
+  $('disname').textContent = T[target].disassembler;
+}
+
+function render() {
+  const t = T[target], st = steps[at];
+  $('counter').textContent = `step ${at + 1} of ${steps.length}`;
+  $('caption').innerHTML = `${esc(st.cap)}<small>${esc(st.sub || '')}</small>`;
+  const doneLines = new Set(), nowLine = st.kind === 'line' ? st.row.line : -9;
+  for (let i = 0; i <= at; i++) if (steps[i].kind === 'line') doneLines.add(steps[i].row.line);
+  const decl = new Set(at >= 1 ? steps[1].decl : []);
+  $('src').innerHTML = D.source.map((l, i) => {
+    const n = i + 1, cls = n === nowLine ? 'now' : doneLines.has(n) ? 'seen' : decl.has(n) ? 'decl' : at === 0 ? 'seen' : '';
+    return `<div class="${cls}" data-n="${n}"><i>${n}</i><span style="${doneLines.has(n) ? 'border-left:3px solid ' + hue(n) + ';padding-left:6px' : ''}">${esc(l) || '&nbsp;'}</span></div>`;
+  }).join('');
+  const nowEl = $('src').querySelector('.now');
+  if (nowEl) nowEl.scrollIntoView({block: 'nearest'});
+  const shown = [];
+  for (let i = 0; i <= at; i++) if (steps[i].ins && steps[i].kind !== 'patch') shown.push(...steps[i].ins.map(x => ({...x, step: i})));
+  const cur = new Set((st.ins || []).map(i => i.off));
+  $('hex').innerHTML = shown.map(i => i.bytes.split(' ').map(b => `<span class="${i.step === at ? 'new' : ''}" style="${i.line > 0 ? 'color:' + hue(i.line) : ''}">${b}</span>`).join('')).join('');
+  $('hex').scrollTop = 1e6;
+  $('asm').innerHTML = shown.map(i => `<div class="${cur.has(i.off) ? 'now' : ''}"><span>+${i.off}</span><span>${esc(i.raw)}</span><span><b>${esc(i.asm.split(' ')[0])}</b> ${esc(i.asm.split(' ').slice(1).join(' '))}</span></div>`).join('');
+  const nowAsm = $('asm').querySelector('.now');
+  if (nowAsm) nowAsm.scrollIntoView({block: 'nearest'}); else $('asm').scrollTop = 1e6;
+  $('map').innerHTML = t.lines.map(r => `<span class="${r.line === nowLine ? 'now' : doneLines.has(r.line) ? 'seen' : ''}">L${r.line} +${r.start} ${r.size}B</span>`).join('');
+  const word = st.kind === 'line' ? firstWord(st.row.line) : st.kind;
+  const bytes = (st.ins || []).reduce((a, i) => a + i.bytes.split(' ').length, 0);
+  $('writer').innerHTML = `<div class="word">${esc(word)}</div><div class="kv">
+    <span>target</span><span>${esc(t.label)}</span>
+    <span>bytes this step</span><span>${bytes}</span>
+    <span>instructions</span><span>${(st.ins || []).length}</span>
+    <span>code so far</span><span>${shown.reduce((a, i) => a + i.bytes.split(' ').length, 0)} bytes</span>
+    <span>code starts at</span><span class="mono">0x${t.codeStart} (file +${t.codeFileOffset})</span></div>
+    <div class="note" style="margin-top:12px">No syntax tree, no IR, no assembler text: the word's template goes straight into the code buffer.</div>`;
+  renderFile(st.kind === 'file' || st.kind === 'plugs' || st.kind === 'run');
+  renderRun(st.kind === 'run');
+}
+
+function renderFile(on) {
+  const t = T[target];
+  if (!on) { $('filebox').innerHTML = '<div class="note">Appears when the writer lays out the file.</div>'; return; }
+  const code = t.end, head = t.codeFileOffset, rest = Math.max(t.size - head - code, 0);
+  const seg = (w, c, l) => `<div style="flex:${Math.max(w, t.size / 60)};background:${c}" title="${l}">${l}</div>`;
+  let html = `<div class="file">${seg(head, '#6ec8ff', 'header ' + head + ' B')}${seg(code, '#b6f36a', 'code ' + code + ' B')}${seg(rest, '#ffc35c', 'text, data, signature ' + rest + ' B')}</div>`;
+  html += `<div class="kv"><span>size</span><span>${fmt(t.size)} bytes</span><span>sha256</span><span class="mono" style="word-break:break-all">${t.sha256}</span>`;
+  if (t.signature) html += `<span>signature</span><span class="mono">${t.signature.map(esc).join('<br>')}</span><span>check</span><span class="mono">${esc(t.verify)}</span><span>load commands</span><span class="mono">${t.loadCommands.join(' ')}</span><span>libraries</span><span class="mono">${t.libraries.map(esc).join('<br>')}</span>`;
+  if (t.imports) html += `<span>imports</span><span>${t.imports.map(d => `<b class="mono">${esc(d.dll)}</b><div class="imp">${d.functions.map(f => `<span>${f}</span>`).join('')}</div>`).join('')}</span>`;
+  if (t.headers) html += `<span>objdump -p</span><span class="mono">${t.headers.map(esc).join('<br>')}</span>`;
+  $('filebox').innerHTML = html + '</div>';
+}
+
+function renderRun(on) {
+  const r = T[target].run;
+  if (!on) { $('runbox').innerHTML = '<div class="note">Appears when the program runs.</div>'; return; }
+  if (!r || r.exit === null) { $('runbox').innerHTML = `<div class="term">${esc(r ? r.where : 'not run')}</div>`; return; }
+  $('runbox').innerHTML = `<div class="note">${esc(r.where)}</div><div class="term" id="tty"></div>`;
+  const text = r.stdout, out = $('tty');
+  let i = 0;
+  const tick = () => { out.innerHTML = esc(text.slice(0, i)) + (i >= text.length ? `<span class="ex">exit code ${r.exit}</span>` : ''); if (i++ < text.length) setTimeout(tick, 25); };
+  tick();
+}
+
+function go(n) { at = Math.max(0, Math.min(steps.length - 1, n)); render(); }
+function play(on) {
+  clearInterval(timer); timer = null; $('play').textContent = on ? 'Pause' : 'Play'; $('play').classList.toggle('on', !on);
+  if (on) timer = setInterval(() => { if (at >= steps.length - 1) { play(false); return; } go(at + 1); }, +$('speed').value);
+}
+$('play').onclick = () => play(!timer);
+$('next').onclick = () => { play(false); go(at + 1); };
+$('back').onclick = () => { play(false); go(at - 1); };
+$('restart').onclick = () => { go(0); play(true); };
+$('speed').onchange = () => { if (timer) play(true); };
+
+function lanes() {
+  const c = D.clang, y = T.mac;
+  const total = c.stages.reduce((a, s) => a + s.ms[0], 0);
+  $('lanes').innerHTML = `<div class="lane"><div class="who">clang++ -O2<small>${esc(c.version)}</small></div><div class="steps">${c.stages.map((s, i) => `<div class="step" data-ms="${s.ms[0]}"><div class="fill"></div><b>${esc(s.name)}</b><span>${esc(s.what)}</span><span>${esc(s.measure)}</span><em>${ms(s.ms)}</em></div>`).join('')}</div></div>
+  <div class="lane"><div class="who">yap<small>same program, Mac target</small></div><div class="steps"><div class="step yap" data-ms="${y.buildMs[0]}" style="flex:6 1 260px"><div class="fill"></div><b>words → fixed instruction bytes → signed program</b><span>one run of ./yap: read, name, write bytes, patch jumps, lay out Mach-O, sign</span><span>${fmt(y.size)} byte program, libraries: ${y.libraries.map(l => l.split(' ')[0]).join(', ')}</span><em>${ms(y.buildMs)}</em></div></div></div>`;
+  $('raceNote').textContent = `Stages run one by one: ${total.toFixed(0)} ms in total. Whole clang++ -O2 build: ${ms(c.wholeO2)}, -O3: ${ms(c.wholeO3)}. yap: ${ms(y.buildMs)}.`;
+  $('sideBySide').innerHTML = `<div class="card"><h3>C++ source · ${esc('tests/x64.cpp')}</h3><div class="src">${D.cppSource.map((l, i) => `<div class="seen"><i>${i + 1}</i><span>${esc(l) || '&nbsp;'}</span></div>`).join('')}</div><div class="term">${esc(c.run.stdout)}<span class="ex">exit code ${c.run.exit}</span></div><div class="note">Links: ${c.libraries.map(esc).join(', ')}</div></div>
+  <div class="card"><h3>What each side leaves behind</h3><table><tr><th></th><th>clang++</th><th>yap</th></tr>
+  <tr><td>Intermediate files</td><td>${c.stages.filter(s => s.product !== 'in memory').map(s => esc(s.product)).join(', ')}</td><td>none</td></tr>
+  <tr><td>Program size</td><td>${fmt(c.size)} B</td><td>${fmt(y.size)} B</td></tr>
+  <tr><td>Build time</td><td>${ms(c.wholeO2)} (-O2), ${ms(c.wholeO3)} (-O3)</td><td>${ms(y.buildMs)}</td></tr>
+  <tr><td>Bounds checks</td><td>none (r[8] is unchecked)</td><td>every row and tape access, except proven ones</td></tr>
+  <tr><td>Output</td><td class="mono">${esc(c.run.stdout.trim()).replace(/\n/g, ' · ')} · exit ${c.run.exit}</td><td class="mono">${esc(y.run.stdout.trim()).replace(/\n/g, ' · ')} · exit ${y.run.exit}</td></tr></table></div>`;
+}
+$('race').onclick = () => {
+  const all = [...document.querySelectorAll('#lanes .step')];
+  const total = Math.max(...[...document.querySelectorAll('#lanes .lane')].map(l => [...l.querySelectorAll('.step')].reduce((a, s) => a + +s.dataset.ms, 0)));
+  const scale = 7000 / total;
+  all.forEach(s => { const f = s.querySelector('.fill'); f.style.transition = 'none'; f.style.width = '0'; });
+  document.querySelectorAll('#lanes .lane').forEach(lane => {
+    let t0 = 0;
+    lane.querySelectorAll('.step').forEach(s => {
+      const f = s.querySelector('.fill'), d = Math.max(+s.dataset.ms * scale, 30);
+      setTimeout(() => { f.style.transition = `width ${d}ms linear`; f.style.width = '100%'; }, t0 + 20);
+      t0 += d;
+    });
+  });
+};
+
+function anatomy() {
+  $('anatomy').innerHTML = '<tr><th>Compiler part</th><th>In yap?</th><th>Where</th><th>What it does instead</th></tr>' + D.anatomy.map(([p, a, w, n]) => {
+    const cls = /^(no|none)/.test(a) ? 'no' : /^yes/.test(a) ? 'yes' : 'part';
+    return `<tr><td>${esc(p)}</td><td class="${cls}">${esc(a)}</td><td class="mono">${esc(w)}</td><td>${esc(n)}</td></tr>`;
+  }).join('');
+  const b = D.physics.rows.bench || [], yap = b.find(r => r.name === 'yap'), tuned = b.find(r => r.name === 'tuned'), t3 = b.find(r => r.name === 'tuned3');
+  $('costs').innerHTML = `<div class="card"><h3>What the design gains</h3><div class="kv"><span>build</span><span>${ms(T.mac.buildMs)} for this program; ${fmt(D.selfHost.lines)} lines of the writer in ${ms(D.selfHost.ms)}</span><span>size</span><span>${fmt(T.mac.size)} B against ${fmt(D.clang.size)} B from clang++</span><span>predictable</span><span>every line maps to a known byte range (map above)</span></div></div>
+  <div class="card"><h3>What it costs</h3><div class="kv"><span>no global optimizer</span><span>speed depends on how the program is written; the physics benchmark was tuned by hand</span><span>x86-64</span><span>values live in memory, no register pinning yet</span><span>language</span><span>no expressions or functions with arguments; one word per line</span></div></div>
+  <div class="card"><h3>Run speed, physics benchmark, one core</h3><div class="kv">${yap ? `<span>yap</span><span>${yap.ms} ms</span>` : ''}${tuned ? `<span>clang++ -O2</span><span>${tuned.ms} ms</span>` : ''}${t3 ? `<span>clang++ -O3</span><span>${t3.ms} ms</span>` : ''}<span>check</span><span>same 600-frame trace hash</span></div></div>`;
+}
+
+function plugs() {
+  const w = D.plugs.windows, m = D.plugs.mac;
+  const lines = new Set(w.instructions.map(i => i.line));
+  $('plugs').innerHTML = `<div class="card"><h3>Windows · tests/plug.yap · plug, hook, ring</h3>
+  <div class="src" style="max-height:none">${w.source.map((l, i) => `<div class="${lines.has(i + 1) ? 'now' : 'seen'}"><i>${i + 1}</i><span>${esc(l) || '&nbsp;'}</span></div>`).filter((_, i) => lines.has(i + 1) || /^(tape|stash)/.test(w.source[i])).join('')}</div>
+  <div class="asm" style="margin-top:10px;max-height:260px">${w.instructions.map(i => `<div><span>L${i.line}</span><span>${esc(i.raw)}</span><span><b>${esc(i.asm.split(' ')[0])}</b> ${esc(i.asm.split(' ').slice(1).join(' '))}</span></div>`).join('')}</div>
+  <div class="note" style="margin-top:8px">Import table read back with objdump -p. The second kernel32 entry is what plug and hook use:</div>
+  ${w.imports.map(d => `<div style="margin-top:6px"><b class="mono">${esc(d.dll)}</b><div class="imp">${d.functions.map(f => `<span class="${/LoadLibraryA|GetProcAddress/.test(f) ? 'hot' : ''}">${f}</span>`).join('')}</div></div>`).join('')}
+  <div class="note" style="margin-top:8px">Run on the Windows PC over ssh:</div><div class="term">${esc(w.run)}</div></div>
+  <div class="card"><h3>Mac · games/piano.yap · amp, bump, window, paint, feel</h3>
+  <div class="src" style="max-height:none">${m.used.map(u => `<div class="now"><i>${u.line}</i><span>${esc(u.text)}</span><span style="margin-left:auto;color:var(--dim)">${u.size} B</span></div>`).join('')}</div>
+  <div class="note" style="margin-top:8px">Libraries the writer added to the ${fmt(m.size)} byte program, only because these words appear (otool -L):</div>
+  <div class="out">${m.libraries.map(esc).join('\n')}</div>
+  ${D.pianoShot ? `<img class="shot" src="data:image/jpeg;base64,${D.pianoShot}" alt="piano.yap running"><div class="note">Screenshot of piano.yap running, saved earlier in this repo as proof/images/proof-piano.png. Not re-run for this page because it needs a window.</div>` : ''}</div>`;
+}
+
+function intel() {
+  $('intel').innerHTML = D.intelligence.map(q => `<div class="card"><div class="cmd">${esc(q.cmd)}</div><div class="note">${q.ms} ms</div><div class="out">${esc(q.out) || '(no lines)'}</div></div>`).join('');
+}
+
+function numbers() {
+  const p = D.physics, mk = (title, rows) => {
+    if (!rows || !rows.length) return `<div class="card"><h3>${title}</h3><div class="note">not measured</div></div>`;
+    const max = Math.max(...rows.map(r => r.ms));
+    const names = {cpp: 'C++ -O2 (std::sqrt path)', hardware: 'C++ -O2 hardware sqrt', tuned: 'C++ -O2 tuned', tuned3: 'C++ -O3 tuned', yap: 'Yap'};
+    return `<div class="card"><h3>${title}</h3><div class="bars">${rows.map(r => `<div class="brow ${r.name === 'yap' ? 'yap' : ''}"><span>${names[r.name] || r.name}</span><div class="track"><div data-w="${100 * r.ms / max}" style="width:0"></div></div><span class="val">${r.ms.toFixed(1)} ms</span></div>`).join('')}</div><div class="note" style="margin-top:8px">Median of 9 timed runs, range in bench/physics.py output. Every program must print the same 600-frame trace (sha256 checked) before it is timed.</div></div>`;
+  };
+  const tk = p.tokens, a = +(tk['bench/physics.yap'] || 0), b = +(tk['bench/physics.cpp'] || 0);
+  $('numbers').innerHTML = mk('Physics, one core', p.rows.bench) + mk('Physics, all cores', p.rows.par) +
+    `<div class="card"><h3>Source tokens (o200k_base)</h3><div class="bars"><div class="brow yap"><span>bench/physics.yap</span><div class="track"><div data-w="${100 * a / Math.max(a, b)}" style="width:0"></div></div><span class="val">${fmt(a)}</span></div><div class="brow"><span>physics.cpp</span><div class="track"><div data-w="${100 * b / Math.max(a, b)}" style="width:0"></div></div><span class="val">${fmt(b)}</span></div></div><div class="note" style="margin-top:8px">${a > b ? `Yap uses ${((a / b - 1) * 100).toFixed(0)}% more source tokens here.` : `Yap uses ${((1 - a / b) * 100).toFixed(0)}% fewer source tokens here.`} Billed agent tokens (prompts, tool calls, retries) for the current Yap are <b>not measured yet</b>.</div></div>
+    <div class="card"><h3>Writer self-check</h3><div class="kv"><span>source</span><span>${fmt(D.selfHost.lines)} lines of Yap</span><span>build</span><span>${ms(D.selfHost.ms)}</span><span>output</span><span>${fmt(D.selfHost.size)} B, ${D.selfHost.identical ? 'byte-identical to ./yap' : 'differs from ./yap'}</span><span>sha256</span><span class="mono" style="word-break:break-all">${D.selfHost.sha256}</span></div></div>`;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('[data-w]').forEach(d => d.style.width = d.dataset.w + '%'); }));
+  io.observe($('numbers'));
+}
+
+function goals() {
+  const cls = s => /done/.test(s) ? 'done' : /working|measured/.test(s) ? 'working' : /progress/.test(s) ? 'progress' : /deferred/.test(s) ? 'deferred' : 'not';
+  $('goals').innerHTML = D.goals.map(([g, s, e]) => `<div class="goal"><div><b>${esc(g)}</b><div class="note">${esc(e)}</div></div><span class="tag ${cls(s)}">${esc(s)}</span></div>`).join('');
+  $('foot').innerHTML = `Generated ${esc(D.generated)} by <span class="mono">python3 proof/yap-builds.py</span>. Raw data: <span class="mono">proof/yap-builds.json</span>. Nothing on this page is typed in by hand except the labels, the goal notes and the table explanations.`;
+}
+
+renderTabs(); steps = build(target); render(); lanes(); anatomy(); plugs(); intel(); numbers(); goals();
+setTimeout(() => play(true), 600);
+</script>
+</body>
+</html>

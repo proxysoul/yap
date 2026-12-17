@@ -1,0 +1,41 @@
+games/snake.yap:1 0B tape screen 8192
+games/snake.yap:2 0B tape keys 16
+games/snake.yap:3 0B row body 512
+games/snake.yap:4 0B row grid 384
+games/snake.yap:5 0B stash x
+games/snake.yap:6 0B stash y
+games/snake.yap:7 0B stash dir
+games/snake.yap:8 0B stash next
+games/snake.yap:9 0B stash head
+games/snake.yap:10 0B stash tail
+games/snake.yap:11 0B stash len
+games/snake.yap:12 0B stash cell
+games/snake.yap:13 0B stash hc
+games/snake.yap:14 0B stash t
+games/snake.yap:15 0B stash i
+games/snake.yap:16 0B stash j
+games/snake.yap:17 0B stash k
+games/snake.yap:18 0B stash at
+games/snake.yap:19 0B stash got
+games/snake.yap:20 0B stash score
+games/snake.yap:21 0B stash food
+games/snake.yap:26 0B vibe init
+games/snake.yap:41 0B vibe place
+games/snake.yap:46 0B vibe draw
+games/snake.yap:55 0B vibe line
+games/snake.yap:58 0B vibe col
+games/snake.yap:65 0B vibe headcell
+games/snake.yap:68 0B vibe bodycell
+games/snake.yap:71 0B vibe foodcell
+games/snake.yap:73 0B vibe nextcell
+games/snake.yap:85 0B vibe key
+games/snake.yap:100 0B vibe up
+games/snake.yap:104 0B vibe right
+games/snake.yap:108 0B vibe down
+games/snake.yap:112 0B vibe left
+games/snake.yap:116 0B vibe move
+games/snake.yap:123 0B vibe goup
+games/snake.yap:126 0B vibe goright
+games/snake.yap:129 0B vibe godown
+games/snake.yap:131 0B vibe moved
+next=40
