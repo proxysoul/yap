@@ -3,3 +3,7 @@ yap binary
 yap-linux binary
 yap-linux-arm64 binary
 yap.exe binary
+proof/** linguist-documentation
+docs/** linguist-documentation
+bench/** linguist-vendored
+bench/*.yap linguist-vendored=false
