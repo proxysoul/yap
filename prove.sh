@@ -84,13 +84,9 @@ sealed $yap tests/tables.yap "$work/tables" $target >/dev/null 2>&1 || fail "tes
 "$work/tables" > "$work/tables.out" 2>/dev/null && cmp -s "$work/tables.out" tests/tables.out || fail "rules reading and writing other tables by row give tests/tables.out"
 pass "rules read and write any row of another table, as cell.heat[i], and give tests/tables.out"
 (echo "cores 4"; grep -v '^--' tests/rules.yap) > "$work/cores.yap"
-if [ "$target" = linux-arm64 ]; then
-  if $yap "$work/cores.yap" "$work/cores" $target 2>&1 | grep -q "need macOS on Apple Silicon or Linux on x86-64"; then pass "cores is refused with a clear message when building for Linux arm64, which has no workers yet"; else fail "cores is refused with a clear message when building for Linux arm64"; fi
-else
-  sealed $yap "$work/cores.yap" "$work/cores" $target >/dev/null 2>&1 || fail "rules with cores 4 build"
-  "$work/cores" > "$work/cores.out" 2>/dev/null && cmp -s "$work/cores.out" tests/rules.out || fail "rules on 4 cores give the same tests/rules.out"
-  pass "rules on 4 cores (worker processes sharing the tables) give the same tests/rules.out as one core"
-fi
+sealed $yap "$work/cores.yap" "$work/cores" $target >/dev/null 2>&1 || fail "rules with cores 4 build"
+"$work/cores" > "$work/cores.out" 2>/dev/null && cmp -s "$work/cores.out" tests/rules.out || fail "rules on 4 cores give the same tests/rules.out"
+pass "rules on 4 cores (worker processes sharing the tables) give the same tests/rules.out as one core"
 printf 'table cell 8 heat\ntable probe 3 at\nrule bad tick probe writes at\n  cell.heat[at] = 1\n' > "$work/rowwrite.yap"
 if $yap "$work/rowwrite.yap" "$work/rowwrite" $target 2>&1 | grep -q "the rule changes cell.heat, so its writes must list it"; then pass "a rule that writes another table's row without listing it is refused when building"; else fail "a rule that writes another table's row without listing it is refused when building"; fi
 if [ $os = mac ]; then

@@ -1553,7 +1553,6 @@ drop mrop 16 0x1AC02000
 drop mrop 17 0x1AC02400
 drop mrop 18 0x1AC02C00
 if shareEnd <= shareStart mm_noshare
-if lxarm = 1 nocores
 set nr 0
 set nv shareStart
 do e_num
@@ -9143,9 +9142,14 @@ if lan = 6 las_close
 if lan = 7 las_wait
 if lan = 10 las_unlink
 if lan = 230 las_nap
+if lan = 39 las_parent
+if lan = 197 las_map
 slide la_unsupported
 vibe las_exit
 set lal 94
+slide las_direct
+vibe las_parent
+set lal 173
 slide las_direct
 vibe las_read
 set lal 63
@@ -9239,6 +9243,20 @@ push code pc 0xD4000001
 push code pc 0x910043FF
 push code pc 0xB13FFC1F
 push code pc 0xA8C10BE1
+push code pc 0xA8C12BE9
+push code pc 0xA8C10FE8
+push code pc 0xD61F0200
+done
+vibe las_map
+push code pc 0xA9BF0FE8
+push code pc 0xA9BF2BE9
+push code pc 0x92401069
+push code pc 0xD347FC6A
+push code pc 0x927B014A
+push code pc 0xAA0A0123
+push code pc 0xD2801BC8
+push code pc 0xD4000001
+push code pc 0xB13FFC1F
 push code pc 0xA8C12BE9
 push code pc 0xA8C10FE8
 push code pc 0xD61F0200
@@ -12275,7 +12293,6 @@ push code pc 0xD503203F
 slide e_next
 vibe w_parent
 if ntok != 2 wrongparts
-if lxarm = 1 nocores
 set ti 1
 do getslot
 set dst sa
@@ -12494,7 +12511,7 @@ push xc xn 0x0
 slide wx_next
 vibe nocores
 do m_line
-ink msg ma cores, bond, fence and parent need macOS on Apple Silicon or Linux on x86-64 for now
+ink msg ma not on Windows yet: cores, bond, fence and parent
 slide m_end
 vibe unknownword
 do m_line

@@ -9,7 +9,7 @@
 - `instead` replaces a rule by its head or its name, from the end of the program. The replaced rule is not built.
 - `formula name x y = expression` is shared by many rules and written out in place.
 - Rules read and write any row of any table (`cell.heat[i]`), and `paint` takes a table column as the screen.
-- `cores N` starts N-1 worker processes once. Tables and shared values live in shared memory, and a table rule that writes only its own columns is split by rows. Works on macOS arm64 and Linux x86-64.
+- `cores N` starts N-1 worker processes once. Tables and shared values live in shared memory, and a table rule that writes only its own columns is split by rows. Works on macOS arm64, Linux x86-64 and Linux arm64; Windows refuses it for now.
 
 **Bigger programs**
 
