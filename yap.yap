@@ -12494,7 +12494,7 @@ push xc xn 0x0
 slide wx_next
 vibe nocores
 do m_line
-ink msg ma cores, bond, fence and parent need macOS on Apple Silicon for now
+ink msg ma cores, bond, fence and parent need macOS on Apple Silicon or Linux on x86-64 for now
 slide m_end
 vibe unknownword
 do m_line
