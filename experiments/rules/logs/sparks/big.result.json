@@ -1,0 +1,11 @@
+{
+ "task": "big",
+ "ask": "Draw every spark as a 2 by 2 square of pixels instead of a single pixel.",
+ "built": true,
+ "build_error": "",
+ "steps": 8,
+ "input": 171482,
+ "output": 1700,
+ "cost": 0.0034254100000000007,
+ "wall_s": 25.3
+}

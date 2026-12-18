@@ -59,3 +59,5 @@ print "num", num
 x = 10
 x = 20 - x * 2 + x
 print "x2", x
+num += num % 4 + 1
+print "num2", num

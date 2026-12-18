@@ -1,0 +1,14 @@
+Changing the program without reading its files:
+
+./yap world.yap --rules farm pests
+  prints every table, shared line and rule that mentions all of those words, each under its file:line. Words match whole names, and value also matches group.value. A word with spaces, like "/ 7 + 3", matches that exact text.
+
+To replace a rule, add an instead at the end of world.yap with the new body. After instead, repeat the rule's head (everything after its name; writes in any order), or give its name and then its head:
+
+instead tick farm: pests > 67 writes pests
+  pests -= 6
+
+instead coolfarm tick farm: pests > 67 writes pests
+  pests -= 6
+
+The replacement runs where the old rule ran, and the newest instead wins. If no rule matches, the build lists the rules with the same time and table. New tables, shared values and rules can go at the end of world.yap too.

@@ -1,0 +1,37 @@
+{
+ "behaviours": 9965,
+ "ticks": 400,
+ "same_output": true,
+ "arms": {
+  "yap": {
+   "build_cpu_s": 1.2,
+   "build_peak_mb": 22.5,
+   "run_ms": 89.4,
+   "instructions": 883217915,
+   "cycles": 342466127,
+   "run_peak_kb": 5344,
+   "footprint_kb": 1584,
+   "binary_bytes": 3467632
+  },
+  "flat": {
+   "build_cpu_s": 11.11,
+   "build_peak_mb": 62.9,
+   "run_ms": 72.1,
+   "instructions": 393371727,
+   "cycles": 285481301,
+   "run_peak_kb": 3728,
+   "footprint_kb": 1584,
+   "binary_bytes": 2495976
+  },
+  "conv": {
+   "build_cpu_s": 144.31,
+   "build_peak_mb": 1452.4,
+   "run_ms": 41.9,
+   "instructions": 429057662,
+   "cycles": 162444118,
+   "run_peak_kb": 3744,
+   "footprint_kb": 1616,
+   "binary_bytes": 2530952
+  }
+ }
+}

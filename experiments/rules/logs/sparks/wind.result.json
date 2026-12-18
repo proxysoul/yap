@@ -1,0 +1,11 @@
+{
+ "task": "wind",
+ "ask": "Add a steady wind: every live spark drifts a little further to the right on each tick.",
+ "built": true,
+ "build_error": "",
+ "steps": 4,
+ "input": 87048,
+ "output": 879,
+ "cost": 0.005666620000000001,
+ "wall_s": 11.4
+}

@@ -1,0 +1,5 @@
+A formula is one expression that many rules share:
+
+formula rate3 x = x / 7 + 3
+
+Rules use it as rate3(stock). Changing the formula line changes every rule that uses it. --rules rate3 lists the formula and every rule that uses it.

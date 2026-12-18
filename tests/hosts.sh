@@ -5,7 +5,7 @@ work=.play/hosts
 rm -rf "$work"
 mkdir -p "$work/src/tests" "$work/src/games" proof/hosts
 cp yap yap-linux yap-linux-arm64 yap.exe yap.yap apple.yap debug.yap hello.yap prove.sh prove.ps1 "$work/src/"
-cp tests/words.yap tests/files.yap tests/endmark.yap tests/beep.yap tests/squad.yap tests/sugar.yap tests/sugar.out "$work/src/tests/"
+cp tests/words.yap tests/files.yap tests/endmark.yap tests/beep.yap tests/squad.yap tests/sugar.yap tests/sugar.out tests/rules.yap tests/rules.out tests/instead.yap tests/instead.out tests/formula.yap tests/formula.out tests/tables.yap tests/tables.out "$work/src/tests/"
 cp games/snake.yap games/piano.yap "$work/src/games/"
 host() {
   name=$1

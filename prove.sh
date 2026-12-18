@@ -69,6 +69,31 @@ pass "squads, four numbers per vector instruction, match the same work done one 
 sealed $yap tests/sugar.yap "$work/sugar" $target >/dev/null 2>&1 || fail "tests/sugar.yap builds sealed"
 "$work/sugar" > "$work/sugar.out" 2>/dev/null && cmp -s "$work/sugar.out" tests/sugar.out || fail "expressions, blocks and print give the output in tests/sugar.out"
 pass "x = a + b * 2, if/while/for/loop blocks, break, continue, print and names made on first use give tests/sugar.out: $(wc -l < tests/sugar.out | tr -d ' ') lines"
+sealed $yap tests/rules.yap "$work/rules" $target >/dev/null 2>&1 || fail "tests/rules.yap builds sealed"
+"$work/rules" > "$work/rules.out" 2>/dev/null && cmp -s "$work/rules.out" tests/rules.out || fail "tables, shared values and rules give the output in tests/rules.out"
+pass "tables, shared values and rules that run at start, every tick and at the end give tests/rules.out"
+printf 'table pond 4 fish food\nrule eat tick pond writes food\n  fish -= 1\n' > "$work/unlisted.yap"
+if $yap "$work/unlisted.yap" "$work/unlisted" $target 2>&1 | grep -q "the rule changes fish, so its writes must list it"; then pass "a rule that changes a column its writes do not list is refused when building"; else fail "a rule that changes a column its writes do not list is refused when building"; fi
+sealed $yap tests/instead.yap "$work/instead" $target >/dev/null 2>&1 || fail "tests/instead.yap builds sealed"
+"$work/instead" > "$work/instead.out" 2>/dev/null && cmp -s "$work/instead.out" tests/instead.out || fail "instead replaces a rule by its head or its name and gives tests/instead.out"
+pass "instead replaces a rule by what it does or by its name, in the rule's place, and gives tests/instead.out"
+sealed $yap tests/formula.yap "$work/formula" $target >/dev/null 2>&1 || fail "tests/formula.yap builds sealed"
+"$work/formula" > "$work/formula.out" 2>/dev/null && cmp -s "$work/formula.out" tests/formula.out || fail "formulas shared by rules give tests/formula.out"
+pass "a formula written once is used by several rules, inside conditions and inside other formulas, and gives tests/formula.out"
+sealed $yap tests/tables.yap "$work/tables" $target >/dev/null 2>&1 || fail "tests/tables.yap builds sealed"
+"$work/tables" > "$work/tables.out" 2>/dev/null && cmp -s "$work/tables.out" tests/tables.out || fail "rules reading and writing other tables by row give tests/tables.out"
+pass "rules read and write any row of another table, as cell.heat[i], and give tests/tables.out"
+(echo "cores 4"; grep -v '^--' tests/rules.yap) > "$work/cores.yap"
+sealed $yap "$work/cores.yap" "$work/cores" $target >/dev/null 2>&1 || fail "rules with cores 4 build"
+"$work/cores" > "$work/cores.out" 2>/dev/null && cmp -s "$work/cores.out" tests/rules.out || fail "rules on 4 cores give the same tests/rules.out"
+pass "rules on 4 cores (worker processes sharing the tables) give the same tests/rules.out as one core"
+printf 'table cell 8 heat\ntable probe 3 at\nrule bad tick probe writes at\n  cell.heat[at] = 1\n' > "$work/rowwrite.yap"
+if $yap "$work/rowwrite.yap" "$work/rowwrite" $target 2>&1 | grep -q "the rule changes cell.heat, so its writes must list it"; then pass "a rule that writes another table's row without listing it is refused when building"; else fail "a rule that writes another table's row without listing it is refused when building"; fi
+if [ $os = mac ]; then
+  (cd games/sparks && sealed ../../$yap sparks.yap "$work/sparks" >/dev/null 2>&1) || fail "games/sparks builds"
+  pass "games/sparks, a window program written only in tables, rules and formulas, builds: $(wc -c < "$work/sparks" | tr -d ' ') bytes"
+fi
+if $yap tests/instead.yap --rules fishing catch | grep -q "^rules.yap:14$"; then pass "--rules finds the rules that mention every word, with file and line"; else fail "--rules finds the rules that mention every word, with file and line"; fi
 printf 'row r 4\nstash a\ndrop r 4 1\n' > "$work/past.yap"
 set +e
 $yap "$work/past.yap" "$work/past" $target >"$work/past.err" 2>&1; past=$?

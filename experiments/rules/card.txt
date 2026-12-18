@@ -1,0 +1,17 @@
+Yap rules. A program is tables, shared values and rules. `./yap world.yap world` builds it into the machine-code program `world`; it also reads every file world.yap names with `use`.
+
+ticks 40                      the program runs 40 ticks
+table mill 16 heat stock      a table of 16 rows; every row has the columns heat and stock; all numbers start at 0
+shared market ore price       shared values, written market.ore and market.price everywhere
+use group00.yap               read another file
+
+rule cool tick mill: heat > 40 writes heat
+  heat -= 2
+
+A rule runs at start (once), at tick (every tick) or at end (once, after the last tick). Rules of the same kind run in the order they appear; files count in the order world.yap uses them.
+With a table, a rule runs once for every row: the columns of that row are plain names, id is the row number and now is the tick number (id and now are read-only).
+After the colon comes a condition; the body runs only for rows where it holds.
+writes lists every column and shared value the rule changes. The build refuses a rule that changes anything its writes do not list.
+Without a table a rule runs once each time: rule balance tick: market.ore > 5 writes market.ore
+
+Body lines are indented. Values are whole numbers from 0 to 4294967295 (3 - 5 wraps around). Expressions: = += -= *= /= %=, + - * / %, comparisons == != < > <= >= joined with && and ||, blocks if x > 3 { ... } else { ... } with the } on its own line, and print "label", value. Other names you set in a rule are scratch values for that row.

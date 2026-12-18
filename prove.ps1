@@ -44,6 +44,30 @@ $sg = (& "$work/sugar.exe") -join "`n"
 $want = ((Get-Content tests/sugar.out) -join "`n")
 if ($sg -ne $want) { Fail "expressions, blocks and print give the output in tests/sugar.out" }
 Pass "x = a + b * 2, if/while/for/loop blocks, break, continue, print and names made on first use give tests/sugar.out"
+& ./yap.exe tests/rules.yap "$work/rules.exe" windows | Out-Null
+if ($LASTEXITCODE -ne 0) { Fail "tests/rules.yap builds" }
+$ru = (& "$work/rules.exe") -join "`n"
+$want = ((Get-Content tests/rules.out) -join "`n")
+if ($ru -ne $want) { Fail "tables, shared values and rules give the output in tests/rules.out" }
+Pass "tables, shared values and rules that run at start, every tick and at the end give tests/rules.out"
+& ./yap.exe tests/instead.yap "$work/instead.exe" windows | Out-Null
+if ($LASTEXITCODE -ne 0) { Fail "tests/instead.yap builds" }
+$ins = (& "$work/instead.exe") -join "`n"
+$want = ((Get-Content tests/instead.out) -join "`n")
+if ($ins -ne $want) { Fail "instead replaces a rule by its head or its name and gives tests/instead.out" }
+Pass "instead replaces a rule by what it does or by its name, in the rule's place, and gives tests/instead.out"
+& ./yap.exe tests/formula.yap "$work/formula.exe" windows | Out-Null
+if ($LASTEXITCODE -ne 0) { Fail "tests/formula.yap builds" }
+$fo = (& "$work/formula.exe") -join "`n"
+$want = ((Get-Content tests/formula.out) -join "`n")
+if ($fo -ne $want) { Fail "formulas shared by rules give tests/formula.out" }
+Pass "a formula written once is used by several rules, inside conditions and inside other formulas, and gives tests/formula.out"
+& ./yap.exe tests/tables.yap "$work/tables.exe" windows | Out-Null
+if ($LASTEXITCODE -ne 0) { Fail "tests/tables.yap builds" }
+$tb = (& "$work/tables.exe") -join "`n"
+$want = ((Get-Content tests/tables.out) -join "`n")
+if ($tb -ne $want) { Fail "rules reading and writing other tables by row give tests/tables.out" }
+Pass "rules read and write any row of another table, as cell.heat[i], and give tests/tables.out"
 [IO.File]::WriteAllText("$work/past.yap", "row r 4`nstash a`ndrop r 4 1`n")
 $msg = (& ./yap.exe "$work/past.yap" "$work/past.exe" windows 2>&1) -join " "
 if ($LASTEXITCODE -eq 0 -or -not ($msg -match "past the end")) { Fail "a constant index past the end is refused when building" }

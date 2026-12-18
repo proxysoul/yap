@@ -1,5 +1,39 @@
 <p align="center"><img src="docs/readme/hero.svg" width="100%" alt="yap: words in, machine code out. No compiler, no assembler, no linker, no runtime."></p>
 
+<img src="docs/readme/title-rules.svg" width="100%" alt="new in 0.0.2: programs as tables and rules">
+
+```
+table spark 16384 x y vx vy life
+shared world gravity floor
+
+rule bounce tick spark: life > 0 && y >= world.floor * 256 && vy < 0x80000000 writes y vy
+  y = world.floor * 256
+  vy = 0 - vy * 5 / 8
+```
+
+```sh
+./yap sparks.yap --rules spark bounce     # ask the program: every rule that mentions both words, with file:line
+```
+
+```
+instead tick spark: life > 0 && y >= world.floor * 256 && vy < 0x80000000 writes y vy
+  y = world.floor * 256
+  vy = 0 - vy * 3 / 4
+```
+
+A rule says when it runs, which rows it runs on and everything it changes; the writer refuses a rule that changes anything else. `instead` replaces a rule by what it does, from the end of the program, without opening the file that holds it. `formula` shares an expression between rules, and `cores 8` splits each table rule that writes only its own rows across cores. All of it is written out as plain words, then machine code.
+
+<table>
+<tr>
+<td width="50%"><a href="proof/sparks/sparks.mp4"><img src="docs/readme/shots/sparks.webp" width="100%" alt="Sparks: 16,384 particles written only in tables, rules and formulas"></a></td>
+<td width="50%"><a href="proof/sparks/agents.mp4"><img src="docs/readme/shots/agents.webp" width="100%" alt="An agent changes Sparks three times with --rules and instead"></a></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/readme/rules.svg" width="100%" alt="Agents change a 9,965-rule Yap program for less than the same program in C++; on a 262,144-unit battle Yap is 3x behind hand-written C++ on run time but builds in 2 ms into a 6.8 KB program"></p>
+
+<p align="center"><sub><a href="experiments/rules/RESULTS.md">rules experiment, 180 agent runs</a> · <a href="experiments/battle/RESULTS.md">battle against C++, EnTT and flecs</a> · <a href="CHANGELOG.md">changelog</a></sub></p>
+
 <img src="docs/readme/title-how.svg" width="100%" alt="how it works">
 <p align="center"><img src="docs/readme/flow.svg" width="100%" alt="Each line of hello.yap becomes a fixed run of arm64 instructions, and the program runs"></p>
 
@@ -62,4 +96,4 @@ git clone https://github.com/proxysoul/yap.git && cd yap
 </tr>
 </table>
 
-<p align="center"><sub><a href="LICENSE">MIT license</a> · <a href="CONTRIBUTING.md">contributing</a> · <a href="CODE_OF_CONDUCT.md">code of conduct</a> · <a href="SECURITY.md">security</a> · <a href="assets/CREDITS.md">credits</a></sub></p>
+<p align="center"><sub>v0.0.2 · <a href="CHANGELOG.md">changelog</a> · <a href="LICENSE">MIT license</a> · <a href="CONTRIBUTING.md">contributing</a> · <a href="CODE_OF_CONDUCT.md">code of conduct</a> · <a href="SECURITY.md">security</a> · <a href="assets/CREDITS.md">credits</a></sub></p>

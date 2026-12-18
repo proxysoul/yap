@@ -21,6 +21,8 @@ CLIPS = [
     ("firmware", "proof/firmware/console.mp4", 5, 9, "risc-v firmware in qemu"),
     ("piano", "proof/mac/piano.mp4", 1, 5, "piano with sound"),
     ("flythrough", "proof/gpu/dx12-flythrough.mp4", 0, 5, "directx 12 · scanned scene"),
+    ("sparks", "proof/sparks/sparks.mp4", 2, 6, "16,384 sparks · only tables and rules"),
+    ("agents", "proof/sparks/agents.mp4", 0, 7, "an agent changes it with instead"),
 ]
 
 

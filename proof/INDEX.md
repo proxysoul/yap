@@ -50,6 +50,19 @@ Everything here comes from real runs. Each line says what it shows and how to ma
 | [apps/call.mp4](apps/call.mp4), [apps/call-guest.png](apps/call-guest.png), [apps/call-host.png](apps/call-host.png), [apps/call-heard.png](apps/call-heard.png), [apps/call.txt](apps/call.txt) | Call app (`apps/call.yap`): camera (320x240) and microphone (22050 Hz) through AVFoundation, frames and sound over TCP between two windows, remote picture big, own picture small, two sound meters. Each side stamps its frames with its own colour band and a moving block. Host sent 248 frames, the guest got 208 and 13.06 s of the host's microphone (its waveform is call-heard.png; the sound itself is not published). The room was dark and the speakers muted, so the picture is sensor noise lifted by the app's low-light gain | `./yap apps/call.yap call`, then `./call host 7790` and `./call guest 7790` |
 | [apps/studio.mp4](apps/studio.mp4), [apps/studio.png](apps/studio.png), [apps/studio-layers.png](apps/studio-layers.png), [apps/studio-files/](apps/studio-files/) | Image editor (`apps/studio.yap`): three layers with visibility and opacity, brush and eraser by mouse drags, opens JPEG/PNG and saves PNG, JPEG and one PNG per layer through ImageIO. The photo layer is a frame of the Sun Court with Kite | `./yap apps/studio.yap .play/studio`, then `uv run --python 3.12 --with pyobjc-framework-SceneKit==13.1 python tests/studio_bot.py photo.jpg proof/apps/studio-files proof/apps/studio.mp4` |
 
+## Written as rules (tables, shared values, formulas and rules only)
+
+| File | Shows | Make it again |
+| --- | --- | --- |
+| [sparks/sparks.mp4](sparks/sparks.mp4), [sparks/sheet.jpg](sparks/sheet.jpg) | Sparks (`games/sparks/`), a live particle program in a Mac window: 16,384 sparks, a 640x400 screen with fading trails, two colour schemes, bursts and reversed gravity from the keyboard. 122 lines and 926 tokens of rules in 4 files; `./yap` builds it in under 5 ms to a 20,752-byte program. 600 frames without the 16 ms pause took 0.85 to 1.03 s on an M5 Pro: 21 M instructions and 5.4 M cycles a frame, so at 60 frames a second it uses about a tenth of one core. Peak memory 21 MB, most of it the window. Recorded at 4.0 s space (burst), 6.5 s c (colours), 8.5 s space, 10.5 s g (gravity) | `cd games/sparks && ../../yap sparks.yap sparks && ./sparks` |
+| [sparks/agents.mp4](sparks/agents.mp4), [sparks/agents.jpg](sparks/agents.jpg), [../experiments/rules/logs/sparks/](../experiments/rules/logs/sparks/) | Claude Haiku 5.5 changing Sparks three times without opening its files: it asked `./yap sparks.yap --rules ...` and appended to `sparks.yap`. Add wind: 1 new rule, 4 turns, 87k input tokens, $0.0057. Draw sparks as 2x2 squares: 1 `instead`, 8 turns, 171k, $0.0034. Add a second fountain: 2 new rules and a shared line, 5 turns, 109k, $0.0038. All three build, and none changed an existing file. One run each, so these are examples, not a measurement | `python3 experiments/rules/sparks_agent.py` |
+
+## Game slice against C++ ECS libraries
+
+| File | Shows | Make it again |
+| --- | --- | --- |
+| [../experiments/battle/RESULTS.md](../experiments/battle/RESULTS.md), [results.json](../experiments/battle/results.json) | A 262,144-unit battle as Yap rules and as C++ (hand-written arrays, EnTT, flecs), same checksum in all 14 runs, on an AMD Ryzen 7 7800X3D under WSL2. Yap on 8 cores: 576 ms; on 1 core it beats EnTT with plain views 3.6x and matches EnTT with a group; flecs is 2.0x faster on 1 core and 1.4x on 8; hand-written C++ is 3.0x faster. Yap builds in 2 ms (C++ 0.6 s to 22 s), the program is 6.8 KB (23 KB to 2.4 MB) and peaks at 6 MB (10 to 33 MB) | `YAP_SSH_OPTS="-i key" sh experiments/battle/run.sh you@pc` |
+
 ## Bare-metal firmware (RISC-V, booted in QEMU)
 
 | File | Shows | Make it again |

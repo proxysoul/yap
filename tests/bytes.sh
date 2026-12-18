@@ -9,7 +9,7 @@ esac
 yap=${YAP:-$host}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-for f in yap.yap hello.yap games/*.yap games/hood/*.yap apps/*.yap tests/*.yap gpu/*.yap fw/*.yap bench/physics.yap experiments/defs/*.yap; do
+for f in yap.yap hello.yap games/*.yap games/hood/*.yap games/sparks/sparks.yap apps/*.yap tests/*.yap gpu/*.yap fw/*.yap bench/physics.yap experiments/defs/*.yap; do
   [ -f "$f" ] || continue
   for t in mac linux linux-arm64 windows; do
     if "$yap" "$f" "$work/out" $t >/dev/null 2>&1; then

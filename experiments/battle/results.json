@@ -1,0 +1,149 @@
+{
+ "machine": [
+  " AMD Ryzen 7 7800X3D 8-Core Processor",
+  "16",
+  "6.6.87.2-microsoft-standard-WSL2",
+  ""
+ ],
+ "runs": 7,
+ "outputs": [
+  "alive 131072 131072 sum 2318883765"
+ ],
+ "builds_s": {
+  "yap": 0.002,
+  "soa g++ -O2": 0.572,
+  "soa clang++ -O2": 0.616,
+  "entt g++ -O2": 3.073,
+  "entt group g++ -O2": 2.872,
+  "flecs g++ -O2 (library)": 20.937,
+  "flecs g++ -O2 (program)": 1.367
+ },
+ "rows": [
+  {
+   "arm": "Yap rules",
+   "cores": 1,
+   "wall_ms": 1633.3,
+   "best_ms": 1621.7,
+   "cpu_ms": 1633.1,
+   "max_rss_mb": 6.0,
+   "binary_bytes": 6772
+  },
+  {
+   "arm": "Yap rules",
+   "cores": 8,
+   "wall_ms": 575.7,
+   "best_ms": 565.5,
+   "cpu_ms": 4559.0,
+   "max_rss_mb": 6.0,
+   "binary_bytes": 6772
+  },
+  {
+   "arm": "Yap rules",
+   "cores": 16,
+   "wall_ms": 673.4,
+   "best_ms": 635.0,
+   "cpu_ms": 10697.7,
+   "max_rss_mb": 6.0,
+   "binary_bytes": 6772
+  },
+  {
+   "arm": "C++ SoA, g++ -O2",
+   "cores": 1,
+   "wall_ms": 551.9,
+   "best_ms": 547.5,
+   "cpu_ms": 551.7,
+   "max_rss_mb": 10.2,
+   "binary_bytes": 22632
+  },
+  {
+   "arm": "C++ SoA, g++ -O2",
+   "cores": 8,
+   "wall_ms": 191.8,
+   "best_ms": 185.1,
+   "cpu_ms": 1509.3,
+   "max_rss_mb": 10.2,
+   "binary_bytes": 22632
+  },
+  {
+   "arm": "C++ SoA, g++ -O2",
+   "cores": 16,
+   "wall_ms": 275.7,
+   "best_ms": 182.7,
+   "cpu_ms": 4263.5,
+   "max_rss_mb": 10.4,
+   "binary_bytes": 22632
+  },
+  {
+   "arm": "C++ SoA, clang++ -O2",
+   "cores": 1,
+   "wall_ms": 658.0,
+   "best_ms": 650.3,
+   "cpu_ms": 657.8,
+   "max_rss_mb": 10.2,
+   "binary_bytes": 22728
+  },
+  {
+   "arm": "C++ SoA, clang++ -O2",
+   "cores": 8,
+   "wall_ms": 202.3,
+   "best_ms": 195.8,
+   "cpu_ms": 1596.0,
+   "max_rss_mb": 10.4,
+   "binary_bytes": 22728
+  },
+  {
+   "arm": "C++ SoA, clang++ -O2",
+   "cores": 16,
+   "wall_ms": 287.6,
+   "best_ms": 189.5,
+   "cpu_ms": 4455.0,
+   "max_rss_mb": 10.4,
+   "binary_bytes": 22728
+  },
+  {
+   "arm": "C++ EnTT views, g++ -O2",
+   "cores": 1,
+   "wall_ms": 5826.9,
+   "best_ms": 5803.3,
+   "cpu_ms": 5826.6,
+   "max_rss_mb": 23.9,
+   "binary_bytes": 145960
+  },
+  {
+   "arm": "C++ EnTT group, g++ -O2",
+   "cores": 1,
+   "wall_ms": 1756.2,
+   "best_ms": 1734.6,
+   "cpu_ms": 1756.0,
+   "max_rss_mb": 23.9,
+   "binary_bytes": 155648
+  },
+  {
+   "arm": "C++ flecs, g++ -O2",
+   "cores": 1,
+   "wall_ms": 816.1,
+   "best_ms": 812.1,
+   "cpu_ms": 815.8,
+   "max_rss_mb": 32.6,
+   "binary_bytes": 2397040
+  },
+  {
+   "arm": "C++ flecs, g++ -O2",
+   "cores": 8,
+   "wall_ms": 407.3,
+   "best_ms": 397.0,
+   "cpu_ms": 950.3,
+   "max_rss_mb": 32.8,
+   "binary_bytes": 2397040
+  },
+  {
+   "arm": "C++ flecs, g++ -O2",
+   "cores": 16,
+   "wall_ms": 436.1,
+   "best_ms": 432.2,
+   "cpu_ms": 1230.8,
+   "max_rss_mb": 32.9,
+   "binary_bytes": 2397040
+  }
+ ]
+}

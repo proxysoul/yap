@@ -299,6 +299,28 @@ def selfbuild():
     (OUT / "self.svg").write_text(svg(1200, 460, "".join(body), clock.style()))
 
 
+def bars(clock, x, title, items, scale, t0, fmt):
+    out = [f'<rect x="{x}" y="36" width="546" height="270" rx="16" fill="{PANEL}" stroke="{EDGE}"/>', text(x + 26, 74, title, 16, TEXT, 600)]
+    for i, (label, value, extra, col) in enumerate(items):
+        y = 120 + 64 * i
+        w = value * scale
+        out.append(text(x + 26, y, label, 15, TEXT if col == PINK else MUTED))
+        out.append(f'<rect x="{x + 26}" y="{y + 10}" width="{w:.1f}" height="22" rx="11" fill="{col}" class="a g{len(clock.css)}"/>')
+        clock.css.append(f"@keyframes g{len(clock.css)}{{0%,{clock.pct(t0 + i * .25):.3f}%{{transform:scaleX(0)}}{clock.pct(t0 + i * .25 + 1.2):.3f}%,{clock.pct(11.5):.3f}%{{transform:scaleX(1)}}{clock.pct(11.9):.3f}%,100%{{transform:scaleX(0)}}}}.g{len(clock.css)}{{transform-origin:left;animation:g{len(clock.css)} 12s {EASE} infinite}}")
+        out.append(text(x + 36 + w, y + 27, fmt(value), 15, col if col == PINK else TEXT, 700, cls=clock.show(t0 + i * .25 + 1.1, 11.5, dy=0, dx=-10)))
+        if extra:
+            out.append(text(x + 520, y, extra, 12, DIM, anchor="end"))
+    return "".join(out)
+
+
+def stat_row(clock, stats):
+    out = []
+    for i, (big, small) in enumerate(stats):
+        x = 36 + 382 * i
+        out.append(f'<g class="{clock.show(2.6 + i * .3, 11.5)}"><rect x="{x}" y="326" width="364" height="72" rx="16" fill="{PANEL}" stroke="{EDGE}"/>{text(x + 24, 360, big, 22, LIME, 800)}{text(x + 24, 384, small, 14, MUTED)}</g>')
+    return "".join(out)
+
+
 def numbers():
     bench = {}
     for line in (ROOT / "proof/bench/physics.txt").read_text().splitlines():
@@ -311,36 +333,47 @@ def numbers():
     clock = Clock(12, "n")
     body = []
 
-    def chart(x, title, items, unit, scale, t0):
-        out = [f'<rect x="{x}" y="36" width="546" height="270" rx="16" fill="{PANEL}" stroke="{EDGE}"/>', text(x + 26, 74, title, 16, TEXT, 600)]
-        for i, (label, value, extra, col) in enumerate(items):
-            y = 120 + 64 * i
-            w = value * scale
-            out.append(text(x + 26, y, label, 15, TEXT if col == PINK else MUTED))
-            out.append(f'<rect x="{x + 26}" y="{y + 10}" width="{w:.1f}" height="22" rx="11" fill="{col}" class="a g{len(clock.css)}"/>')
-            clock.css.append(f"@keyframes g{len(clock.css)}{{0%,{clock.pct(t0 + i * .25):.3f}%{{transform:scaleX(0)}}{clock.pct(t0 + i * .25 + 1.2):.3f}%,{clock.pct(11.5):.3f}%{{transform:scaleX(1)}}{clock.pct(11.9):.3f}%,100%{{transform:scaleX(0)}}}}.g{len(clock.css)}{{transform-origin:left;animation:g{len(clock.css)} 12s {EASE} infinite}}")
-            shown = f"{value:.1f} {unit}" if unit else f"{value:,}"
-            out.append(text(x + 36 + w, y + 27, shown, 15, col if col == PINK else TEXT, 700, cls=clock.show(t0 + i * .25 + 1.1, 11.5, dy=0, dx=-10)))
-            if extra:
-                out.append(text(x + 520, y, extra, 12, DIM, anchor="end"))
-        return "".join(out)
-
     yap, o3, o2 = bench["yap"], bench["tuned3"], bench["tuned"]
-    body.append(chart(36, "same physics, one core · lower is faster", [
+    body.append(bars(clock, 36, "same physics, one core · lower is faster", [
         ("yap", yap[0], f"{yap[1]} G cycles · {yap[2]} G instructions", PINK),
         ("clang++ -O3", o3[0], f"{o3[1]} G cycles · {o3[2]} G instructions", DIM),
         ("clang++ -O2", o2[0], f"{o2[1]} G cycles · {o2[2]} G instructions", DIM),
-    ], "ms", 4.6, .3))
-    body.append(chart(618, "tokens an agent writes, same 6 programs", [
+    ], 4.6, .3, lambda v: f"{v:.1f} ms"))
+    body.append(bars(clock, 618, "tokens an agent writes, same 6 programs", [
         ("yap", round(tokens["yap"]), "", PINK),
         ("JavaScript", round(tokens["js"]), "", DIM),
         ("C++", round(tokens["cpp"]), "", DIM),
-    ], "", .24, 1.2))
+    ], .24, 1.2, lambda v: f"{v:,}"))
     stats = [("5 machines", "rebuild yap to the same SHA-256"), ("0 unproven", "memory accesses in 18 programs"), ("4 targets", "from one writer written in yap")]
-    for i, (big, small) in enumerate(stats):
-        x = 36 + 382 * i
-        body.append(f'<g class="{clock.show(2.6 + i * .3, 11.5)}"><rect x="{x}" y="326" width="364" height="72" rx="16" fill="{PANEL}" stroke="{EDGE}"/>{text(x + 24, 360, big, 22, LIME, 800)}{text(x + 24, 384, small, 14, MUTED)}</g>')
+    body.append(stat_row(clock, stats))
     (OUT / "numbers.svg").write_text(svg(1200, 434, "".join(body), clock.style()))
+
+
+def rules():
+    agents = json.loads((ROOT / "experiments/rules/results.json").read_text())["by_arm_size"]
+    battle = json.loads((ROOT / "experiments/battle/results.json").read_text())
+    ms = {(r["arm"], r["cores"]): r["wall_ms"] for r in battle["rows"]}
+    size = {r["arm"]: r["binary_bytes"] for r in battle["rows"]}
+    cpp = [b for a, b in size.items() if a.startswith("C++")]
+    build = battle["builds_s"]
+    clock = Clock(12, "r")
+    body = [bars(clock, 36, "agent $ per change · 9,965-rule program", [
+        ("yap rules", agents["form"]["10000"]["cost"], "--rules · instead · formulas", PINK),
+        ("C++ in the rule shape", agents["flat"]["10000"]["cost"], "", DIM),
+        ("conventional C++", agents["conv"]["10000"]["cost"], "", DIM),
+    ], 57000, .3, lambda v: f"${v:.4f}")]
+    arms = [("C++ arrays, g++ -O2", "C++ SoA, g++ -O2", DIM), ("C++ flecs, g++ -O2", "C++ flecs, g++ -O2", DIM), ("yap rules", "Yap rules", PINK)]
+    body.append(bars(clock, 618, "262,144-unit battle · one core · Ryzen", [
+        (label, ms[(arm, 1)], f"8 cores {ms[(arm, 8)]:,.0f} ms", col) for label, arm, col in arms
+    ], .22, 1.2, lambda v: f"{v:,.0f} ms"))
+    grow = {arm: agents[arm]["10000"]["input"] / agents[arm]["100"]["input"] for arm in ("form", "conv")}
+    flecs = build["flecs g++ -O2 (library)"] + build["flecs g++ -O2 (program)"]
+    body.append(stat_row(clock, [
+        (f"{build['yap'] * 1000:.0f} ms", f"to build the battle; C++ {build['soa g++ -O2']:.1f} s to {flecs:.0f} s"),
+        (f"{size['Yap rules'] / 1000:.1f} KB", f"battle program; C++ {min(cpp) / 1000:.0f} KB to {max(cpp) / 1e6:.1f} MB"),
+        (f"{grow['form']:.2f}x", f"agent tokens at 100x rules; C++ {grow['conv']:.2f}x"),
+    ]))
+    (OUT / "rules.svg").write_text(svg(1200, 434, "".join(body), clock.style()))
 
 
 def title(name, words, sub):
@@ -378,6 +411,8 @@ if __name__ == "__main__":
     code()
     selfbuild()
     numbers()
+    rules()
+    title("rules", "new in 0.0.2", "programs as tables and rules")
     title("how", "how it works", "one line of yap, the bytes it becomes")
     title("example", "a real program", "written, built and run")
     title("self", "it builds itself", "four writers, one source")

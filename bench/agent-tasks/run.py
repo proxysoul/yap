@@ -95,6 +95,7 @@ def run_one(round_, task, lang, home, logs):
             shutil.copy2(f, keep / f.name)
     rec = {"round": round_, "task": task, "lang": lang, "work": str(work), "writer_sha256": hashlib.sha256((work / "yap").read_bytes()).hexdigest() if lang == "yap" else None, "exit": p.returncode, "stderr": p.stderr[-800:], "wall_s": round(wall, 1), "check": verdict}
     (logs / f"{task}-{lang}.result.json").write_text(json.dumps(rec, indent=1))
+    shutil.rmtree(work, ignore_errors=True)
     print(task, lang, "PASS" if verdict["pass"] else "FAIL", f"{wall:.0f}s", flush=True)
     return rec
 

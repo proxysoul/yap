@@ -1,0 +1,50 @@
+[
+ {
+  "cmd": [
+   ".play/sparks/sparks"
+  ],
+  "seconds": 13,
+  "mp4": ".play/sparks/sparks.mp4",
+  "warm": 1,
+  "keys": [
+   [
+    4,
+    49,
+    0.05
+   ],
+   [
+    6.5,
+    8,
+    0.05
+   ],
+   [
+    8.5,
+    49,
+    0.05
+   ],
+   [
+    10.5,
+    5,
+    0.05
+   ]
+  ],
+  "shots": [
+   [
+    3,
+    ".play/sparks/s1.png"
+   ],
+   [
+    4.4,
+    ".play/sparks/s2.png"
+   ],
+   [
+    8.9,
+    ".play/sparks/s3.png"
+   ],
+   [
+    12,
+    ".play/sparks/s4.png"
+   ]
+  ]
+ }
+]

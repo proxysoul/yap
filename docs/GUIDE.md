@@ -45,6 +45,20 @@ print n, "bytes"
 
 Expressions, `if`/`else`/`while`/`for`/`loop` blocks, `print`, ready parts for files and arguments, and names made the first time they get a value. The writer first turns these lines into its plain words, one per line (`--lowered` shows them), then writes machine code from the words. Underneath are 58 words (`./yap words`): numbers (`stash`), rows of numbers (`row`), byte tapes (`tape`), four-lane vector squads (`squad`), parts (`vibe` … `done`, called with `do`), files, windows, sound, threads and calls into OS libraries. Every row and tape access is bounds-checked; a bad index stops the program with a message instead of touching memory. [BLUEPRINT.md](BLUEPRINT.md) lists every word, the memory map and the limits.
 
+A program can also be written as tables and rules:
+
+```
+ticks 40
+table mill 16 heat stock
+shared market ore
+
+rule cool tick mill: heat > 40 writes heat market.ore
+  heat -= 2
+  market.ore += 2
+```
+
+Each rule says when it runs, which table's rows it runs on, and what it changes; the writer refuses a rule that changes anything its `writes` do not list. To change one, ask `./yap world.yap --rules mill heat` for the rules that mention both words, then write `instead` with the rule's head and a new body at the end of the entry file; it replaces the rule in place. The [blueprint](BLUEPRINT.md#rules) has the details.
+
 ## Talking to the OS
 
 The plug words are how Yap uses an OS library. `plug` loads a library (dlopen on the Mac, LoadLibrary on Windows), `hook` finds a function, `ring` calls it, `poke` calls a COM method by slot and `aim` stores a 64-bit value in a struct. That is enough for DirectX 12, Vulkan, WIC, Metal, AVFoundation, Core Text and the Security framework from plain Yap. The window, sound and SceneKit words do the common jobs directly.
@@ -60,6 +74,7 @@ The plug words are how Yap uses an OS library. `plug` loads a library (dlopen on
 | `apps/studio.yap` | An image editor: layers, brush and eraser, JPEG and PNG through ImageIO |
 | `fw/rv.yap`, `fw/console.yap` | A second writer for bare-metal RISC-V, and firmware that boots in QEMU |
 | `gpu/dx12.yap`, `gpu/vulkan.yap`, `gpu/stones.yap` | DirectX 12 and Vulkan scenes and a DirectX 12 game; `gpu/spirv.yap` writes the SPIR-V shaders |
+| `games/sparks/` | Sparks, a live particle program written only in tables, shared values, formulas and rules |
 | `games/hood/` | Hood Raider, a third-person game on SceneKit with spring bones and capsule contacts |
 | `games/` | A shooter, a piano with a memory game, snake and a landscape painter |
 
@@ -85,7 +100,7 @@ Every claim has a file and a command that makes it again: [proof/INDEX.md](../pr
 | `tests/` | Checks, replays, the byte checker and the fuzzer |
 | `bench/` | Benchmarks against C++ and the agent token benchmark |
 | `assets/` | Art scripts, the Kite model and [credits](../assets/CREDITS.md) |
-| `experiments/` | Language experiments |
+| `experiments/` | Language experiments, the rules experiment in [`experiments/rules/`](../experiments/rules/RESULTS.md) and the game slice against C++ ECS libraries in [`experiments/battle/`](../experiments/battle/RESULTS.md) |
 | `proof/` | Recordings, frames, logs and [the index](../proof/INDEX.md) |
 | `docs/` | This guide, the [blueprint](BLUEPRINT.md), the [research notes](RESEARCH.md) and [snake against C++](snake-vs-cpp.md) |
 

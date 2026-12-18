@@ -1,8 +1,8 @@
 -- yap: turns a .yap file into a signed Mac ARM64 program, word by word
 use apple.yap
 use debug.yap
-tape src 1048576
-tape out 2097152
+tape src 16777216
+tape out 16777216
 tape lit 262144
 tape inpath 1024
 tape outpath 1024
@@ -29,6 +29,20 @@ stash meterBase
 stash meterCount
 stash meterBytes
 stash meterHash
+stash farText
+stash ruCores
+stash xdst
+stash shareStart
+stash shareEnd
+stash rulesQuery
+stash hS
+stash hL
+stash hv
+stash htab
+stash hz
+stash nh
+stash hj
+stash hsc
 stash meterValue
 stash meterRows
 stash queryLen
@@ -66,22 +80,25 @@ stash diffShift
 stash diffAt
 stash querySkip
 stash queryCount
-row code 262144
+row code 2097152
 row tokS 17
 row tokL 17
-row symS 8192
-row symL 8192
-row symK 8192
-row symA 8192
-row symN 8192
-row labS 8192
-row labL 8192
-row labP 8192
-row fixP 32768
-row fixK 32768
-row fixA 32768
-row fixB 32768
-row fixN 32768
+row symS 65536
+row symL 65536
+row symK 65536
+row symA 65536
+row symN 65536
+row labS 131072
+row labH 131072
+row labHA 131072
+row symH 131072
+row labL 131072
+row labP 131072
+row fixP 262144
+row fixK 262144
+row fixA 262144
+row fixB 262144
+row fixN 262144
 row condc 6
 row cmovs 6
 row K 64
@@ -165,8 +182,8 @@ stash ck2b
 stash cknext
 stash lastbase
 stash lastidx
-row entrySlot 8192
-row entryLimit 8192
+row entrySlot 131072
+row entryLimit 131072
 stash fallSlot
 stash fallLimit
 stash edgeSlot
@@ -220,23 +237,23 @@ stash rk
 stash rr
 row pool 21
 row regslot 21
-row partBase 8192
-row isPart 8192
+row partBase 131072
+row isPart 131072
 stash wgb
 stash wgl
 stash wgr
 stash poolmax
 row slotreg 4096
 row sweight 4096
-row labLine 8192
+row labLine 131072
 row ldep 262148
-row labJumps 8192
-row flowSeen 8192
-row flowS1 8192
-row flowB1 8192
-row flowS2 8192
-row flowB2 8192
-row flowIdx 8192
+row labJumps 131072
+row flowSeen 131072
+row flowS1 131072
+row flowB1 131072
+row flowS2 131072
+row flowB2 131072
+row flowIdx 131072
 stash nlAll
 stash prevhk
 stash curkeep
@@ -460,16 +477,27 @@ if c = 0 teach_help
 vibe flag_ok
 arg outpath 2 got
 if got = 0 usage
+set oa2 0
+ink optw oa2 --rules\0
+do opt_cmp
+set rulesQuery optOk
+if rulesQuery = 1 rq_noopt
 do option_0
+vibe rq_noopt
 do stdin_path
 slurp src inpath size
 if size = 0xFFFFFFFF cantread
 set at 0
-ink kw at stash row tape yap dip vibe slide set add sub mul div mod and or xor shl shr ror swap grab drop push pack if ink num spill peep nap raw seed roll do done arg slurp dump copy amp bump window paint feel = != < >= > <= sar abs sdiv pick team meet root unpack meter scene node position rotation scale orient hidden clone batch lens begin present clock caption sound play sense capture panel label project attach exchange detach renderfps build cursor samples world subtitle counter frame delta matrix attitude morph plug hook ring poke aim yell squad
+ink kw at stash row tape yap dip vibe slide set add sub mul div mod and or xor shl shr ror swap grab drop push pack if ink num spill peep nap raw seed roll do done arg slurp dump copy amp bump window paint feel = != < >= > <= sar abs sdiv pick team meet root unpack meter scene node position rotation scale orient hidden clone batch lens begin present clock caption sound play sense capture panel label project attach exchange detach renderfps build cursor samples world subtitle counter frame delta matrix attitude morph plug hook ring poke aim yell squad bond unbond fence parent
 set kwn at
 if queryMode >= 11 lex_mode
 do load_project
+do rules
 do sugar
+set farText 0
+if size <= 393216 near_text
+set farText 1
+vibe near_text
 set at 0
 push condc at 0
 push condc at 1
@@ -592,12 +620,20 @@ grab t tokS 1
 drop symS ns t
 grab t tokL 1
 drop symL ns t
+grab hS tokS 1
+grab hL tokL 1
+set hv ns
+add hv 1
+set htab 0
+do hput
 drop symK ns hk
 drop symA ns x
 drop symN ns n
 add ns 1
 slide d_next
 vibe d_scene
+if hk = 102 d_bond
+if hk = 103 d_unbond
 if hk = 101 d_squad
 if hk = 95 d_ffi
 if hk = 96 d_ffi
@@ -645,7 +681,22 @@ if dv > 4096 badwindow
 set winh dv
 set winf 1
 slide d_next
+vibe d_bond
+set t 0
+slide d_mark
+vibe d_unbond
+set t 1
+vibe d_mark
+drop symS ns 0
+drop symL ns 0
+drop symK ns 9
+drop symA ns 0
+drop symN ns t
+add ns 1
+slide d_next
 vibe d_end
+set shareStart 0
+set shareEnd 0
 set at slots
 add at 15
 and at 0xFFFFFFF0
@@ -655,6 +706,7 @@ vibe a_next
 if i >= ns a_end
 grab t symK i
 if t = 0 a_skip
+if t = 9 a_bond
 drop symA i at
 grab n symN i
 if t = 2 a_bytes
@@ -672,6 +724,16 @@ if at > 0x40000000 toobig
 vibe a_skip
 add i 1
 slide a_next
+vibe a_bond
+add at 16383
+and at 0xFFFFC000
+grab n symN i
+if n = 1 a_unb
+set shareStart at
+slide a_skip
+vibe a_unb
+set shareEnd at
+slide a_skip
 vibe a_end
 set audio 0
 if audiof = 0 a_noaudio
@@ -1009,7 +1071,7 @@ slurp importData importPath importLen
 if importLen = 0xFFFFFFFF import_bad
 set t size
 add t importLen
-if t >= 1048576 import_bad
+if t >= 16777216 import_bad
 set prevSize size
 push src size 10
 if p <= prevSize import_join
@@ -1272,6 +1334,8 @@ done
 vibe prove_entries
 set p 0
 set nl 0
+set htab 2
+do labclear
 set lineno 0
 set fallSlot 0
 vibe proof_scan
@@ -1351,6 +1415,14 @@ grab t tokS 1
 drop labS nl t
 grab t tokL 1
 drop labL nl t
+grab hS tokS 1
+grab hL tokL 1
+set hv nl
+add hv 1
+set htab 1
+do hput
+set htab 2
+do hput
 drop entrySlot nl fallSlot
 drop entryLimit nl fallLimit
 drop labLine nl lineno
@@ -1433,6 +1505,8 @@ set lineno 0
 set pc 0
 set lp 0
 set nl 0
+set htab 1
+do labclear
 set nf 0
 if lxarm = 0 mm_entry
 push code pc 0xF94003E0
@@ -1478,6 +1552,27 @@ drop mrop 15 0x4A000000
 drop mrop 16 0x1AC02000
 drop mrop 17 0x1AC02400
 drop mrop 18 0x1AC02C00
+if shareEnd <= shareStart mm_noshare
+if lxarm = 1 nocores
+set nr 0
+set nv shareStart
+do e_num
+push code pc 0x8B000380
+set nr 1
+set nv shareEnd
+sub nv shareStart
+do e_num
+push code pc 0xD2800062
+push code pc 0xD2820223
+push code pc 0x92800004
+push code pc 0xD2800005
+push code pc 0xD28018B0
+push code pc 0xD4001001
+push code pc 0x54000083
+push code pc 0xD28008E0
+push code pc 0xD2800030
+push code pc 0xD4001001
+vibe mm_noshare
 do pick_regs
 set rk 0
 vibe pool_zero
@@ -1521,7 +1616,9 @@ if ls = le e_next
 do headword
 if hk = 0xFFFFFFFF unknownword
 if hk = 101 e_next
-if hk > 100 unknownword
+if hk = 102 e_next
+if hk = 103 e_next
+if hk > 105 unknownword
 if hk >= 50 e_new
 if hk > 43 unknownword
 vibe e_new
@@ -1570,6 +1667,7 @@ vibe e_dispatch
 if hk <= 2 e_next
 if hk < 5 e_impure
 if hk = 56 e_pure
+if hk = 104 e_pure
 if hk >= 54 e_impure
 if hk >= 50 e_pure
 if hk <= 24 e_pure
@@ -1585,6 +1683,8 @@ set rpend 1
 vibe e_pure
 if nsq != 0 q_try
 vibe sq_no
+if hk = 104 w_fence
+if hk = 105 w_parent
 if hk = 100 w_yell
 if hk = 95 w_plug
 if hk = 96 w_hook
@@ -1682,6 +1782,8 @@ grab fb fixB i
 grab lineno fixN i
 if fk = 2 r_text
 if fk = 3 r_data
+if fk = 5 r_textfar
+if fk = 7 r_trapfar
 if fk = 4 r_trap
 set lbS fa
 set lbL fb
@@ -1689,6 +1791,12 @@ do looklabel
 if li = 0xFFFFFFFF nolabel
 grab tg labP li
 slide r_target
+vibe r_trapfar
+set tg trappos
+pick tg fa debugBuild != 0
+set d tg
+sub d fp
+slide r_jump
 vibe r_trap
 set tg trappos
 pick tg fa debugBuild != 0
@@ -1696,6 +1804,9 @@ vibe r_target
 set d tg
 sub d fp
 if fk = 0 r_jump
+set t d
+add t 0x40000
+if t >= 0x80000 farjump
 and d 0x7FFFF
 shl d 5
 slide r_patch
@@ -1708,6 +1819,28 @@ add d fa
 set t fp
 mul t 4
 sub d t
+set t d
+add t 0x100000
+if t >= 0x200000 fartext
+slide r_adr
+vibe r_textfar
+set d codelen
+add d fa
+add d 1024
+set t d
+and t 0xFFF
+shr d 12
+set u fp
+mul u 4
+add u 1024
+shr u 12
+sub d u
+set u fp
+add u 1
+grab x code u
+shl t 10
+or x t
+drop code u x
 slide r_adr
 vibe r_data
 set d textsize
@@ -1832,7 +1965,11 @@ set t textsize
 add t datasize
 pack out op t
 pack out op 1
-pack out op 0x4000
+set t siglen
+add t bindpad
+add t 0x3FFF
+and t 0xFFFFC000
+pack out op t
 pack out op 0
 pack out op textsize
 pack out op 0
@@ -2220,6 +2357,12 @@ if li != 0xFFFFFFFF vibetwice
 drop labS nl lbS
 drop labL nl lbL
 drop labP nl pc
+set hS lbS
+set hL lbL
+set hv nl
+add hv 1
+set htab 1
+do hput
 if meterBase = 0 skip_counter
 set eb meterBase
 do e_base
@@ -4459,7 +4602,7 @@ vibe w_paint
 if ntok != 2 wrongparts
 if winf = 0 needwindow
 set ti 1
-do gettape
+do getpixels
 set pbytes winw
 mul pbytes winh
 mul pbytes 4
@@ -4781,6 +4924,8 @@ set lp 0
 set xn 0
 set nf 0
 set nl 0
+set htab 1
+do labclear
 push xc xn 0x4C
 push xc xn 0x8D
 push xc xn 0x3D
@@ -4813,6 +4958,66 @@ push xc xn 0x98
 push xc xn 0x00
 push xc xn 0x00
 push xc xn 0x00
+if elf = 0 wx_noshare
+if shareEnd <= shareStart wx_noshare
+push xc xn 0x49
+push xc xn 0x8D
+push xc xn 0xBF
+pack xc xn shareStart
+push xc xn 0xBE
+set t shareEnd
+sub t shareStart
+pack xc xn t
+push xc xn 0xBA
+push xc xn 0x3
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0xBA
+push xc xn 0x31
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x49
+push xc xn 0xC7
+push xc xn 0xC0
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0x45
+push xc xn 0x31
+push xc xn 0xC9
+push xc xn 0xB8
+push xc xn 0x9
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+push xc xn 0x49
+push xc xn 0x8D
+push xc xn 0x8F
+pack xc xn shareStart
+push xc xn 0x48
+push xc xn 0x39
+push xc xn 0xC8
+push xc xn 0x74
+push xc xn 0xC
+push xc xn 0xBF
+push xc xn 0x47
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xB8
+push xc xn 0x3C
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+vibe wx_noshare
 vibe wx_next
 if p >= size wx_end
 do readline
@@ -4829,6 +5034,11 @@ do headword
 if hk = 0xFFFFFFFF unknownword
 do split
 if hk = 101 wx_next
+if hk = 102 wx_next
+if hk = 103 wx_next
+if hk >= 104 wx_coreword
+if hk = 54 wx_coreword
+if hk = 55 wx_coreword
 if nsq != 0 sqx_try
 vibe sqx_no
 if hk = 50 wx_math
@@ -4970,6 +5180,12 @@ if li != 0xFFFFFFFF vibetwice
 drop labS nl lbS
 drop labL nl lbL
 drop labP nl xn
+set hS lbS
+set hL lbL
+set hv nl
+add hv 1
+set htab 1
+do hput
 if meterBase = 0 wx_label_end
 mul t nl 4
 add t meterBase
@@ -6766,7 +6982,7 @@ vibe wx_paint
 if ntok != 2 wrongparts
 if winf = 0 needwindow
 set ti 1
-do gettape
+do getpixels
 set pbytes winw
 mul pbytes winh
 mul pbytes 4
@@ -10804,16 +11020,22 @@ done
 vibe lookname
 grab nmS tokS ti
 grab nmL tokL ti
-set si 0
+set hS nmS
+set hL nmL
+do nmhash
 vibe ln_loop
-if si >= ns ln_none
+grab si symH nh
+if si = 0 ln_none
+sub si 1
+if si >= ns ln_skip
 grab st symL si
 if st != nmL ln_skip
 grab sk symS si
 do same
 if sj = 1 ln_found
 vibe ln_skip
-add si 1
+add nh 1
+and nh 131071
 slide ln_loop
 vibe ln_none
 set si 0xFFFFFFFF
@@ -10869,16 +11091,22 @@ done
 vibe looklabelall
 set nmS lbS
 set nmL lbL
-set li 0
+set hS lbS
+set hL lbL
+do nmhash
 vibe lla_loop
-if li >= nlAll lla_none
+grab li labHA nh
+if li = 0 lla_none
+sub li 1
+if li >= nlAll lla_skip
 grab st labL li
 if st != nmL lla_skip
 grab sk labS li
 do same
 if sj = 1 lla_found
 vibe lla_skip
-add li 1
+add nh 1
+and nh 131071
 slide lla_loop
 vibe lla_none
 set li 0xFFFFFFFF
@@ -10887,20 +11115,81 @@ done
 vibe looklabel
 set nmS lbS
 set nmL lbL
-set li 0
+set hS lbS
+set hL lbL
+do nmhash
 vibe ll_loop
-if li >= nl ll_none
+grab li labH nh
+if li = 0 ll_none
+sub li 1
+if li >= nl ll_skip
 grab st labL li
 if st != nmL ll_skip
 grab sk labS li
 do same
 if sj = 1 ll_found
 vibe ll_skip
-add li 1
+add nh 1
+and nh 131071
 slide ll_loop
 vibe ll_none
 set li 0xFFFFFFFF
 vibe ll_found
+done
+vibe nmhash
+set nh 2166136261
+set hj 0
+vibe nh_loop
+if hj >= hL nh_end
+set hsc hS
+add hsc hj
+grab hsc src hsc
+xor nh hsc
+mul nh 16777619
+add hj 1
+slide nh_loop
+vibe nh_end
+and nh 131071
+done
+vibe hput
+do nmhash
+vibe hp_probe
+if htab = 0 hp_s
+if htab = 1 hp_l
+grab hz labHA nh
+slide hp_have
+vibe hp_s
+grab hz symH nh
+slide hp_have
+vibe hp_l
+grab hz labH nh
+vibe hp_have
+if hz = 0 hp_put
+add nh 1
+and nh 131071
+slide hp_probe
+vibe hp_put
+if htab = 0 hp_ps
+if htab = 1 hp_pl
+drop labHA nh hv
+done
+vibe hp_ps
+drop symH nh hv
+done
+vibe hp_pl
+drop labH nh hv
+done
+vibe labclear
+set hj 0
+vibe lc_loop
+if hj >= 131072 lc_end
+drop labH hj 0
+if htab != 2 lc_next
+drop labHA hj 0
+vibe lc_next
+add hj 1
+slide lc_loop
+vibe lc_end
 done
 vibe getslot
 do lookname
@@ -10926,6 +11215,18 @@ if bk > 2 notblock
 grab bat symA si
 grab bn symN si
 done
+vibe getpixels
+do lookname
+if si = 0xFFFFFFFF gp_tape
+grab tk symK si
+if tk != 1 gp_tape
+grab tat symA si
+grab tn symN si
+mul tn 4
+done
+vibe gp_tape
+do gettape
+done
 vibe gettape
 do lookname
 if si != 0xFFFFFFFF gt_have
@@ -10947,6 +11248,12 @@ drop unkN nunk lineno
 add nunk 1
 drop symS ns nmS
 drop symL ns nmL
+set hS nmS
+set hL nmL
+set hv ns
+add hv 1
+set htab 0
+do hput
 drop symK ns unkk
 drop symA ns 688
 drop symN ns 65536
@@ -11201,9 +11508,22 @@ done
 vibe e_adr
 set fk 2
 set fb 0
+if farText = 1 e_adrfar
 do e_fix
 set ins ar
 or ins 0x10000000
+push code pc ins
+done
+vibe e_adrfar
+set fk 5
+do e_fix
+set ins ar
+or ins 0x90000000
+push code pc ins
+set ins ar
+shl ins 5
+or ins ar
+or ins 0x91000000
 push code pc ins
 done
 vibe e_jump
@@ -11217,10 +11537,20 @@ vibe e_btrap
 set fk 4
 set fa 0
 set fb 0
+if farText = 1 e_btrapfar
 do e_fix
 set ins bc
 or ins 0x54000000
 push code pc ins
+done
+vibe e_btrapfar
+set ins bc
+xor ins 1
+or ins 0x54000040
+push code pc ins
+set fk 7
+do e_fix
+push code pc 0x14000000
 done
 vibe e_base
 set lastidx 0xFFFFFFFF
@@ -11870,6 +12200,14 @@ vibe toobig
 set ma 0
 ink msg ma memory map is larger than 1 GiB
 slide m_end
+vibe farjump
+do m_line
+ink msg ma this jump reaches more than 1 MB of code; split the program
+slide m_end
+vibe fartext
+do m_line
+ink msg ma this text is more than 1 MB of code away
+slide m_end
 vibe needwindow
 do m_line
 ink msg ma paint and feel need a window line in the program
@@ -11917,7 +12255,7 @@ ink msg ma bump needs amp somewhere in the program
 slide m_end
 vibe usage
 set ma 0
-ink msg ma usage: yap program.yap out [mac|linux|linux-arm64|windows] or --map | --find text | --uses name | --part name | --hot counters | --watch slot out | --diff a b | --pc offset [binary] | --debug out | --brief name | --writes name | --color | --spans | help
+ink msg ma usage: yap program.yap out [mac|linux|linux-arm64|windows] or --map | --find text | --uses name | --part name | --hot counters | --watch slot out | --diff a b | --pc offset [binary] | --debug out | --brief name | --writes name | --color | --spans | --rules words | help
 slide m_end
 vibe cantread
 set ma 0
@@ -11929,6 +12267,234 @@ set ma 0
 ink msg ma cannot write\s
 arg outpath 2 got
 copy msg ma outpath 0 got
+slide m_end
+vibe w_fence
+if ntok != 1 wrongparts
+push code pc 0xD5033BBF
+push code pc 0xD503203F
+slide e_next
+vibe w_parent
+if ntok != 2 wrongparts
+if lxarm = 1 nocores
+set ti 1
+do getslot
+set dst sa
+push code pc 0xD28004F0
+push code pc 0xD4001001
+set pr 0
+set po dst
+do e_str
+slide e_next
+vibe wx_coreword
+if elf = 0 nocores
+if hk = 104 wx_fence
+if hk = 105 wx_parent
+if hk = 54 wx_team
+slide wx_meet
+vibe wx_fence
+if ntok != 1 wrongparts
+push xc xn 0xF
+push xc xn 0xAE
+push xc xn 0xF0
+push xc xn 0xF3
+push xc xn 0x90
+slide wx_next
+vibe wx_parent
+if ntok != 2 wrongparts
+set ti 1
+do getslot
+set xo sa
+push xc xn 0xB8
+push xc xn 0x6E
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+set xr 0
+do xw_store
+slide wx_next
+vibe wx_team
+if ntok != 3 wrongparts
+set ti 2
+do getslot
+set xdst sa
+set ti 1
+do getarg
+set xr 0
+do xw_load
+push xc xn 0x41
+push xc xn 0x89
+push xc xn 0x87
+push xc xn 0xAC
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0xC7
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x1
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0x8B
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0x3B
+push xc xn 0x87
+push xc xn 0xAC
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x73
+push xc xn 0x28
+push xc xn 0xB8
+push xc xn 0x39
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+push xc xn 0x85
+push xc xn 0xC0
+push xc xn 0x74
+push xc xn 0x9
+push xc xn 0x41
+push xc xn 0xFF
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xEB
+push xc xn 0xDC
+push xc xn 0x41
+push xc xn 0x8B
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0xC7
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xEB
+push xc xn 0x2
+push xc xn 0x31
+push xc xn 0xC0
+set xo xdst
+set xr 0
+do xw_store
+slide wx_next
+vibe wx_meet
+if ntok != 1 wrongparts
+push xc xn 0x41
+push xc xn 0x83
+push xc xn 0xBF
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xFF
+push xc xn 0x75
+push xc xn 0x9
+push xc xn 0x31
+push xc xn 0xFF
+push xc xn 0xB8
+push xc xn 0x3C
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+push xc xn 0x41
+push xc xn 0x8B
+push xc xn 0x87
+push xc xn 0xAC
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xFF
+push xc xn 0xC8
+push xc xn 0x41
+push xc xn 0x89
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x41
+push xc xn 0x83
+push xc xn 0xBF
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x74
+push xc xn 0x1E
+push xc xn 0x48
+push xc xn 0xC7
+push xc xn 0xC7
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0xFF
+push xc xn 0x31
+push xc xn 0xF6
+push xc xn 0x31
+push xc xn 0xD2
+push xc xn 0x45
+push xc xn 0x31
+push xc xn 0xD2
+push xc xn 0xB8
+push xc xn 0x3D
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xF
+push xc xn 0x5
+push xc xn 0x41
+push xc xn 0xFF
+push xc xn 0x8F
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0xEB
+push xc xn 0xD8
+push xc xn 0x41
+push xc xn 0xC7
+push xc xn 0x87
+push xc xn 0xA8
+push xc xn 0x2
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+push xc xn 0x0
+slide wx_next
+vibe nocores
+do m_line
+ink msg ma cores, bond, fence and parent need macOS on Apple Silicon for now
 slide m_end
 vibe unknownword
 do m_line
@@ -12112,8 +12678,2137 @@ vibe longtext
 do m_line
 ink msg ma text longer than 65535 bytes
 slide m_end
+-- rules: table, shared, ticks and rule lines, written out as parts and a driver before the sugar pass
+tape ruo 16777216
+tape rukw 128
+tape rusw 256
+row rfS 4096
+row rfL 4096
+row rfP 4096
+row rfQ 4096
+row rfB 4096
+row rfE 4096
+row rsI 16
+row rsE 16
+row rfaS 8
+row rfaE 8
+row rpmS 8
+row rpmL 8
+row rtS 4096
+row rtL 4096
+row rtNS 4096
+row rtNL 4096
+row rtC 4096
+row rtK 4096
+row rcS 65536
+row rcL 65536
+row rvGS 16384
+row rvGL 16384
+row rvS 16384
+row rvL 16384
+row rrS 65536
+row rrL 65536
+row rrE 65536
+row rhS 66
+row rhL 66
+row rrH 65536
+row rrHS 65536
+row rrHE 65536
+row rrLn 65536
+row rrR 65536
+row itS 131072
+row itE 131072
+row itLn 131072
+row inS 4096
+row inE 4096
+row inHS 4096
+row inNS 4096
+row inNL 4096
+row inLn 4096
+row rqwS 16
+row rqwL 16
+tape ruqx 4096
+tape ruqt 65536
+row rwS 64
+row rwL 64
+row ruFS 256
+vibe rules
+ruat = 0
+ink rukw ruat table shared rule ticks writes start tick end id now instead formula cores
+rusn = 0
+ink rusw rusn print paint feel roll seed window nap dip spill dump slurp yap bump amp team meet do ink num copy peep raw arg push pack fence parent
+rtn = 0
+rcn = 0
+rvn = 0
+rrn = 0
+rin = 0
+rfn = 0
+ruitn = 0
+ruitopen = 0
+ruCores = 1
+ruJn = 0
+ruTkS = 0
+ruTkL = 0
+p = 0
+lineno = 0
+while p < size {
+  rup0 = p
+  do readline
+  rukind = 0
+  if ls < le && ls == rup0 {
+    if ruitopen == 1 {
+      itE[ruitn - 1] = rup0
+      ruitopen = 0
+    }
+    ruq = ls
+    do ru_next
+    do ru_kind
+  }
+  if rukind == 1 || rukind == 2 || rukind == 3 || rukind == 5 || rukind == 6 {
+    if ruitn < 131072 {
+      itS[ruitn] = rup0
+      itLn[ruitn] = lineno
+      ruitn++
+      ruitopen = 1
+    }
+  }
+  if rukind == 5 {
+    do ru_scaninstead
+  }
+  if rukind == 6 {
+    do ru_scanformula
+  }
+  if rukind == 8 {
+    do ru_next
+    ruCores = 0
+    rubq = 0
+    while rubq < ruaL {
+      ruCores = ruCores * 10 + src[ruaS + rubq] - 48
+      rubq++
+    }
+    if ruCores < 1 || ruCores > 255 {
+      slide ru_badcores
+    }
+  }
+  if rukind == 1 {
+    do ru_scanrule
+  }
+  if rukind == 2 {
+    do ru_scantable
+  }
+  if rukind == 3 {
+    do ru_scanshared
+  }
+  if rukind == 4 {
+    do ru_next
+    ruTkS = ruaS
+    ruTkL = ruaL
+  }
+}
+if ruitopen == 1 {
+  itE[ruitn - 1] = size
+}
+if rulesQuery == 1 {
+  do ru_query
+}
+ruk = 0
+while ruk < rin {
+  do ru_resolve
+  ruk++
+}
+if rrn == 0 {
+  slide ru_off
+}
+ruso = 0
+ruopen = 0
+rucond = 0
+rut = 0xFFFFFFFF
+rwn = 0
+rufirst = 1
+ruik = 0
+rulk = 0
+rurk = 0
+ruskip = 0
+ruj = 1
+while ruj < fileCount {
+  ruFS[ruj] = fileStart[ruj]
+  ruj++
+}
+p = 0
+lineno = 0
+while p < size {
+  rup0 = p
+  do readline
+  rueol = p - 1
+  ruln = 0
+  if rufirst == 1 {
+    do ru_driver
+    rufirst = 0
+  }
+  rukind = 0
+  rutop = 0
+  if ls < le && ls == rup0 {
+    rutop = 1
+    ruq = ls
+    do ru_next
+    do ru_kind
+  }
+  if rutop == 1 && ruopen == 1 {
+    do ru_close
+  }
+  if rutop == 1 {
+    ruskip = 0
+  }
+  if rukind == 1 {
+    if rrR[rurk] != 0 {
+      ruskip = 1
+      rukind = 7
+    }
+    rurk++
+  }
+  if rukind == 1 || rukind == 5 {
+    do ru_head
+  } else if rukind == 7 {
+    rukind = 7
+  } else if ruskip == 1 {
+    ruskip = 1
+  } else if rukind == 2 {
+    do ru_emtable
+  } else if rukind == 3 {
+    do ru_emshared
+  } else if rukind == 4 {
+    rukind = 4
+  } else if rukind == 6 {
+    rukind = 6
+  } else if rukind == 8 {
+    rukind = 8
+  } else if ruopen == 1 && ls < le {
+    do ru_seg
+    rbS = ls
+    rbE = le
+    rubl = 1
+    do ru_body
+  } else {
+    do ru_raw
+  }
+  if rueol < size {
+    push ruo ruso 10
+  }
+}
+if ruopen == 1 {
+  ruln = 0
+  if rueol >= size {
+    ruln = 1
+  }
+  do ru_close
+}
+if ruCores > 1 {
+  ruln = 1
+  do ru_cparts
+}
+if ruso >= 16777216 {
+  slide ru_toobig
+}
+ruat = 0
+copy src ruat ruo 0 ruso
+size = ruso
+ruj = 1
+while ruj < fileCount {
+  fileStart[ruj] = ruFS[ruj]
+  ruj++
+}
+vibe ru_off
+done
+vibe ru_next
+while ruq < le {
+  if src[ruq] != 32 {
+    break
+  }
+  ruq++
+}
+ruaS = ruq
+while ruq < le {
+  if src[ruq] == 32 {
+    break
+  }
+  ruq++
+}
+ruaL = ruq - ruaS
+done
+vibe ru_eq
+ruz = 0
+if ruaL == rukL {
+  ruz = 1
+  rui1 = 0
+  while rui1 < ruaL {
+    if src[ruaS + rui1] != rukw[rukS + rui1] {
+      ruz = 0
+      break
+    }
+    rui1++
+  }
+}
+done
+vibe ru_cmp
+ruz = 0
+if rpL == rqL {
+  ruz = 1
+  rui2 = 0
+  while rui2 < rpL {
+    if src[rpS + rui2] != src[rqS + rui2] {
+      ruz = 0
+      break
+    }
+    rui2++
+  }
+}
+done
+vibe ru_kind
+rukind = 0
+rukS = 13
+rukL = 4
+do ru_eq
+if ruz == 1 {
+  rukind = 1
+}
+rukS = 0
+rukL = 5
+do ru_eq
+if ruz == 1 {
+  rukind = 2
+}
+rukS = 6
+rukL = 6
+do ru_eq
+if ruz == 1 {
+  rukind = 3
+}
+rukS = 18
+rukL = 5
+do ru_eq
+if ruz == 1 {
+  rukind = 4
+}
+rukS = 53
+rukL = 7
+do ru_eq
+if ruz == 1 {
+  rukind = 5
+}
+rukS = 61
+rukL = 7
+do ru_eq
+if ruz == 1 {
+  rukind = 6
+}
+rukS = 69
+rukL = 5
+do ru_eq
+if ruz == 1 {
+  rukind = 8
+}
+done
+vibe ru_scanrule
+if rrn >= 65536 {
+  slide ru_toomany
+}
+do ru_next
+if ruaL == 0 {
+  slide ru_noname
+}
+rrS[rrn] = ruaS
+rrL[rrn] = ruaL
+rrH[rrn] = ls
+rrHS[rrn] = ruq
+rrHE[rrn] = le
+rrLn[rrn] = lineno
+rrR[rrn] = 0
+do ru_next
+if ruaL > 0 {
+  if src[ruaS + ruaL - 1] == ':' {
+    ruaL--
+  }
+}
+ruev = 9
+rukS = 31
+rukL = 5
+do ru_eq
+if ruz == 1 {
+  ruev = 0
+}
+rukS = 37
+rukL = 4
+do ru_eq
+if ruz == 1 {
+  ruev = 1
+}
+rukS = 42
+rukL = 3
+do ru_eq
+if ruz == 1 {
+  ruev = 2
+}
+if ruev == 9 {
+  slide ru_noevent
+}
+rrE[rrn] = ruev
+rrn++
+done
+vibe ru_scantable
+if rtn >= 4096 {
+  slide ru_toomany
+}
+do ru_next
+if ruaL == 0 {
+  slide ru_badtable
+}
+rtS[rtn] = ruaS
+rtL[rtn] = ruaL
+do ru_next
+if ruaL == 0 {
+  slide ru_badtable
+}
+rtNS[rtn] = ruaS
+rtNL[rtn] = ruaL
+rtC[rtn] = rcn
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  if rcn >= 65536 {
+    slide ru_toomany
+  }
+  rcS[rcn] = ruaS
+  rcL[rcn] = ruaL
+  rcn++
+}
+rtK[rtn] = rcn - rtC[rtn]
+if rtK[rtn] == 0 {
+  slide ru_badtable
+}
+rtn++
+done
+vibe ru_scanshared
+do ru_next
+if ruaL == 0 {
+  slide ru_badshared
+}
+rugS = ruaS
+rugL = ruaL
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  if rvn >= 16384 {
+    slide ru_toomany
+  }
+  rvGS[rvn] = rugS
+  rvGL[rvn] = rugL
+  rvS[rvn] = ruaS
+  rvL[rvn] = ruaL
+  rvn++
+}
+done
+vibe ru_seg
+if ruln == 1 {
+  push ruo ruso 30
+}
+ruln = 1
+done
+vibe ru_raw
+if ruln == 1 {
+  push ruo ruso 30
+}
+ruj = 1
+while ruj < fileCount {
+  ruf = fileStart[ruj]
+  if ruf >= rup0 && ruf < rueol {
+    ruFS[ruj] = ruso + ruf - rup0
+  }
+  ruj++
+}
+rulen = rueol - rup0
+copy ruo ruso src rup0 rulen
+done
+vibe ru_driver
+if ruCores > 1 {
+  do ru_cdriver
+  done
+}
+do ru_seg
+ink ruo ruso stash id
+do ru_seg
+ink ruo ruso stash now
+ruev = 0
+do ru_calls
+do ru_seg
+ink ruo ruso now = 0
+do ru_seg
+ink ruo ruso while now <\s
+if ruTkL == 0 {
+  ink ruo ruso 1
+} else {
+  copy ruo ruso src ruTkS ruTkL
+}
+ink ruo ruso \s{
+ruev = 1
+do ru_calls
+do ru_seg
+ink ruo ruso now++
+do ru_seg
+ink ruo ruso }
+ruev = 2
+do ru_calls
+do ru_seg
+ink ruo ruso dip 0
+done
+vibe ru_cdriver
+do ru_seg
+ink ruo ruso bond
+do ru_seg
+ink ruo ruso row _sync 4
+do ru_seg
+ink ruo ruso row _done 256
+do ru_seg
+ink ruo ruso row _now 1
+do ru_seg
+ink ruo ruso stash id
+do ru_seg
+ink ruo ruso stash _w
+do ru_seg
+ink ruo ruso stash _wid
+do ru_seg
+ink ruo ruso team\s
+num ruo ruso ruCores
+ink ruo ruso \s_w
+do ru_seg
+ink ruo ruso if _w = 0 _wmain
+do ru_seg
+ink ruo ruso do _worker
+do ru_seg
+ink ruo ruso vibe _wmain
+ruev = 0
+do ru_calls
+do ru_seg
+ink ruo ruso _now[0] = 0
+do ru_seg
+ink ruo ruso while _now[0] <\s
+if ruTkL == 0 {
+  ink ruo ruso 1
+} else {
+  copy ruo ruso src ruTkS ruTkL
+}
+ink ruo ruso \s{
+ruev = 1
+do ru_calls
+do ru_seg
+ink ruo ruso _now[0] += 1
+do ru_seg
+ink ruo ruso }
+ruev = 2
+do ru_calls
+do ru_seg
+ink ruo ruso _sync[1] = 0xFFFFFFFF
+do ru_seg
+ink ruo ruso fence
+do ru_seg
+ink ruo ruso _sync[0] += 1
+do ru_seg
+ink ruo ruso meet
+do ru_seg
+ink ruo ruso dip 0
+done
+vibe ru_cparts
+do ru_seg
+ink ruo ruso vibe _wait
+do ru_seg
+ink ruo ruso fence
+do ru_seg
+ink ruo ruso grab _wg _sync 0
+do ru_seg
+ink ruo ruso set _wk 1
+do ru_seg
+ink ruo ruso vibe _wscan
+do ru_seg
+ink ruo ruso if _wk >=\s
+num ruo ruso ruCores
+ink ruo ruso \s_wall
+do ru_seg
+ink ruo ruso grab _wd _done _wk
+do ru_seg
+ink ruo ruso if _wd != _wg _wait
+do ru_seg
+ink ruo ruso add _wk 1
+do ru_seg
+ink ruo ruso slide _wscan
+do ru_seg
+ink ruo ruso vibe _wall
+do ru_seg
+ink ruo ruso fence
+do ru_seg
+ink ruo ruso done
+do ru_seg
+ink ruo ruso vibe _worker
+do ru_seg
+ink ruo ruso set _wid _w
+do ru_seg
+ink ruo ruso set _wseen 0
+do ru_seg
+ink ruo ruso set _wspin 0
+do ru_seg
+ink ruo ruso vibe _wloop
+do ru_seg
+ink ruo ruso fence
+do ru_seg
+ink ruo ruso grab _wg _sync 0
+do ru_seg
+ink ruo ruso if _wg = _wseen _widle
+do ru_seg
+ink ruo ruso set _wseen _wg
+do ru_seg
+ink ruo ruso grab _wj _sync 1
+do ru_seg
+ink ruo ruso if _wj = 0xFFFFFFFF _wquit
+rubq = 0
+while rubq < ruJn {
+  do ru_seg
+  ink ruo ruso if _wj =\s
+  num ruo ruso rubq
+  ink ruo ruso \s_wd
+  num ruo ruso rubq
+  rubq++
+}
+do ru_seg
+ink ruo ruso slide _wdone
+rubq = 0
+while rubq < ruJn {
+  do ru_seg
+  ink ruo ruso vibe _wd
+  num ruo ruso rubq
+  do ru_seg
+  ink ruo ruso do _p
+  num ruo ruso rubq
+  do ru_seg
+  ink ruo ruso slide _wdone
+  rubq++
+}
+do ru_seg
+ink ruo ruso vibe _wdone
+do ru_seg
+ink ruo ruso fence
+do ru_seg
+ink ruo ruso drop _done _wid _wg
+do ru_seg
+ink ruo ruso set _wspin 0
+do ru_seg
+ink ruo ruso slide _wloop
+do ru_seg
+ink ruo ruso vibe _widle
+do ru_seg
+ink ruo ruso add _wspin 1
+do ru_seg
+ink ruo ruso if _wspin < 200000 _wloop
+do ru_seg
+ink ruo ruso set _wspin 0
+do ru_seg
+ink ruo ruso parent _wpp
+do ru_seg
+ink ruo ruso if _wpp = 1 _wquit
+do ru_seg
+ink ruo ruso nap 1
+do ru_seg
+ink ruo ruso slide _wloop
+do ru_seg
+ink ruo ruso vibe _wquit
+do ru_seg
+ink ruo ruso dip 0
+do ru_seg
+ink ruo ruso unbond
+done
+vibe ru_calls
+ruk = 0
+while ruk < rrn {
+  if rrE[ruk] == ruev {
+    do ru_seg
+    if rrR[ruk] != 0 {
+      ink ruo ruso do _rule
+      rux = rrR[ruk] - 1
+      num ruo ruso rux
+    } else {
+      ink ruo ruso do\s
+      rux = rrS[ruk]
+      ruy = rrL[ruk]
+      copy ruo ruso src rux ruy
+    }
+  }
+  ruk++
+}
+done
+vibe ru_emtable
+ruq = ls
+do ru_next
+do ru_next
+rutS = ruaS
+rutL = ruaL
+do ru_next
+runS = ruaS
+runL = ruaL
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  do ru_seg
+  ink ruo ruso row\s
+  copy ruo ruso src rutS rutL
+  push ruo ruso 95
+  copy ruo ruso src ruaS ruaL
+  push ruo ruso 32
+  copy ruo ruso src runS runL
+}
+done
+vibe ru_emshared
+ruq = ls
+do ru_next
+do ru_next
+rugS = ruaS
+rugL = ruaL
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  do ru_seg
+  if ruCores > 1 {
+    ink ruo ruso row\s
+  } else {
+    ink ruo ruso stash\s
+  }
+  copy ruo ruso src rugS rugL
+  push ruo ruso 95
+  copy ruo ruso src ruaS ruaL
+  if ruCores > 1 {
+    ink ruo ruso \s1
+  }
+}
+done
+vibe ru_head
+rhn = 0
+ruq = ls
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  if rhn >= 64 {
+    slide ru_longhead
+  }
+  rhS[rhn] = ruaS
+  rhL[rhn] = ruaL
+  rhn++
+}
+ruinst = 0
+if rukind == 5 {
+  ruinst = 1
+  ruaS = rhS[1]
+  ruaL = rhL[1]
+  do ru_strip
+  do ru_event
+  if ruev != 9 {
+    ruk = rhn
+    while ruk > 1 {
+      rhS[ruk] = rhS[ruk - 1]
+      rhL[ruk] = rhL[ruk - 1]
+      ruk--
+    }
+    rhn++
+  }
+}
+do ru_seg
+if ruinst == 1 {
+  ink ruo ruso vibe _rule
+  num ruo ruso ruik
+  ruik++
+} else {
+  ruNS = rhS[1]
+  ruNL = rhL[1]
+  ink ruo ruso vibe\s
+  copy ruo ruso src ruNS ruNL
+}
+ruw = rhn
+ruk = 2
+while ruk < rhn {
+  ruaS = rhS[ruk]
+  ruaL = rhL[ruk]
+  rukS = 24
+  rukL = 6
+  do ru_eq
+  if ruz == 1 {
+    ruw = ruk
+    break
+  }
+  ruk++
+}
+rut = 0xFFFFFFFF
+rucA = 0
+rux = rhS[2] + rhL[2] - 1
+if src[rux] == ':' {
+  rucA = 3
+} else if ruw > 3 {
+  ruaS = rhS[3]
+  ruaL = rhL[3]
+  rux = ruaS + ruaL - 1
+  if src[rux] == ':' {
+    ruaL--
+    rucA = 4
+  } else if ruw > 4 {
+    slide ru_nocolon
+  }
+  do ru_findtable
+}
+if rucA != 0 && rucA >= ruw {
+  slide ru_nocond
+}
+rwn = 0
+ruk = ruw + 1
+while ruk < rhn {
+  rwS[rwn] = rhS[ruk]
+  rwL[rwn] = rhL[ruk]
+  do ru_checkwrite
+  rwn++
+  ruk++
+}
+rupar = 0
+if rut != 0xFFFFFFFF && ruCores > 1 {
+  rupar = 1
+  ruk = 0
+  while ruk < rwn {
+    rux = 0
+    while rux < rwL[ruk] {
+      if src[rwS[ruk] + rux] == 46 {
+        rupar = 0
+      }
+      rux++
+    }
+    ruk++
+  }
+  if rupar == 1 {
+    do ru_bodyscan
+  }
+}
+if rupar == 1 {
+  rujob = ruJn
+  ruJn++
+  do ru_seg
+  ink ruo ruso _sync[1] =\s
+  num ruo ruso rujob
+  do ru_seg
+  ink ruo ruso fence
+  do ru_seg
+  ink ruo ruso _sync[0] += 1
+  do ru_seg
+  ink ruo ruso do _p
+  num ruo ruso rujob
+  do ru_seg
+  ink ruo ruso do _wait
+  do ru_seg
+  ink ruo ruso done
+  do ru_seg
+  ink ruo ruso vibe _p
+  num ruo ruso rujob
+  do ru_seg
+  ink ruo ruso _wlo =\s
+  rux = rtNS[rut]
+  ruy = rtNL[rut]
+  copy ruo ruso src rux ruy
+  ink ruo ruso \s* _wid /\s
+  num ruo ruso ruCores
+  do ru_seg
+  ink ruo ruso _whi =\s
+  copy ruo ruso src rux ruy
+  ink ruo ruso \s* (_wid + 1) /\s
+  num ruo ruso ruCores
+  do ru_seg
+  ink ruo ruso id = _wlo
+  do ru_seg
+  ink ruo ruso if _wlo >= _whi _pe
+  num ruo ruso rujob
+}
+if rut != 0xFFFFFFFF {
+  if rupar == 0 {
+    do ru_seg
+    ink ruo ruso id = 0
+  }
+  do ru_seg
+  ink ruo ruso vibe _rl
+  num ruo ruso rulk
+  do ru_extent
+  ruk = rtC[rut]
+  ruk2 = ruk + rtK[rut]
+  while ruk < ruk2 {
+    do ru_colused
+    if ruused == 1 {
+      do ru_seg
+      rux = rcS[ruk]
+      ruy = rcL[ruk]
+      copy ruo ruso src rux ruy
+      ink ruo ruso \s=\s
+      do ru_colname
+      ink ruo ruso [id]
+    }
+    ruk++
+  }
+}
+rucond = 0
+if rucA != 0 {
+  rucond = 1
+  do ru_seg
+  ink ruo ruso if\s
+  rbS = rhS[rucA]
+  rux = ruw - 1
+  rbE = rhS[rux] + rhL[rux]
+  rubl = 0
+  do ru_body
+  ink ruo ruso \s{
+}
+ruopen = 1
+done
+vibe ru_colname
+rux = rtS[rut]
+ruy = rtL[rut]
+copy ruo ruso src rux ruy
+push ruo ruso 95
+rux = rcS[ruk]
+ruy = rcL[ruk]
+copy ruo ruso src rux ruy
+done
+vibe ru_findtable
+rut = 0xFFFFFFFF
+rusk = 0
+while rusk < rtn {
+  rpS = ruaS
+  rpL = ruaL
+  rqS = rtS[rusk]
+  rqL = rtL[rusk]
+  do ru_cmp
+  if ruz == 1 {
+    rut = rusk
+    break
+  }
+  rusk++
+}
+if rut == 0xFFFFFFFF {
+  slide ru_notable
+}
+done
+vibe ru_dot
+rudot = 0xFFFFFFFF
+rux2 = 0
+while rux2 < ruaL {
+  if src[ruaS + rux2] == 46 {
+    rudot = rux2
+    break
+  }
+  rux2++
+}
+done
+vibe ru_findshared
+rufound = 0
+rusk = 0
+while rusk < rvn {
+  rpS = ruaS
+  rpL = rudot
+  rqS = rvGS[rusk]
+  rqL = rvGL[rusk]
+  do ru_cmp
+  if ruz == 1 {
+    rpS = ruaS + rudot + 1
+    rpL = ruaL - rudot - 1
+    rqS = rvS[rusk]
+    rqL = rvL[rusk]
+    do ru_cmp
+    if ruz == 1 {
+      rufound = 1
+      break
+    }
+  }
+  rusk++
+}
+if rufound == 0 {
+  rusk = 0
+  while rusk < rtn {
+    rpS = ruaS
+    rpL = rudot
+    rqS = rtS[rusk]
+    rqL = rtL[rusk]
+    do ru_cmp
+    if ruz == 1 {
+      rudk1 = rtC[rusk]
+      rudk2 = rudk1 + rtK[rusk]
+      while rudk1 < rudk2 {
+        rpS = ruaS + rudot + 1
+        rpL = ruaL - rudot - 1
+        rqS = rcS[rudk1]
+        rqL = rcL[rudk1]
+        do ru_cmp
+        if ruz == 1 {
+          rufound = 2
+          break
+        }
+        rudk1++
+      }
+      break
+    }
+    rusk++
+  }
+}
+if rufound == 0 {
+  slide ru_noshared
+}
+done
+vibe ru_findcol
+rucol = 0xFFFFFFFF
+if rut != 0xFFFFFFFF {
+  rusk = rtC[rut]
+  rusk2 = rusk + rtK[rut]
+  while rusk < rusk2 {
+    rpS = ruaS
+    rpL = ruaL
+    rqS = rcS[rusk]
+    rqL = rcL[rusk]
+    do ru_cmp
+    if ruz == 1 {
+      rucol = rusk
+      break
+    }
+    rusk++
+  }
+}
+done
+vibe ru_checkwrite
+ruaS = rwS[rwn]
+ruaL = rwL[rwn]
+do ru_dot
+if rudot != 0xFFFFFFFF {
+  do ru_findshared
+} else {
+  do ru_findcol
+  if rucol == 0xFFFFFFFF {
+    slide ru_badwrite
+  }
+}
+done
+vibe ru_close
+if rut != 0xFFFFFFFF {
+  ruk3 = 0
+  while ruk3 < rwn {
+    ruaS = rwS[ruk3]
+    ruaL = rwL[ruk3]
+    do ru_findcol
+    if rucol != 0xFFFFFFFF {
+      do ru_seg
+      ruk = rucol
+      do ru_colname
+      ink ruo ruso [id] =\s
+      copy ruo ruso src ruaS ruaL
+    }
+    ruk3++
+  }
+}
+if rucond == 1 {
+  do ru_seg
+  ink ruo ruso }
+}
+if rut != 0xFFFFFFFF {
+  do ru_seg
+  ink ruo ruso id++
+  do ru_seg
+  if rupar == 1 {
+    ink ruo ruso if id < _whi _rl
+    num ruo ruso rulk
+    do ru_seg
+    ink ruo ruso vibe _pe
+    num ruo ruso rujob
+  } else {
+    ink ruo ruso if id <\s
+    rux = rtNS[rut]
+    ruy = rtNL[rut]
+    copy ruo ruso src rux ruy
+    ink ruo ruso \s_rl
+    num ruo ruso rulk
+  }
+  rulk++
+}
+do ru_seg
+ink ruo ruso done
+ruopen = 0
+done
+vibe ru_isname
+runm = 0
+rudig = 0
+if ruc >= 'a' && ruc <= 'z' {
+  runm = 1
+}
+if ruc >= 'A' && ruc <= 'Z' {
+  runm = 1
+}
+if ruc >= '0' && ruc <= '9' {
+  runm = 1
+  rudig = 1
+}
+if ruc == 95 || ruc == 46 {
+  runm = 1
+}
+done
+vibe ru_body
+if rubl == 1 {
+  do headword
+  ruw2 = 0
+  if hk >= 7 && hk <= 20 {
+    ruw2 = 1
+  }
+  if hk == 32 || hk == 56 {
+    ruw2 = 1
+  }
+  if hk >= 50 && hk <= 53 {
+    ruw2 = 1
+  }
+  if ruw2 == 1 {
+    ruq = ls
+    do ru_next
+    do ru_next
+    do ru_target
+  }
+}
+rui = rbS
+rupn = 0
+rfd = 0
+rzb = size + 1
+loop {
+  if rui >= rbE {
+    if rfd == 0 {
+      break
+    }
+    rfd--
+    rui = rsI[rfd]
+    rbE = rsE[rfd]
+    rupn = 1
+    continue
+  }
+  ruc = src[rui]
+  if ruc == 34 {
+    push ruo ruso ruc
+    rui++
+    while rui < rbE {
+      ruc = src[rui]
+      push ruo ruso ruc
+      rui++
+      if ruc == 34 {
+        break
+      }
+    }
+    rupn = 0
+    continue
+  }
+  if ruc == 39 {
+    push ruo ruso ruc
+    rui++
+    if rui < rbE {
+      ruc = src[rui]
+      push ruo ruso ruc
+      rui++
+    }
+    if rui < rbE {
+      if src[rui] == 39 {
+        push ruo ruso 39
+        rui++
+      }
+    }
+    rupn = 0
+    continue
+  }
+  do ru_isname
+  if runm == 1 && rupn == 0 && rudig == 0 && ruc != 46 {
+    ruiS = rui
+    while rui < rbE {
+      ruc = src[rui]
+      do ru_isname
+      if runm == 0 {
+        break
+      }
+      rui++
+    }
+    ruiL = rui - ruiS
+    rff = 0xFFFFFFFF
+    if rui < rbE && rfn > 0 {
+      if src[rui] == 40 {
+        do ru_findformula
+      }
+    }
+    if rff != 0xFFFFFFFF {
+      do ru_expand
+      rupn = 0
+      continue
+    }
+    do ru_ident
+    rupn = 1
+    continue
+  }
+  push ruo ruso ruc
+  rupn = runm
+  rui++
+}
+done
+vibe ru_scanformula
+if rfn >= 4096 {
+  slide ru_toomany
+}
+do ru_next
+if ruaL == 0 {
+  slide ru_badformula
+}
+rfS[rfn] = ruaS
+rfL[rfn] = ruaL
+rfP[rfn] = ruq
+loop {
+  do ru_next
+  if ruaL == 0 {
+    slide ru_badformula
+  }
+  if ruaL == 1 && src[ruaS] == 61 {
+    break
+  }
+}
+rfQ[rfn] = ruaS
+rfB[rfn] = ruq
+rfE[rfn] = le
+rfn++
+done
+vibe ru_findformula
+rpk = 0
+while rpk < rfn {
+  rpS = ruiS
+  rpL = ruiL
+  rqS = rfS[rpk]
+  rqL = rfL[rpk]
+  do ru_cmp
+  if ruz == 1 {
+    rff = rpk
+    break
+  }
+  rpk++
+}
+done
+vibe ru_expand
+rfan = 0
+rux = rui + 1
+rfaS[0] = rux
+rdep = 0
+loop {
+  if rux >= rbE {
+    slide ru_badcall
+  }
+  ruc = src[rux]
+  if ruc == 40 {
+    rdep++
+  }
+  if ruc == 41 {
+    if rdep == 0 {
+      break
+    }
+    rdep--
+  }
+  if ruc == 44 && rdep == 0 {
+    rfaE[rfan] = rux
+    rfan++
+    if rfan >= 8 {
+      slide ru_badcall
+    }
+    rfaS[rfan] = rux + 1
+  }
+  rux++
+}
+rfaE[rfan] = rux
+rfan++
+rcl = rux + 1
+rle = le
+le = rfQ[rff]
+ruq = rfP[rff]
+rpn = 0
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  if rpn >= 8 {
+    slide ru_badcall
+  }
+  rpmS[rpn] = ruaS
+  rpmL[rpn] = ruaL
+  rpn++
+}
+le = rle
+if rpn != rfan {
+  slide ru_badargs
+}
+if rfd >= 16 {
+  slide ru_deepformula
+}
+rsI[rfd] = rcl
+rsE[rfd] = rbE
+rfd++
+rqe2 = rfE[rff]
+if rzb + rqe2 - rfB[rff] + rbE - rbS + 64 >= 16777216 {
+  slide ru_toobig
+}
+rzs = rzb
+src[rzb] = 40
+rzb++
+rqq = rfB[rff]
+while rqq < rqe2 {
+  ruc = src[rqq]
+  rfx = 0
+  if ruc >= 'a' && ruc <= 'z' {
+    rfx = 1
+  }
+  if ruc >= 'A' && ruc <= 'Z' {
+    rfx = 1
+  }
+  if rfx == 1 && rqq > rfB[rff] {
+    ruc = src[rqq - 1]
+    do ru_isname
+    if runm == 1 {
+      rfx = 0
+    }
+    ruc = src[rqq]
+  }
+  if rfx == 1 {
+    ruiS = rqq
+    while rqq < rqe2 {
+      ruc = src[rqq]
+      do ru_isname
+      if runm == 0 {
+        break
+      }
+      rqq++
+    }
+    ruiL = rqq - ruiS
+    rpk = 0
+    rfx = 0xFFFFFFFF
+    while rpk < rpn {
+      rpS = ruiS
+      rpL = ruiL
+      rqS = rpmS[rpk]
+      rqL = rpmL[rpk]
+      do ru_cmp
+      if ruz == 1 {
+        rfx = rpk
+        break
+      }
+      rpk++
+    }
+    if rfx == 0xFFFFFFFF {
+      copy src rzb src ruiS ruiL
+    } else {
+      src[rzb] = 40
+      rzb++
+      rux = rfaS[rfx]
+      ruy = rfaE[rfx] - rux
+      copy src rzb src rux ruy
+      src[rzb] = 41
+      rzb++
+    }
+    continue
+  }
+  src[rzb] = ruc
+  rzb++
+  rqq++
+}
+src[rzb] = 41
+rzb++
+rui = rzs
+rbE = rzb
+done
+vibe ru_badformula
+do m_line
+ink msg ma a formula line is: formula name value value = expression
+slide m_end
+vibe ru_badcall
+do m_line
+ink msg ma a formula call closes its ( on the same line and passes at most 8 values
+slide m_end
+vibe ru_badargs
+do m_line
+copy msg ma src ruiS ruiL
+ink msg ma \stakes\s
+num msg ma rpn
+ink msg ma \svalues, given\s
+num msg ma rfan
+slide m_end
+vibe ru_deepformula
+do m_line
+ink msg ma formulas call each other more than 16 deep
+slide m_end
+vibe ru_ident
+rudot = 0xFFFFFFFF
+rux = 0
+while rux < ruiL {
+  ruc = src[ruiS + rux]
+  if ruc == 95 {
+    slide ru_under
+  }
+  if ruc == 46 && rudot == 0xFFFFFFFF {
+    rudot = rux
+  }
+  rux++
+}
+if rudot == 0xFFFFFFFF {
+  ruz = 0
+  if ruCores > 1 {
+    ruaS = ruiS
+    ruaL = ruiL
+    rukS = 49
+    rukL = 3
+    do ru_eq
+  }
+  if ruz == 1 {
+    ink ruo ruso _now[0]
+  } else {
+    copy ruo ruso src ruiS ruiL
+  }
+} else {
+  ruaS = ruiS
+  ruaL = ruiL
+  do ru_findshared
+  copy ruo ruso src ruiS rudot
+  push ruo ruso 95
+  rux = ruiS + rudot + 1
+  ruy = ruiL - rudot - 1
+  copy ruo ruso src rux ruy
+  if ruCores > 1 && rufound == 1 {
+    ink ruo ruso [0]
+  }
+}
+do ru_isassign
+if ruas == 1 {
+  ruaS = ruiS
+  ruaL = ruiL
+  do ru_target
+}
+done
+vibe ru_isassign
+ruas = 0
+rux = rui
+while rux < rbE {
+  if src[rux] != 32 {
+    break
+  }
+  rux++
+}
+if rux < rbE && src[rux] == 91 {
+  rudep = 0
+  while rux < rbE {
+    if src[rux] == 91 {
+      rudep++
+    }
+    if src[rux] == 93 {
+      rudep--
+      if rudep == 0 {
+        rux++
+        break
+      }
+    }
+    rux++
+  }
+  while rux < rbE {
+    if src[rux] != 32 {
+      break
+    }
+    rux++
+  }
+}
+ruc1 = 0
+ruc2 = 0
+ruc3 = 0
+if rux < rbE {
+  ruc1 = src[rux]
+}
+if rux + 1 < rbE {
+  ruc2 = src[rux + 1]
+}
+if rux + 2 < rbE {
+  ruc3 = src[rux + 2]
+}
+if ruc1 == '=' && ruc2 != '=' {
+  ruas = 1
+}
+if ruc2 == '=' {
+  if ruc1 == '+' || ruc1 == '-' || ruc1 == '*' || ruc1 == '/' {
+    ruas = 1
+  }
+  if ruc1 == '%' || ruc1 == '&' || ruc1 == '|' || ruc1 == '^' {
+    ruas = 1
+  }
+}
+if ruc1 == '<' && ruc2 == '<' && ruc3 == '=' {
+  ruas = 1
+}
+if ruc1 == '>' && ruc2 == '>' && ruc3 == '=' {
+  ruas = 1
+}
+if ruc1 == '+' && ruc2 == '+' {
+  ruas = 1
+}
+if ruc1 == '-' && ruc2 == '-' {
+  ruas = 1
+}
+done
+vibe ru_target
+rukS = 46
+rukL = 2
+do ru_eq
+if ruz == 1 {
+  slide ru_readonly
+}
+rukS = 49
+rukL = 3
+do ru_eq
+if ruz == 1 {
+  slide ru_readonly
+}
+do ru_dot
+rulim = 0
+if rudot != 0xFFFFFFFF {
+  rulim = 1
+} else {
+  do ru_findcol
+  if rucol != 0xFFFFFFFF {
+    rulim = 1
+  }
+}
+if rulim == 1 {
+  ruin = 0
+  ruk4 = 0
+  while ruk4 < rwn {
+    rpS = ruaS
+    rpL = ruaL
+    rqS = rwS[ruk4]
+    rqL = rwL[ruk4]
+    do ru_cmp
+    if ruz == 1 {
+      ruin = 1
+      break
+    }
+    ruk4++
+  }
+  if ruin == 0 {
+    slide ru_unlisted
+  }
+}
+done
+vibe ru_strip
+if ruaL > 0 {
+  if src[ruaS + ruaL - 1] == ':' {
+    ruaL--
+  }
+}
+done
+vibe ru_event
+ruev = 9
+rukS = 31
+rukL = 5
+do ru_eq
+if ruz == 1 {
+  ruev = 0
+}
+rukS = 37
+rukL = 4
+do ru_eq
+if ruz == 1 {
+  ruev = 1
+}
+rukS = 42
+rukL = 3
+do ru_eq
+if ruz == 1 {
+  ruev = 2
+}
+done
+vibe ru_scaninstead
+if rin >= 4096 {
+  slide ru_toomany
+}
+inS[rin] = ls
+inE[rin] = le
+inLn[rin] = lineno
+inNL[rin] = 0
+do ru_next
+if ruaL == 0 {
+  slide ru_insteadshape
+}
+inHS[rin] = ruaS
+rux = ruaS
+ruy = ruaL
+do ru_strip
+do ru_event
+if ruev == 9 {
+  inNS[rin] = rux
+  inNL[rin] = ruy
+  inHS[rin] = ruq
+}
+rin++
+done
+vibe ru_resolve
+lineno = inLn[ruk]
+rufound = 0xFFFFFFFF
+le = inE[ruk]
+ruq = inHS[ruk]
+do ru_next
+do ru_strip
+do ru_event
+if ruev == 9 {
+  slide ru_insteadshape
+}
+if inNL[ruk] != 0 {
+  rusk = 0
+  while rusk < rrn {
+    rpS = inNS[ruk]
+    rpL = inNL[ruk]
+    rqS = rrS[rusk]
+    rqL = rrL[rusk]
+    do ru_cmp
+    if ruz == 1 {
+      rufound = rusk
+      break
+    }
+    rusk++
+  }
+  if rufound == 0xFFFFFFFF {
+    slide ru_noreplace
+  }
+  if rrE[rufound] != ruev {
+    slide ru_insteadevent
+  }
+} else {
+  rusk = 0
+  while rusk < rrn {
+    rsA = rrHS[rusk]
+    rsAE = rrHE[rusk]
+    rsB = inHS[ruk]
+    rsBE = inE[ruk]
+    do ru_sig
+    if rusig == 1 {
+      rufound = rusk
+      break
+    }
+    rusk++
+  }
+  if rufound == 0xFFFFFFFF {
+    slide ru_nomatch
+  }
+}
+rrR[rufound] = ruk + 1
+done
+vibe ru_sig
+rusig = 1
+ruwr = 0
+rqa = rsA
+rqb = rsB
+loop {
+  le = rsAE
+  ruq = rqa
+  do ru_next
+  rta = ruaS
+  rtal = ruaL
+  rqa = ruq
+  le = rsBE
+  ruq = rqb
+  do ru_next
+  rtb = ruaS
+  rtbl = ruaL
+  rqb = ruq
+  if rtal == 0 && rtbl == 0 {
+    break
+  }
+  rpS = rta
+  rpL = rtal
+  rqS = rtb
+  rqL = rtbl
+  do ru_cmp
+  if ruz == 0 {
+    rusig = 0
+    break
+  }
+  ruaS = rta
+  ruaL = rtal
+  rukS = 24
+  rukL = 6
+  do ru_eq
+  if ruz == 1 {
+    ruwr = 1
+    break
+  }
+}
+if rusig == 1 && ruwr == 1 {
+  do ru_wset
+}
+done
+vibe ru_wset
+rwa = 0
+le = rsAE
+ruq = rqa
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  rwa++
+}
+rwb = 0
+le = rsBE
+ruq = rqb
+loop {
+  do ru_next
+  if ruaL == 0 {
+    break
+  }
+  rwb++
+}
+if rwa != rwb {
+  rusig = 0
+}
+rub = rqb
+while rusig == 1 {
+  le = rsBE
+  ruq = rub
+  do ru_next
+  rub = ruq
+  if ruaL == 0 {
+    break
+  }
+  rtb = ruaS
+  rtbl = ruaL
+  rufd = 0
+  rua2 = rqa
+  loop {
+    le = rsAE
+    ruq = rua2
+    do ru_next
+    rua2 = ruq
+    if ruaL == 0 {
+      break
+    }
+    rpS = ruaS
+    rpL = ruaL
+    rqS = rtb
+    rqL = rtbl
+    do ru_cmp
+    if ruz == 1 {
+      rufd = 1
+      break
+    }
+  }
+  if rufd == 0 {
+    rusig = 0
+  }
+}
+done
+vibe ru_query
+rqn = 0
+rqat = 0
+rqk = 3
+loop {
+  arg ruqx rqk rqgot
+  if rqgot == 0 {
+    break
+  }
+  if rqn >= 16 {
+    break
+  }
+  if rqat + rqgot >= 65536 {
+    break
+  }
+  rqwS[rqn] = rqat
+  rqwL[rqn] = rqgot
+  copy ruqt rqat ruqx 0 rqgot
+  rqn++
+  rqk++
+}
+if rqn == 0 {
+  slide ru_queryusage
+}
+ruso = 0
+rqm = 0
+rqi = 0
+while rqi < ruitn {
+  rqa0 = itS[rqi]
+  rqb0 = itE[rqi]
+  rqall = 1
+  rqw = 0
+  while rqw < rqn {
+    do ru_qhas
+    if rqhit == 0 {
+      rqall = 0
+      break
+    }
+    rqw++
+  }
+  if rqall == 1 {
+    lineno = itLn[rqi]
+    resultAt = 0
+    do print_location
+    rqt = resultAt - 1
+    copy ruo ruso listing 0 rqt
+    push ruo ruso 10
+    rqe = rqb0
+    while rqe > rqa0 {
+      rqc = src[rqe - 1]
+      if rqc != 10 && rqc != 32 {
+        break
+      }
+      rqe--
+    }
+    rqt = rqe - rqa0
+    copy ruo ruso src rqa0 rqt
+    push ruo ruso 10
+    push ruo ruso 10
+    rqm++
+  }
+  rqi++
+}
+if rqm == 0 {
+  ink ruo ruso no table, shared line or rule mentions all of those words\n
+}
+spill ruo ruso
+dip 0
+vibe ru_qhas
+rqhit = 0
+rqs = rqwS[rqw]
+rql = rqwL[rqw]
+rqsp = 0
+rqj = 0
+while rqj < rql {
+  if ruqt[rqs + rqj] == 32 {
+    rqsp = 1
+  }
+  rqj++
+}
+rqx = rqa0
+while rqx + rql <= rqb0 {
+  rqok = 1
+  rqj = 0
+  while rqj < rql {
+    if src[rqx + rqj] != ruqt[rqs + rqj] {
+      rqok = 0
+      break
+    }
+    rqj++
+  }
+  if rqok == 1 && rqsp == 0 {
+    if rqx > rqa0 {
+      ruc = src[rqx - 1]
+      do ru_isname
+      if runm == 1 && ruc != 46 {
+        rqok = 0
+      }
+    }
+    if rqx + rql < rqb0 {
+      ruc = src[rqx + rql]
+      do ru_isname
+      if runm == 1 && ruc != 46 {
+        rqok = 0
+      }
+    }
+  }
+  if rqok == 1 {
+    rqhit = 1
+    break
+  }
+  rqx++
+}
+done
+vibe ru_insteadshape
+do m_line
+ink msg ma an instead line is: instead [name] start, tick or end [table[: condition]] [writes names], then the new body
+slide m_end
+vibe ru_noreplace
+do m_line
+ink msg ma no rule is named\s
+rux = inNS[ruk]
+ruy = inNL[ruk]
+copy msg ma src rux ruy
+slide m_end
+vibe ru_insteadevent
+do m_line
+ink msg ma instead keeps the start, tick or end of the rule it replaces
+slide m_end
+vibe ru_nomatch
+do m_line
+ink msg ma instead matches no rule: repeat the head of the rule it replaces (all after its name; writes in any order) or name it. Rules with the same time and table:
+le = inE[ruk]
+ruq = inHS[ruk]
+do ru_next
+do ru_strip
+rc1S = ruaS
+rc1L = ruaL
+do ru_next
+do ru_strip
+rc2S = ruaS
+rc2L = ruaL
+rcc = 0
+rusk = 0
+while rusk < rrn {
+  if rcc >= 12 {
+    break
+  }
+  le = rrHE[rusk]
+  ruq = rrHS[rusk]
+  do ru_next
+  do ru_strip
+  rpS = ruaS
+  rpL = ruaL
+  rqS = rc1S
+  rqL = rc1L
+  do ru_cmp
+  if ruz == 1 {
+    do ru_next
+    do ru_strip
+    rpS = ruaS
+    rpL = ruaL
+    rqS = rc2S
+    rqL = rc2L
+    do ru_cmp
+    if ruz == 1 {
+      push msg ma 10
+      rux = rrH[rusk]
+      ruy = rrHE[rusk] - rux
+      if ruy > 300 {
+        ruy = 300
+      }
+      copy msg ma src rux ruy
+      rcc++
+    }
+  }
+  rusk++
+}
+if rcc == 0 {
+  ink msg ma \nnone
+}
+slide m_end
+vibe ru_queryusage
+set ma 0
+ink msg ma usage: yap program.yap --rules word [word ...]; a word with spaces matches that exact text
+slide m_end
+vibe ru_extent
+ruxe = le
+while ruxe < size {
+  if src[ruxe] == 10 {
+    break
+  }
+  ruxe++
+}
+loop {
+  rux3 = ruxe + 1
+  if rux3 >= size {
+    ruxe = size
+    break
+  }
+  ruc = src[rux3]
+  if ruc >= 'a' && ruc <= 'z' {
+    break
+  }
+  if ruc >= 'A' && ruc <= 'Z' {
+    break
+  }
+  ruxe = rux3
+  while ruxe < size {
+    if src[ruxe] == 10 {
+      break
+    }
+    ruxe++
+  }
+}
+done
+vibe ru_colused
+ruused = 0
+rux4 = ls
+rul = rcL[ruk]
+rus5 = rcS[ruk]
+while rux4 + rul <= ruxe {
+  rumt = 1
+  ruj5 = 0
+  while ruj5 < rul {
+    if src[rux4 + ruj5] != src[rus5 + ruj5] {
+      rumt = 0
+      break
+    }
+    ruj5++
+  }
+  if rumt == 1 {
+    if rux4 > ls {
+      ruc = src[rux4 - 1]
+      do ru_isname
+      if runm == 1 {
+        rumt = 0
+      }
+    }
+    if rux4 + rul < ruxe {
+      ruc = src[rux4 + rul]
+      do ru_isname
+      if runm == 1 {
+        rumt = 0
+      }
+    }
+  }
+  if rumt == 1 {
+    ruused = 1
+    break
+  }
+  rux4++
+}
+done
+vibe ru_inlist
+ruz = 0
+rubq = 0
+while rubq < rusn {
+  rul2 = 0
+  while rubq + rul2 < rusn {
+    if rusw[rubq + rul2] == 32 {
+      break
+    }
+    rul2++
+  }
+  if rul2 == ruaL {
+    ruz = 1
+    rux2 = 0
+    while rux2 < rul2 {
+      if src[ruaS + rux2] != rusw[rubq + rux2] {
+        ruz = 0
+        break
+      }
+      rux2++
+    }
+    if ruz == 1 {
+      done
+    }
+  }
+  rubq = rubq + rul2 + 1
+}
+done
+vibe ru_bodyscan
+ruq2 = p
+rubt = le
+while ruq2 < size {
+  ruc = src[ruq2]
+  if ruc != 32 && ruc != 9 && ruc != 10 {
+    break
+  }
+  ruq3 = ruq2
+  while ruq3 < size {
+    if src[ruq3] == 10 {
+      break
+    }
+    ruq3++
+  }
+  le = ruq3
+  ruq = ruq2
+  do ru_next
+  if ruaL > 0 {
+    do ru_inlist
+    if ruz == 1 {
+      rupar = 0
+    }
+  }
+  rux = ruq2
+  ruy = rtL[rut]
+  while rux + ruy < ruq3 {
+    rpS = rux
+    rpL = ruy
+    rqS = rtS[rut]
+    rqL = ruy
+    do ru_cmp
+    if ruz == 1 && src[rux + ruy] == 46 {
+      rupar = 0
+    }
+    rux++
+  }
+  ruq2 = ruq3 + 1
+}
+le = rubt
+done
+vibe ru_badcores
+do m_line
+ink msg ma cores takes a number from 1 to 255
+slide m_end
+vibe ru_noname
+do m_line
+ink msg ma a rule line is: rule name start, tick or end, then an optional table and condition, then writes and the names it changes
+slide m_end
+vibe ru_noevent
+do m_line
+ink msg ma a rule runs at start, tick or end
+slide m_end
+vibe ru_badtable
+do m_line
+ink msg ma a table line is: table name rows column column ...
+slide m_end
+vibe ru_badshared
+do m_line
+ink msg ma a shared line is: shared group value value ...
+slide m_end
+vibe ru_toomany
+do m_line
+ink msg ma too many tables, columns, shared values or rules
+slide m_end
+vibe ru_longhead
+do m_line
+ink msg ma a rule line has at most 64 words
+slide m_end
+vibe ru_nocolon
+do m_line
+ink msg ma put a : after the table name, then the condition
+slide m_end
+vibe ru_nocond
+do m_line
+ink msg ma a : must be followed by a condition
+slide m_end
+vibe ru_notable
+do m_line
+ink msg ma no table line declares\s
+copy msg ma src ruaS ruaL
+slide m_end
+vibe ru_badwrite
+do m_line
+copy msg ma src ruaS ruaL
+ink msg ma \sis not a column of this rule's table; shared values are written group.name
+slide m_end
+vibe ru_noshared
+do m_line
+copy msg ma src ruaS ruaL
+ink msg ma \sis not a shared value or a table column
+slide m_end
+vibe ru_under
+do m_line
+ink msg ma names in rules have no _; a shared value is written group.name
+slide m_end
+vibe ru_readonly
+do m_line
+ink msg ma id and now are read-only in rules
+slide m_end
+vibe ru_unlisted
+do m_line
+ink msg ma the rule changes\s
+copy msg ma src ruaS ruaL
+ink msg ma , so its writes must list it
+slide m_end
+vibe ru_toobig
+set ma 0
+ink msg ma the program is too big once its rules are written out
+slide m_end
 -- sugar: expressions, blocks and names declared on first use, lowered to plain words before pass 1
-tape sug 1048576
+tape sug 16777216
 tape sgdt 65536
 tape sgkw 64
 tape sgtail 8192
@@ -12133,8 +14828,8 @@ row sgbB 64
 row sgbC 64
 row sgbE 64
 row sgbN 64
-row sgdS 8192
-row sgdL 8192
+row sgdS 65536
+row sgdL 65536
 row sgaS 1024
 row sgaL 1024
 row sgaK 1024
@@ -12189,6 +14884,7 @@ stash sgpB
 stash sgF
 stash sgtk
 stash sgop
+stash sgaop
 stash sgek
 stash sgexp
 stash sgvn
@@ -12292,7 +14988,7 @@ if hk > 2 sga_next
 vibe sga_decl
 do split
 if ntok < 2 sga_next
-if sgdn >= 8192 sga_next
+if sgdn >= 65536 sga_next
 grab t tokS 1
 drop sgdS sgdn t
 grab t tokL 1
@@ -12360,7 +15056,8 @@ sub t sgrp
 copy sug sgso src sgrp t
 vibe sgb_eol
 if sgre >= size sgb_next
-push sug sgso 10
+grab c src sgre
+push sug sgso c
 slide sgb_next
 vibe sgb_end
 if sgpend = 0 sgb_e1
@@ -12421,8 +15118,6 @@ slide sgap_t
 vibe sgap_pr
 if sgprint = 0 sgap_arg
 do sgap_sep
-ink sgdt sgd tape _o 16777216
-do sgap_sep
 ink sgdt sgd stash _p
 vibe sgap_arg
 if sgargf = 0 sgap_put
@@ -12441,10 +15136,21 @@ push sgdt sgd 30
 vibe sgap_nod
 set t sgd
 add t sgso
-if t >= 1048576 sg_toobig
+add t 32
+if t >= 16777216 sg_toobig
 set t 0
 copy src t sgdt 0 sgd
 copy src t sug 0 sgso
+if sgprint = 0 sgap_noo
+if t = 0 sgap_onl
+set u t
+sub u 1
+grab c src u
+if c = 10 sgap_onl
+push src t 10
+vibe sgap_onl
+ink src t tape _o 16777216\n
+vibe sgap_noo
 set size t
 set sglj 1
 vibe sgap_fs
@@ -12563,6 +15269,7 @@ if hk <= 53 sgo_s1
 if hk = 56 sgo_s1
 if hk = 57 sgo_s1
 if hk = 100 sgo_t1
+if hk = 105 sgo_s1
 slide sgo_go
 vibe sgo_s1
 set sgo1 1
@@ -14129,9 +16836,10 @@ if sgop = 61 sgas_inc
 if sgop = 62 sgas_dec
 if sga >= sgb sg_noval
 if sgop = 50 sgas_set
+set sgaop sgop
 do sg_expr
 do sg_begin
-set sgwd sgop
+set sgwd sgaop
 sub sgwd 50
 do sg_word
 do sg_sp
@@ -14202,9 +16910,10 @@ do sg_val
 if sgop = 61 sgai_inc
 if sgop = 62 sgai_dec
 if sga >= sgb sg_noval
+set sgaop sgop
 do sg_expr
 do sg_begin
-set sgwd sgop
+set sgwd sgaop
 sub sgwd 50
 do sg_word
 ink sug sgso \s_t

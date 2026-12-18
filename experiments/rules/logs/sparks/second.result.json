@@ -1,0 +1,11 @@
+{
+ "task": "second",
+ "ask": "Add a second fountain fixed near the bottom right corner of the window that keeps shooting sparks up and to the left, next to the existing one.",
+ "built": true,
+ "build_error": "",
+ "steps": 5,
+ "input": 108990,
+ "output": 3299,
+ "cost": 0.00381891,
+ "wall_s": 32.3
+}

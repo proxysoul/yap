@@ -1,0 +1,20 @@
+{
+ "round": "r1",
+ "size": 10000,
+ "task": "add",
+ "arm": "flat",
+ "exit": 0,
+ "wall_s": 58.0,
+ "check": {
+  "pass": true,
+  "exit": 0,
+  "missing": [],
+  "extra": [],
+  "stderr": "",
+  "changed_lines": 16
+ },
+ "steps": 13,
+ "input": 451073,
+ "output": 4372,
+ "cost": 0.011742210000000001
+}

@@ -87,6 +87,33 @@ Text escapes are `\\e` (escape), `\\n` (newline), `\\s` (space), `\\0` and `\\\\
 
 Every word writes the same instruction shapes each time; only the slot offsets, numbers and jump distances change.
 
+## Rules
+
+A program can also be tables, shared values and rules. The writer turns them into plain words before anything else, so they cost nothing at run time that the same words would not.
+
+| Line | Does |
+| --- | --- |
+| `ticks n` | Run the tick rules n times |
+| `table name rows col col ...` | A table: every column becomes a row of numbers `name_col` |
+| `shared group value value ...` | Shared values, written `group.value` in rules |
+| `rule name start\|tick\|end [table[: condition]] [writes names]` | A rule; its indented lines are its body |
+
+A rule with a table runs once for every row of that table: the columns of the row are plain names, `id` is the row number and `now` the tick number. The condition after the colon decides which rows run the body. `writes` lists every column and shared value the rule changes, and the writer refuses a rule that changes anything else, so the first line of a rule is a complete account of what it touches. Rules of the same kind run in the order they appear. `tests/rules.yap` is a small example.
+
+A rule is changed by saying what it does, not where it is. `instead` followed by a rule's head (everything after its name, writes in any order) and a new body replaces that rule in its place in the run order; `instead name head` replaces it by name. The newest `instead` wins, so a change can be written at the end of the entry file without opening the file that holds the rule. When nothing matches, the build lists the rules with the same time and table. `tests/instead.yap` replaces two rules of `tests/rules.yap` this way.
+
+A rule can read and write any row of any table by number, as `cell.heat[i]`; such a column goes in `writes` when the rule changes it. `paint` takes a table column as the screen, one pixel per row, so a table of `width x height` rows is a framebuffer (`games/sparks/screen.yap`). `tests/tables.yap` shows row access.
+
+`cores N` runs the program on N cores (macOS on Apple Silicon and Linux on x86-64 for now). The writer starts N-1 worker processes once; tables, shared values and the tick counter live in memory all of them share, and everything else stays private to each process. A table rule whose `writes` lists only its own columns, and whose body does no input, output or calls, is split by rows across the workers, so it gives the same result as on one core. Every other rule runs on the main process. The words behind it are `bond`/`unbond` (the shared region), `fence` and `parent`.
+
+`formula name x y = expression` defines an expression that rules use as `name(a, b)`; the writer writes it out in place, so a formula costs nothing at run time and changing its line changes every rule that uses it. Formulas may use other formulas and shared values; `tests/formula.yap` shows both.
+
+An `instead` also removes the rule it replaces from the program, so replacing a rule never leaves dead code behind.
+
+`./yap program.yap --rules word word ...` prints every table, shared line and rule that mentions all the words, each under its `file:line`. Words match whole names, `value` also matches `group.value`, and a word with spaces matches that exact text.
+
+Written out, a rule is a part with a loop over its rows: load the row's columns, test the condition, run the body, store the columns it writes. A driver at the top runs the start rules, the tick rules `ticks` times and then the end rules.
+
 ## The plug
 
 A few words plug Yap into the operating system's own libraries, for things no program can do alone. Today that's sound (`amp`, `bump` through AudioToolbox) and a window (`window`, `paint`, `feel` through AppKit and CoreGraphics). The writer adds each library and its imported functions to the program file only when a word that needs it appears, so other programs stay byte-for-byte the same.
@@ -107,6 +134,8 @@ Programs never see a library pointer. The plug words hold the queue and buffers 
 - The program makes system calls directly, and Apple does not promise those numbers stay fixed between macOS versions.
 - macOS insists on its own loader (`dyld`) and `libSystem` to start a program, even though Yap code never calls them.
 - No functions, signed numbers or floating point yet. The first 18 `stash` values live in CPU registers on the Mac; the rest stay in memory.
+- A program can be up to 16 MB of source. Names and places are found through hash tables, so a program of 10,000 rules (45,000 lines in 106 files) builds in about 1.3 s on an M5 Pro.
+- Past 384 KB of source, text addresses and bounds checks use a two-instruction long form that reaches the whole program; jumps that still cannot reach are refused when building.
 
 ## Proof
 
